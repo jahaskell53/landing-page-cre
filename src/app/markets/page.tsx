@@ -14,7 +14,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = buildPageMetadata({
     title: "Bay Area Multifamily Cap Rates & Price Per Door | OpenMidmarket",
     description:
-        "Live multifamily cap rates, closed-sale price per door, 12-month sales volume, and apartment rent benchmarks across San Francisco, Oakland, San Jose, and Bay Area counties.",
+        "Live Bay Area multifamily cap rates, closed-sale $/door, 12-month sales volume, and apartment rent benchmarks across 14 cities and counties.",
     pathname: "/markets",
 });
 

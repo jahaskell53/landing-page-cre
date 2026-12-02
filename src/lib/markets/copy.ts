@@ -27,31 +27,24 @@ export function marketDocumentTitle(snapshot: MarketSnapshot): string {
     return `${market.name} Multifamily Cap Rates & Price Per Door`;
 }
 
+/** Concise meta description (<= 160 chars) keeping cap rate, $/door, sales volume, and 1BR rent visible in SERP snippets. */
 export function marketMetaDescription(snapshot: MarketSnapshot): string {
     const { market, medianCapRate, medianPricePerDoor, salesCount12Mo, medianRent1Br } = snapshot;
     const place = marketPlaceName(market);
+    const salesBit = salesCount12Mo > 0 ? ` (${formatNumber(salesCount12Mo)} sales, 4Q)` : " (trailing 4Q)";
     const parts: string[] = [];
 
     if (medianCapRate != null && medianPricePerDoor != null) {
-        parts.push(
-            `${place} multifamily closed sales average a ${formatPercent(medianCapRate, 2)} median cap rate and ${formatCurrency(medianPricePerDoor)} per door over the last 4 quarters`,
-        );
+        parts.push(`${place} multifamily cap rates: ${formatPercent(medianCapRate, 2)} median, ${formatCurrency(medianPricePerDoor)}/door${salesBit}.`);
     } else if (medianPricePerDoor != null) {
-        parts.push(`${place} multifamily closed sales show a ${formatCurrency(medianPricePerDoor)} median price per door over the last 4 quarters`);
+        parts.push(`${place} multifamily closed sales: ${formatCurrency(medianPricePerDoor)}/door median${salesBit}.`);
     } else {
-        parts.push(`Closed multifamily cap rates, price per door, and apartment rent benchmarks for ${place}`);
-    }
-
-    if (salesCount12Mo > 0) {
-        parts[0] += ` (${formatNumber(salesCount12Mo)} sales).`;
-    } else {
-        parts[0] += ".";
+        parts.push(`Closed multifamily cap rates, $/door, and apartment rent benchmarks for ${place}.`);
     }
 
     if (medianRent1Br != null) {
-        parts.push(`Median 1-bedroom asking rent is ${formatCurrency(medianRent1Br)}.`);
+        parts.push(`1BR asking rent: ${formatCurrency(medianRent1Br)}.`);
     }
-    parts.push("Updated from closed multifamily comps for Bay Area brokers and investors.");
 
     return parts.join(" ");
 }

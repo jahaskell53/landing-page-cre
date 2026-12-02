@@ -5,19 +5,23 @@ export const runtime = "edge";
 
 // Image metadata
 export const alt = "OM Logo";
+/**
+ * Google Search displays a site's favicon only when it is square and larger
+ * than 48px (a multiple of 48px keeps it crisp). Browser tabs still get the
+ * 16px and 32px sizes from `favicon.ico`.
+ */
 export const size = {
-    width: 32,
-    height: 32,
+    width: 192,
+    height: 192,
 };
 export const contentType = "image/png";
 
 // Image generation
 export default function Icon() {
     return new ImageResponse(
-        // ImageResponse JSX element
         <div
             style={{
-                fontSize: 18,
+                fontSize: 108,
                 background: "#1e3a8a",
                 width: "100%",
                 height: "100%",
@@ -25,18 +29,13 @@ export default function Icon() {
                 alignItems: "center",
                 justifyContent: "center",
                 color: "white",
-                borderRadius: "6px",
+                borderRadius: "36px",
                 fontWeight: "bold",
                 fontFamily: "sans-serif",
             }}
         >
             OM
         </div>,
-        // ImageResponse options
-        {
-            // For convenience, we can re-use the exported icons size metadata
-            // config to also set the ImageResponse's width and height.
-            ...size,
-        },
+        { ...size },
     );
 }
