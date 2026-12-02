@@ -19,6 +19,7 @@ const FOOTER_LINKS: readonly FooterLink[] = [
     { label: "SF cap rates", href: "/markets/san-francisco" },
     { label: "Oakland cap rates", href: "/markets/oakland" },
     { label: "San Jose cap rates", href: "/markets/san-jose" },
+    { label: "Bay Area market report", href: "/research/bay-area-multifamily-market-report" },
     { label: "Property owners", href: "/owners" },
     { label: "CRE lenders", href: "/lenders" },
     { label: "Property managers", href: "/property-managers" },
