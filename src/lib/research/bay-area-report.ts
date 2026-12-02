@@ -141,7 +141,7 @@ function topBy(
 }
 
 function salesDetail(row: ReportMarketRow): string {
-    return `${formatNumber(row.snapshot.salesCount12Mo)} trades`;
+    return `${formatNumber(row.fullYearSalesCount)} trades`;
 }
 
 function buildRankings(cities: readonly ReportMarketRow[]): RankingList[] {
