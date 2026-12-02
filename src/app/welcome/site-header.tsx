@@ -34,6 +34,7 @@ const NAV_LINKS: NavLink[] = [
         href: "/markets",
         children: [
             { label: "Bay Area cap rates & $/door", href: "/markets" },
+            { label: "Quarterly market report", href: "/research/bay-area-multifamily-market-report" },
             { label: "San Francisco cap rates", href: "/markets/san-francisco" },
             { label: "Oakland cap rates", href: "/markets/oakland" },
             { label: "San Jose cap rates", href: "/markets/san-jose" },

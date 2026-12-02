@@ -227,7 +227,7 @@ export default async function MarketsHubPage() {
                 </ul>
             </section>
 
-            <MarketIcpCta placeLabel="Bay Area" audience="markets_hub" />
+            <MarketIcpCta placeLabel="the Bay Area" audience="markets_hub" />
 
             <MarketMethodology>
                 Closed multifamily transactions are aggregated into quarterly buckets over a 5-year lookback. Price per door equals total sale
