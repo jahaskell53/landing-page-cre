@@ -1,8 +1,8 @@
 /**
- * High-intent workflow and comparison landing pages (`/rent-comps`, `/bov`, `/costar-alternative`).
+ * High-intent workflow landing pages (`/rent-comps`, `/bov`).
  *
  * Intentionally targets non-geo ICP search terms ("multifamily rent comps",
- * "multifamily BOV software", "CoStar alternative") in titles and H1s while
+ * "multifamily BOV software") in titles and H1s while
  * clearly stating live San Francisco Bay Area coverage in the body copy.
  */
 import type { PreviewPanelId } from "@/app/welcome/preview-app-shell";
@@ -11,7 +11,7 @@ import type { HeroCopy } from "./hero-copy";
 import { ORGANIZATION_ID, SITE_ORIGIN, WEBSITE_ID } from "./organization";
 import { canonicalUrl, ORGANIZATION_NAME } from "./seo";
 
-export const WORKFLOW_SLUGS = ["rent-comps", "bov", "costar-alternative"] as const;
+export const WORKFLOW_SLUGS = ["rent-comps", "bov"] as const;
 export type WorkflowSlug = (typeof WORKFLOW_SLUGS)[number];
 
 export type ComparisonRow = {
@@ -251,109 +251,6 @@ export const WORKFLOW_PAGES: Record<WorkflowSlug, WorkflowPageConfig> = {
         ],
         footerCta: {
             leadLine: "Win your next listing pitch",
-            brandPrefix: "with",
-        },
-    },
-    "costar-alternative": {
-        slug: "costar-alternative",
-        label: "CoStar alternative",
-        seo: {
-            title: "CoStar Alternative for Mid-Market Multifamily | OpenMidmarket",
-            description:
-                "Looking for a CoStar alternative for 5-100 unit multifamily? Compare photo-scored rent comps, closed sales trends, BOV exports, and mid-market focus.",
-        },
-        hero: {
-            lines: ["The CoStar alternative built for mid-market multifamily."],
-            accent: "mid-market multifamily",
-            subtitle:
-                "Skip clunky enterprise bundles and manual comp digging. Get photo-scored apartment rent comps, closed sales trends, and instant BOV exports designed for 5 to 100+ unit deals.",
-            italic: ["5 to 100+ unit deals"],
-        },
-        coverageNote: "Focused deeply on San Francisco Bay Area multifamily today, built for boutique brokers, private investors, and local owners.",
-        showcase: {
-            eyebrow: "WHY TEAMS SWITCH",
-            heading: "Built around how apartment deals actually get underwritten",
-            steps: [
-                {
-                    feature: "AI rent comps",
-                    title: "Photo-scored unit comps instead of manual filtering",
-                    body: "Traditional databases give you a raw list of buildings and leave you to click through every listing. OpenMidmarket scores interior photos, finishes, and micro-location automatically.",
-                    url: "app.openmidmarket.com/analytics/rent-comps",
-                    mockup: "rent-comps",
-                },
-                {
-                    feature: "Live submarket data",
-                    title: "Weekly neighborhood rent curves and closed $/door trends",
-                    body: "Track street-level rent direction and closed multifamily cap rates in real time instead of waiting on lagging institutional quarterly summaries.",
-                    url: "app.openmidmarket.com/analytics/rent-trends",
-                    mockup: "market-trends",
-                },
-                {
-                    feature: "Deal & buyer alerts",
-                    title: "Automated buy-box monitoring and buyer matching",
-                    body: "Watch target cities, unit counts, and vintages 24/7 so you see mispriced listings and likely local buyers the moment a property hits the market.",
-                    url: "app.openmidmarket.com/alerts",
-                    mockup: "broker-alerts",
-                },
-            ],
-        },
-        comparison: {
-            eyebrow: "SIDE-BY-SIDE COMPARISON",
-            heading: "OpenMidmarket vs. CoStar for mid-market multifamily",
-            subtitle: "An honest look at where a purpose-built multifamily platform wins, and where CoStar still fits.",
-            incumbentName: "CoStar Suite",
-            rows: [
-                {
-                    dimension: "Primary focus",
-                    openMidmarket: "Purpose-built for mid-market 5-100+ unit multifamily brokers, investors, and owners.",
-                    incumbent: "Broad enterprise database spanning office, retail, industrial, land, and institutional Class A.",
-                },
-                {
-                    dimension: "Rent comp workflow",
-                    openMidmarket: "AI grades listing photos on interior condition, finishes, amenities, and block-level location in seconds.",
-                    incumbent: "Manual radius search and spreadsheet filtering; requires checking unit-level finish quality yourself.",
-                },
-                {
-                    dimension: "BOV & underwriting exports",
-                    openMidmarket: "One-click Excel (.xlsx) with embedded listing photos, PDF rent surveys, and rent-upside P&L.",
-                    incumbent: "Generic property reports that usually need heavy reformatting before an owner pitch or IC memo.",
-                },
-                {
-                    dimension: "Contracts & onboarding",
-                    openMidmarket: "Built for agile boutique teams and independent investors with no multi-year enterprise lock-in.",
-                    incumbent: "High per-seat annual contracts, strict licensing terms, and no self-serve trial.",
-                },
-                {
-                    dimension: "Geographic coverage (honest take)",
-                    openMidmarket: "Deep live coverage across the San Francisco Bay Area today; expanding region by region.",
-                    incumbent: "Nationwide coverage across all US metros and commercial asset classes.",
-                },
-            ],
-            honestNote:
-                "If you need nationwide office, industrial, and retail lease comps tomorrow, CoStar is still the incumbent. If you broker, buy, or own 5-100 unit Bay Area apartments and want faster, photo-verified rent comps and BOVs without paying enterprise seat fees, OpenMidmarket is built directly for you.",
-        },
-        appPreview: {
-            panel: "listings",
-            browserUrl: "app.openmidmarket.com/analytics/listings",
-            heading: "Explore the workspace yourself",
-            subtitle: "Listings, closed sales comps, photo-scored rent comps, and submarket charts in one clean interface.",
-        },
-        faqs: [
-            {
-                question: "Can OpenMidmarket replace CoStar for a Bay Area multifamily team?",
-                answer: "For day-to-day rent surveys, BOV preparation, value-add rent upside underwriting, submarket rent trends, and mid-market closed sales benchmarks across the Bay Area, yes. Teams using OpenMidmarket cut comp and BOV prep from hours to minutes.",
-            },
-            {
-                question: "Why do smaller 5-50 unit apartment buildings struggle in legacy CRE databases?",
-                answer: "Institutional platforms optimize around 100+ unit Class A properties that report directly to survey teams. Smaller mid-market apartments trade through private LLCs and list on public rental portals, which OpenMidmarket cleans, deduplicates, and photo-scores directly.",
-            },
-            {
-                question: "Does OpenMidmarket cover markets outside the San Francisco Bay Area?",
-                answer: "Today our live data is focused on the San Francisco Bay Area so our rent comps, neighborhood boundaries, and closed sales data stay unusually deep and accurate. Join the waitlist to request your metro as we expand.",
-            },
-        ],
-        footerCta: {
-            leadLine: "Upgrade your comps workflow",
             brandPrefix: "with",
         },
     },

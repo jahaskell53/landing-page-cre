@@ -202,7 +202,6 @@ export default async function MarketsHubPage() {
                     {[
                         { label: "Multifamily rent comps", href: "/rent-comps", external: false },
                         { label: "Multifamily BOV software", href: "/bov", external: false },
-                        { label: "CoStar alternative", href: "/costar-alternative", external: false },
                         { label: "Bay Area rent by city", href: `${APP_ORIGIN}/rent`, external: true },
                         { label: "Bay Area parking fees", href: `${APP_ORIGIN}/parking`, external: true },
                     ].map((item) => (
