@@ -13,7 +13,6 @@ const FOOTER_LINKS: readonly FooterLink[] = [
     { label: "CRE brokers", href: "/brokers" },
     { label: "Multifamily investors", href: "/investors" },
     { label: "Multifamily rent comps", href: "/rent-comps" },
-    { label: "BOV software", href: "/bov" },
     { label: "Bay Area cap rates", href: "/markets" },
     { label: "SF cap rates", href: "/markets/san-francisco" },
     { label: "Oakland cap rates", href: "/markets/oakland" },

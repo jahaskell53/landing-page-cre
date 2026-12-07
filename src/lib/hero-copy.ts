@@ -1,5 +1,5 @@
 export const HERO_COPY_TEST_FLAG = "hero-copy-test";
-/** Public URL override: `/?tag=broker` selects the BOV hero copy, `/?tag=investor` selects the investor hero copy. */
+/** Public URL override: `/?tag=broker` selects the broker hero copy, `/?tag=investor` selects the investor hero copy. */
 export const HERO_VARIANT_QUERY = "tag";
 export const HERO_VARIANT_TAG_BROKER = "broker";
 export const HERO_VARIANT_TAG_LEADS = "leads";
@@ -28,14 +28,14 @@ export type HeroCopy = {
 
 export const HERO_COPY = {
     control: {
-        lines: ["Multifamily rent comps & BOVs.", "Built for the mid-market."],
+        lines: ["Multifamily rent & sales comps.", "Built for the mid-market."],
         accent: "mid-market",
-        subtitle: "Photo-scored rent comps, closed cap rate trends, and AI underwriting built for Bay Area apartment brokers and investors.",
+        subtitle: "Photo-scored rent comps, submarket trends, and pro forma rent checks built for Bay Area apartment brokers and investors.",
     },
     bov: {
-        lines: ["Build a BOV in seconds, not weeks."],
+        lines: ["Pull rent comps in seconds, not weeks."],
         accent: "seconds",
-        subtitle: "Let AI pull the comps and run the numbers, so you can focus on the deal.",
+        subtitle: "Double-check pro forma rents and expedite marketing comps with AI, so you can focus on the deal.",
         italic: ["AI", "deal"],
     },
     leads: {
@@ -52,8 +52,8 @@ export const HERO_COPY = {
 } as const satisfies Record<HeroVariant, HeroCopy>;
 
 export const HERO_PAGE_TITLES: Record<HeroVariant, string> = {
-    control: "Multifamily Rent Comps, BOVs & Cap Rates | OpenMidmarket",
-    bov: "Multifamily BOV & Rent Comps for CRE Brokers | OpenMidmarket",
+    control: "Multifamily Rent Comps, Sales Comps & Cap Rates | OpenMidmarket",
+    bov: "Multifamily Rent Comps & Market Data for CRE Brokers | OpenMidmarket",
     leads: "Win More Multifamily Listings | OpenMidmarket",
     investor: "Multifamily Underwriting & Rent Comps | OpenMidmarket",
 };

@@ -20,7 +20,6 @@ const NAV_LINKS: NavLink[] = [
         href: "/rent-comps",
         children: [
             { label: "Multifamily rent comps", href: "/rent-comps" },
-            { label: "Multifamily BOV software", href: "/bov" },
             { label: "Sales comps", href: "/#preview-sales-comps" },
             { label: "Rent charts", href: "/#preview-rent-trends" },
             { label: "Sales charts", href: "/#preview-sales-trends" },

@@ -62,17 +62,17 @@ export const AUDIENCE_PAGES: Record<AudienceSlug, AudiencePageConfig> = {
         slug: "brokers",
         label: "CRE brokers",
         cardHeadline: "Win more Bay Area listings. Close faster.",
-        cardBody: "Build multifamily BOVs in seconds, show owners real rent upside, and match new listings with active Bay Area buyers.",
+        cardBody: "Verify pro forma rents in seconds, expedite marketing comps, and match new listings with active Bay Area buyers.",
         seo: {
-            title: "Multifamily BOV & Rent Comps for CRE Brokers | OpenMidmarket",
+            title: "Multifamily Rent Comps & Market Data for CRE Brokers | OpenMidmarket",
             description:
-                "Build Bay Area multifamily BOVs and rent surveys in seconds. Pull photo-scored rent comps, neighborhood rent trends, and likely-buyer listing alerts.",
+                "Pull Bay Area multifamily rent surveys and marketing comps in seconds. Verify pro forma rents with photo-scored comps, neighborhood rent trends, and likely-buyer listing alerts.",
         },
         hero: {
-            lines: ["Build a BOV in seconds, not weeks."],
+            lines: ["Pull rent comps in seconds, not weeks."],
             accent: "seconds",
             subtitle:
-                "Let AI pull Bay Area multifamily comps, run the rent upside, and surface likely buyers, so you can win listings and focus on the deal.",
+                "Double-check pro forma rents, expedite marketing comps, and surface likely buyers with AI, so you can focus on the deal.",
             italic: ["AI", "deal"],
         },
         showcase: {
@@ -108,7 +108,7 @@ export const AUDIENCE_PAGES: Record<AudienceSlug, AudiencePageConfig> = {
         },
         faqs: [
             {
-                question: "Can I export rent surveys directly into a Bay Area Broker Opinion of Value (BOV)?",
+                question: "Can I export rent surveys directly for marketing comps and pro formas?",
                 answer: "Yes. Every rent comp run exports cleanly to branded PDF and Excel workbooks with listing photo thumbnails, condition and finish-quality grades, and side-by-side unit adjustments ready for owner pitches.",
             },
             {

@@ -201,7 +201,6 @@ export default async function MarketsHubPage() {
                 <ul className="flex flex-wrap gap-2">
                     {[
                         { label: "Multifamily rent comps", href: "/rent-comps", external: false },
-                        { label: "Multifamily BOV software", href: "/bov", external: false },
                         { label: "Bay Area rent by city", href: `${APP_ORIGIN}/rent`, external: true },
                         { label: "Bay Area parking fees", href: `${APP_ORIGIN}/parking`, external: true },
                     ].map((item) => (

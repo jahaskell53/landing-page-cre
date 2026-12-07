@@ -108,7 +108,7 @@ export function MarketIcpCta({ placeLabel, audience }: { placeLabel: string; aud
                 <div className="max-w-xl">
                     <p className="text-xs font-semibold tracking-wider text-blue-300 uppercase">OpenMidmarket Platform</p>
                     <h2 className="mt-1.5 text-lg font-semibold tracking-tight text-white sm:text-xl">
-                        Underwriting a multifamily deal in {placeLabel} or building a BOV?
+                        Underwriting a multifamily deal or checking rents in {placeLabel}?
                     </h2>
                     <p className="mt-2 text-sm leading-relaxed text-blue-100/80">
                         Go beyond submarket averages. Pull photo-scored rent comps, quantify value-add rent upside, and export client-ready PDF

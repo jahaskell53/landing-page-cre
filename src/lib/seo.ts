@@ -13,7 +13,7 @@ export const DEFAULT_OG_IMAGE = {
 } as const;
 
 export const DEFAULT_LANDING_DESCRIPTION =
-    "Bay Area multifamily rent comps, BOV tools, and submarket rent trends built for apartment brokers and investors. Pull photo-scored comps in seconds.";
+    "Bay Area multifamily rent comps, marketing comps, and submarket rent trends built for apartment brokers and investors. Verify pro forma rents and pull photo-scored comps in seconds.";
 
 const BAY_AREA_PLACE = {
     "@type": "Place",

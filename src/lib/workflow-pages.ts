@@ -1,9 +1,9 @@
 /**
- * High-intent workflow landing pages (`/rent-comps`, `/bov`).
+ * High-intent workflow landing pages (`/rent-comps`).
  *
- * Intentionally targets non-geo ICP search terms ("multifamily rent comps",
- * "multifamily BOV software") in titles and H1s while
- * clearly stating live San Francisco Bay Area coverage in the body copy.
+ * Intentionally targets non-geo ICP search terms ("multifamily rent comps")
+ * in titles and H1s while clearly stating live San Francisco Bay Area coverage
+ * in the body copy.
  */
 import type { PreviewPanelId } from "@/app/welcome/preview-app-shell";
 import type { AudienceFaq, ShowcaseStep } from "./audience-pages";
@@ -11,7 +11,7 @@ import type { HeroCopy } from "./hero-copy";
 import { ORGANIZATION_ID, SITE_ORIGIN, WEBSITE_ID } from "./organization";
 import { canonicalUrl, ORGANIZATION_NAME } from "./seo";
 
-export const WORKFLOW_SLUGS = ["rent-comps", "bov"] as const;
+export const WORKFLOW_SLUGS = ["rent-comps"] as const;
 export type WorkflowSlug = (typeof WORKFLOW_SLUGS)[number];
 
 export type ComparisonRow = {
@@ -122,7 +122,7 @@ export const WORKFLOW_PAGES: Record<WorkflowSlug, WorkflowPageConfig> = {
                 },
                 {
                     title: "Inline cover photos in Excel & PDF",
-                    body: "Export formatted rent comp tables with embedded listing thumbnails, addresses, distances, unit specs, and $/sqft ready for BOVs and IC memos.",
+                    body: "Export formatted rent comp tables with embedded listing thumbnails, addresses, distances, unit specs, and $/sqft ready for marketing comps, pro formas, and IC memos.",
                 },
                 {
                     title: "Block-level location ranking",
@@ -147,7 +147,7 @@ export const WORKFLOW_PAGES: Record<WorkflowSlug, WorkflowPageConfig> = {
             },
             {
                 question: "Can I export multifamily rent comps to Excel and PDF?",
-                answer: "Yes. Every rent comp run exports directly to structured Excel (.xlsx) workbooks with embedded cover photo thumbnails and clean PDF rent surveys ready to drop into a BOV, lender package, or investment committee memo.",
+                answer: "Yes. Every rent comp run exports directly to structured Excel (.xlsx) workbooks with embedded cover photo thumbnails and clean PDF rent surveys ready to drop into marketing comps, pro formas, lender packages, or investment committee memos.",
             },
             {
                 question: "Which markets are covered today?",
@@ -160,97 +160,6 @@ export const WORKFLOW_PAGES: Record<WorkflowSlug, WorkflowPageConfig> = {
         ],
         footerCta: {
             leadLine: "Pull better rent comps",
-            brandPrefix: "with",
-        },
-    },
-    bov: {
-        slug: "bov",
-        label: "Multifamily BOV software",
-        seo: {
-            title: "Multifamily BOV Software & Broker Opinion of Value | OpenMidmarket",
-            description:
-                "Build defensible multifamily Broker Opinions of Value (BOVs) in minutes. Pull photo-scored rent comps, closed sales comps, cap rates, and Excel/PDF exports.",
-        },
-        hero: {
-            lines: ["Build a multifamily BOV in minutes, not weeks."],
-            accent: "minutes",
-            subtitle:
-                "Combine photo-scored rent comps, closed sales cap rates, and in-place vs. pro-forma rent upside in one workflow so you win more exclusive apartment listings.",
-            italic: ["win more exclusive apartment listings"],
-        },
-        coverageNote: "Purpose-built for 5 to 100+ unit multifamily brokerages across the San Francisco Bay Area.",
-        showcase: {
-            eyebrow: "BROKER OPINION OF VALUE WORKFLOW",
-            heading: "Every piece of a winning owner pitch, automated",
-            steps: [
-                {
-                    feature: "Rent survey",
-                    title: "Show owners exact market rent upside unit by unit",
-                    body: "Drop in the subject address to pull the top photo-scored comparable apartments, grade finishes transparently, and prove loss-to-lease with zero spreadsheet wrangling.",
-                    url: "app.openmidmarket.com/analytics/rent-comps",
-                    mockup: "rent-comps",
-                },
-                {
-                    feature: "Market trends",
-                    title: "Back your pricing guidance with live submarket curves",
-                    body: "Pair neighborhood rent trajectories with closed multifamily cap rates and $/door trends so owners see real street-level pricing instead of stale quarterly PDFs.",
-                    url: "app.openmidmarket.com/analytics/rent-trends",
-                    mockup: "market-trends",
-                },
-                {
-                    feature: "Buyer matching",
-                    title: "Walk into the pitch knowing who the top likely buyers are",
-                    body: "Surface active local multifamily buyers who have recently closed similar unit counts and vintages nearby, turning a static valuation into a concrete marketing plan.",
-                    url: "app.openmidmarket.com/alerts",
-                    mockup: "broker-alerts",
-                },
-            ],
-        },
-        deliverables: {
-            eyebrow: "WHAT GOES INTO YOUR BOV",
-            heading: "Institutional-grade valuation exhibits without analyst bottlenecks",
-            subtitle: "Everything an apartment owner expects to see before signing an exclusive listing agreement.",
-            items: [
-                {
-                    title: "Photo-backed rent comp grid",
-                    body: "Clean Excel and PDF rent surveys complete with listing thumbnails, bedroom mix, square footage, condition grades, and market rent ranges.",
-                },
-                {
-                    title: "Closed sales comps & cap rate trends",
-                    body: "Benchmark $/door, reported cap rates, and quarterly transaction velocity across San Francisco, East Bay, Peninsula, and South Bay submarkets.",
-                },
-                {
-                    title: "In-place vs. pro-forma valuation P&L",
-                    body: "Model current NOI alongside stabilized market-rent upside and cap rate sensitivity to frame realistic pricing expectations.",
-                },
-                {
-                    title: "Likely-buyer list by submarket",
-                    body: "Connect your valuation directly to real local acquisition demand so owners trust your ability to execute.",
-                },
-            ],
-        },
-        appPreview: {
-            panel: "sales-comps",
-            browserUrl: "app.openmidmarket.com/analytics/sales-comps",
-            heading: "Inspect closed sales comps and valuation metrics",
-            subtitle: "Move seamlessly between closed multifamily trades, rent comps, and submarket trend charts.",
-        },
-        faqs: [
-            {
-                question: "What should a multifamily Broker Opinion of Value (BOV) include?",
-                answer: "A strong multifamily BOV combines an executive pricing range, in-place vs. pro-forma NOI and cap rate sensitivity, a photo-backed rent survey proving loss-to-lease, recent closed comparable sales ($/door and cap rates), submarket rent trends, and a targeted buyer list.",
-            },
-            {
-                question: "How fast can a broker generate a rent survey and valuation backup in OpenMidmarket?",
-                answer: "Instead of spending hours scraping rental sites and formatting comp grids, you enter the subject address and unit mix to pull photo-scored comps, market rent estimates, and export-ready Excel and PDF exhibits in seconds.",
-            },
-            {
-                question: "Can boutique and regional brokerages use OpenMidmarket without an enterprise CoStar seat?",
-                answer: "Yes. OpenMidmarket is built specifically for mid-market multifamily teams handling 5 to 100+ unit buildings who want fast, defensible BOV data without paying enterprise multi-year contracts.",
-            },
-        ],
-        footerCta: {
-            leadLine: "Win your next listing pitch",
             brandPrefix: "with",
         },
     },

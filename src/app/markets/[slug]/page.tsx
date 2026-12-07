@@ -186,14 +186,6 @@ export default async function MarketDetailPage({ params }: { params: Promise<{ s
                             Multifamily rent comps
                         </Link>
                     </li>
-                    <li>
-                        <Link
-                            href="/bov"
-                            className="inline-block rounded-full border border-gray-200/80 bg-white px-3.5 py-1.5 text-xs font-medium text-gray-900 transition-colors hover:border-blue-900/40 hover:text-blue-900 dark:border-gray-800 dark:bg-gray-900/60 dark:text-gray-100 dark:hover:border-blue-400/40 dark:hover:text-blue-400"
-                        >
-                            BOV software
-                        </Link>
-                    </li>
                 </ul>
             </section>
 
