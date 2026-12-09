@@ -1,16 +1,18 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import posthog from "posthog-js";
 import {
     HERO_COPY,
     HERO_COPY_TEST_FLAG,
+    HERO_PAGE_TITLES,
     type HeroCopy,
     type HeroVariant,
     heroVariantToTag,
     hidesHomepageSections,
     parseHeroVariant,
     persistHeroVariant,
+    readHeroOverride,
 } from "@/lib/hero-copy";
 import { isPostHogEnabled } from "@/lib/posthog-config";
 import { cn } from "@/lib/utils";
@@ -28,10 +30,13 @@ type HeroVariantContextValue = {
 
 const HeroVariantContext = createContext<HeroVariantContextValue>({ variant: "control" });
 
+const subscribeNoop = () => () => {};
+const getServerUrlOverride = (): HeroVariant | null => null;
+
 /**
- * Provides the active hero variant from server-resolved `searchParams` (`?tag=`),
- * falling back to the PostHog feature flag on the client only when no URL tag
- * was explicitly passed. This keeps SSR HTML clean (one H1, no hidden variants).
+ * Provides the active hero variant. SSR always renders `initialVariant` (`control`
+ * on `/`) so the page stays edge-cached with one clean H1; URL overrides (`?tag=`,
+ * `?hero=`) and PostHog feature flags apply after hydration on the client.
  */
 export function HeroVariantProvider({
     initialVariant = "control",
@@ -42,12 +47,17 @@ export function HeroVariantProvider({
     hasUrlOverride?: boolean;
     children: ReactNode;
 }) {
+    const locationOverride = useSyncExternalStore(subscribeNoop, readHeroOverride, getServerUrlOverride);
+    const urlOverride = hasUrlOverride ? initialVariant : locationOverride;
     const [flagVariant, setFlagVariant] = useState<HeroVariant | null>(null);
 
     useEffect(() => {
-        if (hasUrlOverride) {
-            persistHeroVariant(initialVariant);
-            if (isPostHogEnabled) posthog.register(heroAnalyticsProps(initialVariant));
+        if (urlOverride) {
+            if (!hasUrlOverride) {
+                document.title = HERO_PAGE_TITLES[urlOverride];
+            }
+            persistHeroVariant(urlOverride);
+            if (isPostHogEnabled) posthog.register(heroAnalyticsProps(urlOverride));
             return;
         }
         if (!isPostHogEnabled) return;
@@ -62,9 +72,9 @@ export function HeroVariantProvider({
 
         apply();
         return posthog.onFeatureFlags(apply);
-    }, [hasUrlOverride, initialVariant]);
+    }, [hasUrlOverride, urlOverride]);
 
-    const variant = hasUrlOverride ? initialVariant : (flagVariant ?? initialVariant);
+    const variant = urlOverride ?? flagVariant ?? initialVariant;
     return <HeroVariantContext.Provider value={{ variant }}>{children}</HeroVariantContext.Provider>;
 }
 
