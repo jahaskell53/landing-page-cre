@@ -37,6 +37,7 @@ import {
 } from "@/lib/research/monthly-november-2026";
 
 type RentSource = "zillow" | "crexi";
+type RentScale = "abs" | "rel";
 type SupplyMode = "inv" | "cuts" | "conc";
 type SalesView = "closed" | "active";
 type PolicyTab = "ballot" | "zoning";
@@ -47,6 +48,7 @@ type LineSeries = {
     lightColor: string;
     darkColor: string;
     values: readonly (number | null)[];
+    rawValues?: readonly (number | null)[];
 };
 
 function smoothPath(pts: readonly [number, number][]): string {
@@ -146,8 +148,8 @@ function SmoothCountyChart({
     step: number;
     showDelta?: boolean;
     formatY: (v: number) => string;
-    formatEnd: (v: number) => string;
-    formatTooltip: (v: number) => string;
+    formatEnd: (v: number, raw?: number | null) => string;
+    formatTooltip: (v: number, raw?: number | null) => string;
     ariaLabel: string;
 }) {
     const [isolatedKey, setIsolatedKey] = useState<CountyKey | null>(null);
@@ -196,6 +198,7 @@ function SmoothCountyChart({
                 {series.map((s) => {
                     const color = isDark ? s.darkColor : s.lightColor;
                     const latest = s.values[s.values.length - 1];
+                    const latestRaw = s.rawValues ? s.rawValues[s.rawValues.length - 1] : null;
                     const first = s.values.find((v) => v !== null) ?? null;
                     const delta = showDelta && first && latest !== null ? ((latest - first) / first) * 100 : null;
                     const dimmed = isolatedKey !== null && isolatedKey !== s.key;
@@ -216,7 +219,7 @@ function SmoothCountyChart({
                             </div>
                             <div className="mt-1 flex items-baseline gap-2 tabular-nums">
                                 <span className="text-base font-semibold text-gray-900 dark:text-gray-100">
-                                    {latest !== null ? formatEnd(latest) : "—"}
+                                    {latest !== null ? formatEnd(latest, latestRaw) : "—"}
                                 </span>
                                 {delta !== null ? (
                                     <span
@@ -226,6 +229,10 @@ function SmoothCountyChart({
                                     >
                                         {delta >= 0 ? "+" : ""}
                                         {delta.toFixed(0)}%
+                                    </span>
+                                ) : latestRaw !== null ? (
+                                    <span className="text-xs text-gray-500 dark:text-gray-400">
+                                        ${Math.round(latestRaw).toLocaleString()}
                                     </span>
                                 ) : null}
                             </div>
@@ -257,6 +264,19 @@ function SmoothCountyChart({
                             </g>
                         );
                     })}
+
+                    {yMin < 0 && yMax > 0 ? (
+                        <line
+                            x1={pad.l}
+                            y1={yp(0)}
+                            x2={W - pad.r}
+                            y2={yp(0)}
+                            className="stroke-gray-400 dark:stroke-gray-600"
+                            strokeWidth={1}
+                            strokeDasharray="3,3"
+                            opacity={0.6}
+                        />
+                    ) : null}
 
                     {labels.map((m, i) =>
                         visibleIndices.has(i) ? (
@@ -376,7 +396,7 @@ function SmoothCountyChart({
                                         {s.name}
                                     </span>
                                     <strong className="font-semibold text-gray-900 dark:text-gray-100">
-                                        {formatTooltip(s.values[safeHoverIdx] as number)}
+                                        {formatTooltip(s.values[safeHoverIdx] as number, s.rawValues ? s.rawValues[safeHoverIdx] : null)}
                                     </strong>
                                 </div>
                             ))}
@@ -391,6 +411,7 @@ function SmoothCountyChart({
 export function MonthlyReportClient() {
     const [bed, setBed] = useState<1 | 2>(1);
     const [rentSource, setRentSource] = useState<RentSource>("zillow");
+    const [rentScale, setRentScale] = useState<RentScale>("abs");
     const [supplyMode, setSupplyMode] = useState<SupplyMode>("inv");
     const [tier, setTier] = useState<AssetTier>("5-50");
     const [salesView, setSalesView] = useState<SalesView>("closed");
@@ -411,10 +432,29 @@ export function MonthlyReportClient() {
 
     const bedLabel = bed === 1 ? "1-Bedroom" : "2-Bedroom";
     const isCrexiRent = rentSource === "crexi";
-    const rentSeries: LineSeries[] = COUNTIES.map((c) => ({
-        ...c,
-        values: isCrexiRent ? CREXI_RENT_SERIES[bed][c.key] : RENT_SERIES[bed][c.key],
-    }));
+    const isRelativeRent = rentScale === "rel";
+    const rentBaseMonth = isCrexiRent ? "Nov ’25" : "Feb ’26";
+    const fmtRel = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
+    const fmtRelAxis = (v: number) => `${v > 0 ? "+" : ""}${Math.round(v)}%`;
+
+    const rentSeries: LineSeries[] = COUNTIES.map((c) => {
+        const raw = isCrexiRent ? CREXI_RENT_SERIES[bed][c.key] : RENT_SERIES[bed][c.key];
+        if (!isRelativeRent) {
+            return { ...c, values: raw };
+        }
+        const base = raw.find((v) => v !== null) ?? null;
+        return {
+            ...c,
+            values: raw.map((v) => (v === null || !base ? null : ((v - base) / base) * 100)),
+            rawValues: raw,
+        };
+    });
+
+    const relRentVals = isRelativeRent ? rentSeries.flatMap((s) => s.values.filter((v): v is number => v !== null)) : [];
+    const relMinRaw = relRentVals.length > 0 ? Math.min(0, ...relRentVals) : 0;
+    const relMaxRaw = relRentVals.length > 0 ? Math.max(10, ...relRentVals) : 30;
+    const relYMin = relMinRaw < 0 ? Math.floor(relMinRaw / 5) * 5 : 0;
+    const relYMax = Math.ceil((relMaxRaw + 2) / 5) * 5;
 
     const supplySeries: LineSeries[] =
         supplyMode === "inv"
@@ -559,22 +599,35 @@ export function MonthlyReportClient() {
                     <div className="space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <div>
-                                <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">Median Asking Rent — {bedLabel}</h3>
+                                <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+                                    {isRelativeRent ? `Rent Growth (${rentBaseMonth} = 0%) — ${bedLabel}` : `Median Asking Rent — ${bedLabel}`}
+                                </h3>
                                 <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
                                     {isCrexiRent
-                                        ? "Crexi 2–50u history · Nov ’25–Nov ’26 (YoY) · Hover a county to isolate"
-                                        : "Zillow non-REIT index · Feb–Nov ’26 · Hover a county to isolate"}
+                                        ? `Crexi 2–50u history · Nov ’25–Nov ’26 (${isRelativeRent ? "indexed %" : "YoY"}) · Hover a county to isolate`
+                                        : `Zillow non-REIT index · Feb–Nov ’26${isRelativeRent ? " (indexed %)" : ""} · Hover a county to isolate`}
                                 </p>
                             </div>
-                            <SegmentedSwitch
-                                ariaLabel="Rent data source"
-                                value={rentSource}
-                                onChange={setRentSource}
-                                options={[
-                                    { value: "zillow", label: "Zillow ’26" },
-                                    { value: "crexi", label: "Crexi 12M YoY" },
-                                ]}
-                            />
+                            <div className="flex flex-wrap gap-2">
+                                <SegmentedSwitch
+                                    ariaLabel="Rent data source"
+                                    value={rentSource}
+                                    onChange={setRentSource}
+                                    options={[
+                                        { value: "zillow", label: "Zillow ’26" },
+                                        { value: "crexi", label: "Crexi 12M YoY" },
+                                    ]}
+                                />
+                                <SegmentedSwitch
+                                    ariaLabel="Rent chart scale"
+                                    value={rentScale}
+                                    onChange={setRentScale}
+                                    options={[
+                                        { value: "abs", label: "Absolute" },
+                                        { value: "rel", label: "Relative %" },
+                                    ]}
+                                />
+                            </div>
                         </div>
                         <SmoothCountyChart
                             series={rentSeries}
@@ -583,11 +636,17 @@ export function MonthlyReportClient() {
                             visibleIndices={isCrexiRent ? CREXI_VISIBLE_MONTH_INDICES : VISIBLE_MONTH_INDICES}
                             gapIndex={isCrexiRent ? null : 7}
                             height={245}
-                            step={500}
-                            showDelta
-                            formatY={(v) => `$${Math.round(v).toLocaleString()}`}
-                            formatEnd={(v) => `$${Math.round(v).toLocaleString()}`}
-                            formatTooltip={(v) => `$${Math.round(v).toLocaleString()}`}
+                            yMinOverride={isRelativeRent ? relYMin : undefined}
+                            yMaxOverride={isRelativeRent ? relYMax : undefined}
+                            step={isRelativeRent ? 5 : 500}
+                            showDelta={!isRelativeRent}
+                            formatY={isRelativeRent ? fmtRelAxis : (v) => `$${Math.round(v).toLocaleString()}`}
+                            formatEnd={isRelativeRent ? fmtRel : (v) => `$${Math.round(v).toLocaleString()}`}
+                            formatTooltip={
+                                isRelativeRent
+                                    ? (v, raw) => (raw ? `${fmtRel(v)} ($${Math.round(raw).toLocaleString()})` : fmtRel(v))
+                                    : (v) => `$${Math.round(v).toLocaleString()}`
+                            }
                             ariaLabel={`Median asking rent by county for ${bedLabel} apartments`}
                         />
                         <p className="border-t border-gray-200/70 pt-3 text-xs text-gray-500 tabular-nums dark:border-gray-800 dark:text-gray-400">
