@@ -411,7 +411,7 @@ function SmoothCountyChart({
 export function MonthlyReportClient() {
     const [bed, setBed] = useState<1 | 2>(1);
     const [rentSource, setRentSource] = useState<RentSource>("zillow");
-    const [rentScale, setRentScale] = useState<RentScale>("abs");
+    const [rentScale, setRentScale] = useState<RentScale>("rel");
     const [supplyMode, setSupplyMode] = useState<SupplyMode>("inv");
     const [tier, setTier] = useState<AssetTier>("5-50");
     const [salesView, setSalesView] = useState<SalesView>("closed");
@@ -623,8 +623,8 @@ export function MonthlyReportClient() {
                                     value={rentScale}
                                     onChange={setRentScale}
                                     options={[
-                                        { value: "abs", label: "Absolute" },
                                         { value: "rel", label: "Relative %" },
+                                        { value: "abs", label: "Absolute" },
                                     ]}
                                 />
                             </div>
