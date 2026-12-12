@@ -14,7 +14,6 @@ import {
     COUNTIES,
     CREXI_MONTHS,
     CREXI_RENT_SERIES,
-    CREXI_RENT_YOY,
     CREXI_TOOLTIP_MONTHS,
     CREXI_VISIBLE_MONTH_INDICES,
     ECONOMY_SIGNALS,
@@ -410,7 +409,7 @@ function SmoothCountyChart({
 
 export function MonthlyReportClient() {
     const [bed, setBed] = useState<1 | 2>(1);
-    const [rentSource, setRentSource] = useState<RentSource>("zillow");
+    const [rentSource, setRentSource] = useState<RentSource>("crexi");
     const [rentScale, setRentScale] = useState<RentScale>("rel");
     const [supplyMode, setSupplyMode] = useState<SupplyMode>("inv");
     const [tier, setTier] = useState<AssetTier>("5-50");
@@ -598,24 +597,17 @@ export function MonthlyReportClient() {
                     {/* Visual 1: County Rent Curve */}
                     <div className="space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                            <div>
-                                <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                                    {isRelativeRent ? `Rent Growth (${rentBaseMonth} = 0%) — ${bedLabel}` : `Median Asking Rent — ${bedLabel}`}
-                                </h3>
-                                <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-                                    {isCrexiRent
-                                        ? `Crexi 2–50u history · Nov ’25–Nov ’26 (${isRelativeRent ? "indexed %" : "YoY"}) · Hover a county to isolate`
-                                        : `Zillow non-REIT index · Feb–Nov ’26${isRelativeRent ? " (indexed %)" : ""} · Hover a county to isolate`}
-                                </p>
-                            </div>
+                            <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+                                {isRelativeRent ? `Rent Growth (${rentBaseMonth} = 0%) — ${bedLabel}` : `Median Asking Rent — ${bedLabel}`}
+                            </h3>
                             <div className="flex flex-wrap gap-2">
                                 <SegmentedSwitch
                                     ariaLabel="Rent data source"
                                     value={rentSource}
                                     onChange={setRentSource}
                                     options={[
-                                        { value: "zillow", label: "Zillow ’26" },
                                         { value: "crexi", label: "Crexi 12M YoY" },
+                                        { value: "zillow", label: "Zillow ’26" },
                                     ]}
                                 />
                                 <SegmentedSwitch
@@ -649,11 +641,6 @@ export function MonthlyReportClient() {
                             }
                             ariaLabel={`Median asking rent by county for ${bedLabel} apartments`}
                         />
-                        <p className="border-t border-gray-200/70 pt-3 text-xs text-gray-500 tabular-nums dark:border-gray-800 dark:text-gray-400">
-                            {isCrexiRent
-                                ? "Deduplicated Crexi 2–50u building rent history · Continuous through Sep ’26 (no collection gap)"
-                                : CREXI_RENT_YOY[bed]}
-                        </p>
                     </div>
 
                     {/* Visual 2: Supply / Cuts / Concessions */}
