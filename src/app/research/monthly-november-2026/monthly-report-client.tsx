@@ -12,7 +12,11 @@ import {
     CITY_MOVERS,
     CONCESSIONS_SERIES,
     COUNTIES,
+    CREXI_MONTHS,
+    CREXI_RENT_SERIES,
     CREXI_RENT_YOY,
+    CREXI_TOOLTIP_MONTHS,
+    CREXI_VISIBLE_MONTH_INDICES,
     ECONOMY_SIGNALS,
     HERO_KPIS,
     INVENTORY_SERIES,
@@ -24,6 +28,7 @@ import {
     SALES_ACTIVE,
     SALES_CLOSED,
     SALES_TAKEAWAYS,
+    TOOLTIP_MONTHS,
     VISIBLE_MONTH_INDICES,
     ZONING_ITEMS,
     type AssetTier,
@@ -31,6 +36,7 @@ import {
     type CountyKey,
 } from "@/lib/research/monthly-november-2026";
 
+type RentSource = "zillow" | "crexi";
 type SupplyMode = "inv" | "cuts" | "conc";
 type SalesView = "closed" | "active";
 type PolicyTab = "ballot" | "zoning";
@@ -115,6 +121,10 @@ function SegmentedSwitch<T extends string | number>({
 
 function SmoothCountyChart({
     series,
+    labels = MONTHS,
+    tooltipLabels = TOOLTIP_MONTHS,
+    visibleIndices = VISIBLE_MONTH_INDICES,
+    gapIndex = 7,
     height = 245,
     yMinOverride,
     yMaxOverride,
@@ -126,6 +136,10 @@ function SmoothCountyChart({
     ariaLabel,
 }: {
     series: readonly LineSeries[];
+    labels?: readonly string[];
+    tooltipLabels?: readonly string[];
+    visibleIndices?: ReadonlySet<number>;
+    gapIndex?: number | null;
     height?: number;
     yMinOverride?: number;
     yMaxOverride?: number;
@@ -163,15 +177,16 @@ function SmoothCountyChart({
     const yMin = yMinOverride !== undefined ? yMinOverride : Math.floor((Math.min(...allVals) * 0.9) / step) * step;
     const yMax = yMaxOverride !== undefined ? yMaxOverride : Math.ceil((Math.max(...allVals) * 1.06) / step) * step;
 
-    const xp = (i: number) => pad.l + (i / (MONTHS.length - 1)) * pW;
+    const xp = (i: number) => pad.l + (i / (labels.length - 1)) * pW;
     const yp = (v: number) => pad.t + pH - ((v - yMin) / (yMax - yMin)) * pH;
-    const stepX = pW / (MONTHS.length - 1);
+    const stepX = pW / (labels.length - 1);
 
+    const safeHoverIdx = hoverIdx !== null && hoverIdx < labels.length ? hoverIdx : null;
     const activeHoverRows =
-        hoverIdx !== null
+        safeHoverIdx !== null
             ? series
-                  .filter((s) => s.values[hoverIdx] !== null)
-                  .sort((a, b) => (b.values[hoverIdx] ?? 0) - (a.values[hoverIdx] ?? 0))
+                  .filter((s) => s.values[safeHoverIdx] !== null && s.values[safeHoverIdx] !== undefined)
+                  .sort((a, b) => (b.values[safeHoverIdx] ?? 0) - (a.values[safeHoverIdx] ?? 0))
             : [];
 
     return (
@@ -243,19 +258,19 @@ function SmoothCountyChart({
                         );
                     })}
 
-                    {MONTHS.map((m, i) =>
-                        VISIBLE_MONTH_INDICES.has(i) ? (
-                            <text key={m} x={xp(i)} y={H - 6} textAnchor="middle" fontSize={12} className="fill-gray-500 dark:fill-gray-400">
+                    {labels.map((m, i) =>
+                        visibleIndices.has(i) ? (
+                            <text key={`${m}-${i}`} x={xp(i)} y={H - 6} textAnchor="middle" fontSize={12} className="fill-gray-500 dark:fill-gray-400">
                                 {m}
                             </text>
                         ) : null,
                     )}
 
-                    {hoverIdx !== null ? (
+                    {safeHoverIdx !== null ? (
                         <line
-                            x1={xp(hoverIdx)}
+                            x1={xp(safeHoverIdx)}
                             y1={pad.t}
-                            x2={xp(hoverIdx)}
+                            x2={xp(safeHoverIdx)}
                             y2={H - pad.b}
                             className="stroke-gray-400 dark:stroke-gray-500"
                             strokeWidth={1}
@@ -270,7 +285,7 @@ function SmoothCountyChart({
                         const post: [number, number][] = [];
                         s.values.forEach((v, i) => {
                             if (v === null) return;
-                            if (i < 7) pre.push([xp(i), yp(v)]);
+                            if (gapIndex === null || i < gapIndex) pre.push([xp(i), yp(v)]);
                             else post.push([xp(i), yp(v)]);
                         });
                         const lastVal = s.values[s.values.length - 1];
@@ -283,12 +298,16 @@ function SmoothCountyChart({
                                 {post.length > 1 ? (
                                     <path d={smoothPath(post)} fill="none" stroke={color} strokeWidth={2.5} strokeLinecap="round" />
                                 ) : null}
-                                {s.values[6] !== null && s.values[8] !== null ? (
+                                {gapIndex !== null &&
+                                gapIndex > 0 &&
+                                gapIndex < s.values.length - 1 &&
+                                s.values[gapIndex - 1] !== null &&
+                                s.values[gapIndex + 1] !== null ? (
                                     <line
-                                        x1={xp(6)}
-                                        y1={yp(s.values[6])}
-                                        x2={xp(8)}
-                                        y2={yp(s.values[8])}
+                                        x1={xp(gapIndex - 1)}
+                                        y1={yp(s.values[gapIndex - 1] as number)}
+                                        x2={xp(gapIndex + 1)}
+                                        y2={yp(s.values[gapIndex + 1] as number)}
                                         stroke={color}
                                         strokeWidth={1.5}
                                         strokeDasharray="3,4"
@@ -305,10 +324,10 @@ function SmoothCountyChart({
                                         strokeWidth={2}
                                     />
                                 ) : null}
-                                {hoverIdx !== null && s.values[hoverIdx] !== null ? (
+                                {safeHoverIdx !== null && s.values[safeHoverIdx] !== null && s.values[safeHoverIdx] !== undefined ? (
                                     <circle
-                                        cx={xp(hoverIdx)}
-                                        cy={yp(s.values[hoverIdx] as number)}
+                                        cx={xp(safeHoverIdx)}
+                                        cy={yp(s.values[safeHoverIdx] as number)}
                                         r={4.5}
                                         fill={color}
                                         className="stroke-white dark:stroke-gray-950"
@@ -319,13 +338,13 @@ function SmoothCountyChart({
                         );
                     })}
 
-                    {MONTHS.map((m, i) => {
-                        if (!series.some((s) => s.values[i] !== null)) return null;
+                    {labels.map((m, i) => {
+                        if (!series.some((s) => s.values[i] !== null && s.values[i] !== undefined)) return null;
                         const bx = i === 0 ? pad.l : xp(i) - stepX / 2;
-                        const bw = i === 0 || i === MONTHS.length - 1 ? stepX / 2 + 8 : stepX;
+                        const bw = i === 0 || i === labels.length - 1 ? stepX / 2 + 8 : stepX;
                         return (
                             <rect
-                                key={m}
+                                key={`${m}-${i}`}
                                 x={bx}
                                 y={pad.t}
                                 width={bw}
@@ -340,14 +359,14 @@ function SmoothCountyChart({
                 </svg>
 
                 {/* Clean Floating Month Summary Pill */}
-                {hoverIdx !== null && activeHoverRows.length > 0 ? (
+                {safeHoverIdx !== null && activeHoverRows.length > 0 ? (
                     <div
                         className={`pointer-events-none absolute top-2 z-10 min-w-[180px] rounded-xl border border-gray-200/90 bg-white/95 px-3.5 py-2.5 text-xs shadow-lg backdrop-blur dark:border-gray-800 dark:bg-gray-950/95 ${
-                            hoverIdx >= 5 ? "left-14" : "right-4"
+                            safeHoverIdx >= Math.floor(labels.length / 2) ? "left-14" : "right-4"
                         }`}
                     >
                         <div className="mb-1.5 border-b border-gray-200/80 pb-1 font-semibold text-gray-900 dark:border-gray-800 dark:text-gray-100">
-                            {MONTHS[hoverIdx]} 2026
+                            {tooltipLabels[safeHoverIdx] ?? labels[safeHoverIdx]}
                         </div>
                         <div className="space-y-1 tabular-nums">
                             {activeHoverRows.map((s) => (
@@ -357,7 +376,7 @@ function SmoothCountyChart({
                                         {s.name}
                                     </span>
                                     <strong className="font-semibold text-gray-900 dark:text-gray-100">
-                                        {formatTooltip(s.values[hoverIdx] as number)}
+                                        {formatTooltip(s.values[safeHoverIdx] as number)}
                                     </strong>
                                 </div>
                             ))}
@@ -371,6 +390,7 @@ function SmoothCountyChart({
 
 export function MonthlyReportClient() {
     const [bed, setBed] = useState<1 | 2>(1);
+    const [rentSource, setRentSource] = useState<RentSource>("zillow");
     const [supplyMode, setSupplyMode] = useState<SupplyMode>("inv");
     const [tier, setTier] = useState<AssetTier>("5-50");
     const [salesView, setSalesView] = useState<SalesView>("closed");
@@ -390,9 +410,10 @@ export function MonthlyReportClient() {
     }, []);
 
     const bedLabel = bed === 1 ? "1-Bedroom" : "2-Bedroom";
+    const isCrexiRent = rentSource === "crexi";
     const rentSeries: LineSeries[] = COUNTIES.map((c) => ({
         ...c,
-        values: RENT_SERIES[bed][c.key],
+        values: isCrexiRent ? CREXI_RENT_SERIES[bed][c.key] : RENT_SERIES[bed][c.key],
     }));
 
     const supplySeries: LineSeries[] =
@@ -536,12 +557,31 @@ export function MonthlyReportClient() {
 
                     {/* Visual 1: County Rent Curve */}
                     <div className="space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                            <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">Median Asking Rent — {bedLabel}</h3>
-                            <span className="text-xs text-gray-500 dark:text-gray-400">Hover a county to isolate</span>
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                            <div>
+                                <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">Median Asking Rent — {bedLabel}</h3>
+                                <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+                                    {isCrexiRent
+                                        ? "Crexi 2–50u history · Nov ’25–Nov ’26 (YoY) · Hover a county to isolate"
+                                        : "Zillow non-REIT index · Feb–Nov ’26 · Hover a county to isolate"}
+                                </p>
+                            </div>
+                            <SegmentedSwitch
+                                ariaLabel="Rent data source"
+                                value={rentSource}
+                                onChange={setRentSource}
+                                options={[
+                                    { value: "zillow", label: "Zillow ’26" },
+                                    { value: "crexi", label: "Crexi 12M YoY" },
+                                ]}
+                            />
                         </div>
                         <SmoothCountyChart
                             series={rentSeries}
+                            labels={isCrexiRent ? CREXI_MONTHS : MONTHS}
+                            tooltipLabels={isCrexiRent ? CREXI_TOOLTIP_MONTHS : TOOLTIP_MONTHS}
+                            visibleIndices={isCrexiRent ? CREXI_VISIBLE_MONTH_INDICES : VISIBLE_MONTH_INDICES}
+                            gapIndex={isCrexiRent ? null : 7}
                             height={245}
                             step={500}
                             showDelta
@@ -551,7 +591,9 @@ export function MonthlyReportClient() {
                             ariaLabel={`Median asking rent by county for ${bedLabel} apartments`}
                         />
                         <p className="border-t border-gray-200/70 pt-3 text-xs text-gray-500 tabular-nums dark:border-gray-800 dark:text-gray-400">
-                            {CREXI_RENT_YOY[bed]}
+                            {isCrexiRent
+                                ? "Deduplicated Crexi 2–50u building rent history · Continuous through Sep ’26 (no collection gap)"
+                                : CREXI_RENT_YOY[bed]}
                         </p>
                     </div>
 

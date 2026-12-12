@@ -28,7 +28,37 @@ export type CountyMeta = {
 };
 
 export const MONTHS = ["Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"] as const;
+export const TOOLTIP_MONTHS = [
+    "Feb 2026",
+    "Mar 2026",
+    "Apr 2026",
+    "May 2026",
+    "Jun 2026",
+    "Jul 2026",
+    "Aug 2026",
+    "Sep 2026",
+    "Oct 2026",
+    "Nov 2026",
+] as const;
 export const VISIBLE_MONTH_INDICES = new Set([0, 2, 4, 6, 8, 9]);
+
+export const CREXI_MONTHS = ["Nov ’25", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"] as const;
+export const CREXI_TOOLTIP_MONTHS = [
+    "Nov 2025",
+    "Dec 2025",
+    "Jan 2026",
+    "Feb 2026",
+    "Mar 2026",
+    "Apr 2026",
+    "May 2026",
+    "Jun 2026",
+    "Jul 2026",
+    "Aug 2026",
+    "Sep 2026",
+    "Oct 2026",
+    "Nov 2026",
+] as const;
+export const CREXI_VISIBLE_MONTH_INDICES = new Set([0, 2, 4, 6, 8, 10, 12]);
 
 export const COUNTIES: readonly CountyMeta[] = [
     { key: "sf", name: "San Francisco", lightColor: "#0f1f4b", darkColor: "#60a5fa" },
@@ -94,6 +124,21 @@ export const RENT_SERIES: Record<1 | 2, Record<CountyKey, readonly (number | nul
         sm: [3500, 3500, 3500, 3545, 3650, 3682, 3850, null, 3850, 3800],
         sc: [2950, 2995, 2999, 3075, 3000, 3100, 3200, null, 3200, 3205],
         al: [2500, 2550, 2550, 2595, 2595, 2600, 2600, null, 2600, 2650],
+    },
+};
+
+export const CREXI_RENT_SERIES: Record<1 | 2, Record<CountyKey, readonly (number | null)[]>> = {
+    1: {
+        sf: [3190, 3195, 3248, 3195, 3372, 3600, 3598, 3595, 3950, 4150, 4125, 4000, 4048],
+        sm: [2495, 2450, 2395, 2450, 2498, 2500, 2497, 2600, 2700, 2750, 2695, 2722, 2698],
+        sc: [2172, 2250, 2195, 2195, 2248, 2295, 2198, 2295, 2350, 2395, 2300, 2300, 2325],
+        al: [1895, 1895, 1995, 1945, 1950, 1918, 1995, 1995, 1995, 1995, 1975, 1995, 1995],
+    },
+    2: {
+        sf: [4250, 4200, 4222, 4422, 4295, 4595, 4600, 4548, 5272, 5495, 5400, 5595, 5500],
+        sm: [3025, 3295, 3200, 3300, 3300, 3072, 3295, 3450, 3400, 3495, 3822, 3325, 3468],
+        sc: [2750, 2722, 2750, 2750, 2892, 2795, 2895, 2795, 2795, 2992, 2898, 2795, 2795],
+        al: [2395, 2485, 2400, 2495, 2595, 2495, 2495, 2695, 2595, 2550, 2595, 2500, 2499],
     },
 };
 
