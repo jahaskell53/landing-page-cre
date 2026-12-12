@@ -3,9 +3,10 @@
  * Bay Area Mid-Market Multifamily Intelligence report (`/research/monthly-november-2026`).
  *
  * Rental figures come from OpenMidmarket's weekly non-REIT pure-apartment index
- * (Feb 16 – Nov 30, 2026). Closed sales cover trailing 12 months through Q3 2026
- * (excluding fractional SF TIC sales) paired with live November 2026 LoopNet
- * active inventory.
+ * (Feb 16 – Nov 30, 2026), cross-checked against Crexi 2–50u unit-rent history
+ * for Nov '25–Nov '26 YoY shifts. Closed sales cover deduplicated trailing 12
+ * months (Dec 2025 – Nov 2026, excluding fractional SF TICs and the Nov 2
+ * 48-building SF portfolio transfer) paired with live Nov 2026 LoopNet inventory.
  */
 import { ORGANIZATION_ID, SITE_ORIGIN, WEBSITE_ID } from "@/lib/organization";
 import { RESEARCH_HUB_PATH } from "@/lib/research/bay-area-report";
@@ -39,9 +40,14 @@ export const COUNTIES: readonly CountyMeta[] = [
 export const HERO_KPIS = [
     { label: "1BR Asking Rent", value: "$2,595", accent: false },
     { label: "2BR Asking Rent", value: "$3,200", accent: false },
-    { label: "Avg. Cap Rate (5–50u)", value: "5.42%", accent: true },
+    { label: "Avg. Cap Rate (5–50u)", value: "5.51%", accent: true },
     { label: "Active Units / wk", value: "2,359", accent: false },
 ] as const;
+
+export const CREXI_RENT_YOY: Record<1 | 2, string> = {
+    1: "Crexi 2–50u YoY (Nov ’25–Nov ’26): SF +26.9% · San Mateo +8.1% · Santa Clara +7.0% · Alameda +5.3%",
+    2: "Crexi 2–50u YoY (Nov ’25–Nov ’26): SF +29.4% · San Mateo +14.6% · Santa Clara +1.6% · Alameda +4.3%",
+};
 
 export const BRIEF_SHIFTS = [
     {
@@ -57,7 +63,7 @@ export const BRIEF_SHIFTS = [
         body: "Weekly 1BR supply fell 26%–27% YTD across Alameda, Santa Clara, and San Mateo.",
     },
     {
-        stat: "6.70% cap",
+        stat: "6.77% cap",
         tone: "success" as const,
         lead: "Only Alameda clears above debt cost.",
         body: "Against 6.45% agency loans, SF, San Mateo, and Santa Clara all trade in negative leverage.",
@@ -195,16 +201,16 @@ export type ActiveSalesRow = {
 
 export const SALES_CLOSED: Record<AssetTier, readonly ClosedSalesRow[]> = {
     "5-50": [
-        { county: "San Francisco", cap: "5.07%", q3cap: "5.35%", ppu: "$383,333", ppsf: "$470", vol: "188", dom: "106d" },
-        { county: "San Mateo", cap: "4.92%", q3cap: "—", ppu: "$354,167", ppsf: "$368", vol: "53", dom: "82d" },
-        { county: "Santa Clara", cap: "5.04%", q3cap: "4.44%", ppu: "$296,154", ppsf: "$433", vol: "66", dom: "84d" },
-        { county: "Alameda", cap: "6.70%", q3cap: "7.70%", ppu: "$202,000", ppsf: "$293", vol: "128", dom: "124d" },
+        { county: "San Francisco", cap: "4.99%", q3cap: "4.84%", ppu: "$359,375", ppsf: "$468", vol: "269", dom: "147d" },
+        { county: "San Mateo", cap: "4.65%", q3cap: "4.27%", ppu: "$359,375", ppsf: "$383", vol: "67", dom: "101d" },
+        { county: "Santa Clara", cap: "5.09%", q3cap: "5.09%", ppu: "$291,612", ppsf: "$478", vol: "112", dom: "97d" },
+        { county: "Alameda", cap: "6.77%", q3cap: "7.31%", ppu: "$192,763", ppsf: "$274", vol: "209", dom: "146d" },
     ],
     "2-4": [
-        { county: "San Francisco", cap: "4.88%", q3cap: "4.05%", ppu: "$715,000", ppsf: "$595", vol: "759", dom: "72d" },
-        { county: "San Mateo", cap: "3.98%", q3cap: "3.85%", ppu: "$700,000", ppsf: "$600", vol: "135", dom: "106d" },
-        { county: "Santa Clara", cap: "4.20%", q3cap: "4.29%", ppu: "$647,500", ppsf: "$688", vol: "311", dom: "69d" },
-        { county: "Alameda", cap: "5.53%", q3cap: "4.06%", ppu: "$334,782", ppsf: "$365", vol: "549", dom: "90d" },
+        { county: "San Francisco", cap: "5.18%", q3cap: "4.48%", ppu: "$743,333", ppsf: "$611", vol: "865", dom: "90d" },
+        { county: "San Mateo", cap: "3.81%", q3cap: "4.22%", ppu: "$656,000", ppsf: "$585", vol: "116", dom: "82d" },
+        { county: "Santa Clara", cap: "4.28%", q3cap: "4.31%", ppu: "$610,000", ppsf: "$675", vol: "349", dom: "110d" },
+        { county: "Alameda", cap: "5.74%", q3cap: "6.37%", ppu: "$330,000", ppsf: "$358", vol: "649", dom: "124d" },
     ],
 };
 
@@ -227,16 +233,16 @@ export type CapPeriod = "ttm" | "q3" | "ask";
 
 export const CAP_COMPARE: Record<CapPeriod, readonly { name: string; val: number | null }[]> = {
     ttm: [
-        { name: "Alameda", val: 6.7 },
-        { name: "San Francisco", val: 5.07 },
-        { name: "Santa Clara", val: 5.04 },
-        { name: "San Mateo", val: 4.92 },
+        { name: "Alameda", val: 6.77 },
+        { name: "Santa Clara", val: 5.09 },
+        { name: "San Francisco", val: 4.99 },
+        { name: "San Mateo", val: 4.65 },
     ],
     q3: [
-        { name: "Alameda", val: 7.7 },
-        { name: "San Francisco", val: 5.35 },
-        { name: "Santa Clara", val: 4.44 },
-        { name: "San Mateo", val: null },
+        { name: "Alameda", val: 7.31 },
+        { name: "Santa Clara", val: 5.09 },
+        { name: "San Francisco", val: 4.84 },
+        { name: "San Mateo", val: 4.27 },
     ],
     ask: [
         { name: "Alameda", val: 6.17 },
@@ -268,9 +274,9 @@ export const LOAN_TERMS: Record<AssetTier, { note: string; rows: readonly { term
 };
 
 export const SALES_TAKEAWAYS = [
-    { lead: "Alameda’s 150 bps gap.", body: "Sellers ask 6.17% while Q3 closed at 7.70% — leaving 40% stale ≥180d." },
-    { lead: "SF 5–50u stays liquid.", body: "Lowest cut rate (13.6%) and deepest volume (188 TTM trades)." },
-    { lead: "Use GRM on 2–4 units.", body: "Owner-users push SF/Peninsula pricing to $700k+/unit (15×–17× GRM)." },
+    { lead: "Alameda’s 114 bps gap.", body: "Sellers ask 6.17% while Q3 closed at 7.31% — leaving 40% stale ≥180d." },
+    { lead: "SF 5–50u stays liquid.", body: "Lowest cut rate (13.6%) and deepest volume (269 single-asset TTM trades + 48 portfolio transfers)." },
+    { lead: "Use GRM on 2–4 units.", body: "Owner-users push SF/Peninsula pricing to $656k–$743k/unit (15×–17× GRM)." },
 ] as const;
 
 export const ECONOMY_SIGNALS = [
@@ -355,7 +361,7 @@ export function monthlyNov2026JsonLd(): Record<string, unknown> {
                 name: MONTHLY_NOV_2026_TITLE,
                 description: MONTHLY_NOV_2026_DESCRIPTION,
                 datePublished: "2026-12-11",
-                dateModified: "2026-12-11",
+                dateModified: "2026-12-12",
                 inLanguage: "en-US",
                 isPartOf: { "@id": WEBSITE_ID },
                 publisher: { "@id": ORGANIZATION_ID, name: ORGANIZATION_NAME },

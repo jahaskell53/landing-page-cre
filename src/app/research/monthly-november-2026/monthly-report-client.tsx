@@ -12,6 +12,7 @@ import {
     CITY_MOVERS,
     CONCESSIONS_SERIES,
     COUNTIES,
+    CREXI_RENT_YOY,
     ECONOMY_SIGNALS,
     HERO_KPIS,
     INVENTORY_SERIES,
@@ -549,6 +550,9 @@ export function MonthlyReportClient() {
                             formatTooltip={(v) => `$${Math.round(v).toLocaleString()}`}
                             ariaLabel={`Median asking rent by county for ${bedLabel} apartments`}
                         />
+                        <p className="border-t border-gray-200/70 pt-3 text-xs text-gray-500 tabular-nums dark:border-gray-800 dark:text-gray-400">
+                            {CREXI_RENT_YOY[bed]}
+                        </p>
                     </div>
 
                     {/* Visual 2: Supply / Cuts / Concessions */}
@@ -718,14 +722,14 @@ export function MonthlyReportClient() {
                         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
                             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                                 {salesView === "closed"
-                                    ? `${tier} Units · Verified Closed Sales (TTM through Q3 2026)`
+                                    ? `${tier} Units · Verified Closed Sales (TTM Dec 2025 – Nov 2026)`
                                     : `${tier} Units · Live Active Inventory & Price Cuts (November 2026)`}
                             </h3>
                             <span className="text-xs text-gray-500 dark:text-gray-400">
                                 {salesView === "closed"
                                     ? is24
                                         ? "Focus on $/Unit and $/SqFt; 2–4u cap rates are owner-user skewed"
-                                        : "Excludes fractional SF TIC single-unit sales"
+                                        : "Excludes SF TICs & Nov 2 48-bldg portfolio; Alameda/San Mateo Nov partial"
                                     : "0.0% of 5–50u listings raised price (1.7% in 2–4u)"}
                             </span>
                         </div>
@@ -1120,13 +1124,15 @@ export function MonthlyReportClient() {
                             <div className="mt-4 max-w-2xl space-y-2.5 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
                                 <p>
                                     <strong className="text-gray-900 dark:text-gray-100">Rents (Feb 16–Nov 30, 2026):</strong> OpenMidmarket weekly
-                                    Zillow non-REIT pure apartment index ($501–$29,999/mo; SFR/townhomes excluded). September had a collection gap.
-                                    City spotlight requires ≥30 active Nov units.
+                                    Zillow non-REIT pure apartment index ($501–$29,999/mo; SFR/townhomes excluded). September had a collection gap;
+                                    Nov ’25–Nov ’26 YoY figures cross-check against Crexi 2–50u unit-rent history. City spotlight requires ≥30 active
+                                    Nov units.
                                 </p>
                                 <p>
-                                    <strong className="text-gray-900 dark:text-gray-100">Sales &amp; Listings:</strong> Verified county-recorder /
-                                    Crexi closed comps (TTM Q4 2025–Q3 2026 due to ~60-day recorder lag, excluding fractional SF TICs) paired with
-                                    live Nov 2026 LoopNet active listings.
+                                    <strong className="text-gray-900 dark:text-gray-100">Sales &amp; Listings:</strong> Deduplicated county-recorder /
+                                    Crexi closed comps (TTM Dec 2025 – Nov 2026, excluding fractional SF TICs and the Nov 2 48-building SF portfolio
+                                    transfer; Alameda/San Mateo Nov public records remain partial due to recorder lag) paired with live Nov 2026
+                                    LoopNet active listings.
                                 </p>
                                 <p>
                                     <strong className="text-gray-900 dark:text-gray-100">External:</strong> FRED (Nov 30 closes), Freddie Mac /
