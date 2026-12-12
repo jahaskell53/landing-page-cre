@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { AUDIENCE_SLUGS } from "@/lib/audience-pages";
 import { MARKET_SLUGS, marketPath } from "@/lib/markets/catalog";
 import { BAY_AREA_REPORT_PATH, RESEARCH_HUB_PATH } from "@/lib/research/bay-area-report";
+import { MONTHLY_NOV_2026_PATH } from "@/lib/research/monthly-november-2026";
 import { SITE_ORIGIN } from "@/lib/organization";
 import { WORKFLOW_SLUGS } from "@/lib/workflow-pages";
 
@@ -46,6 +47,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             lastModified: now,
             changeFrequency: "weekly",
             priority: 0.8,
+        },
+        {
+            url: `${SITE_ORIGIN}${MONTHLY_NOV_2026_PATH}`,
+            lastModified: new Date("2026-12-11"),
+            changeFrequency: "monthly",
+            priority: 0.9,
         },
         {
             url: `${SITE_ORIGIN}${BAY_AREA_REPORT_PATH}`,

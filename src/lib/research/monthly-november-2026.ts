@@ -1,0 +1,378 @@
+/**
+ * Verified November 2026 dataset and SEO metadata for the OpenMidmarket Monthly
+ * Bay Area Mid-Market Multifamily Intelligence report (`/research/monthly-november-2026`).
+ *
+ * Rental figures come from OpenMidmarket's weekly non-REIT pure-apartment index
+ * (Feb 16 – Nov 30, 2026). Closed sales cover trailing 12 months through Q3 2026
+ * (excluding fractional SF TIC sales) paired with live November 2026 LoopNet
+ * active inventory.
+ */
+import { ORGANIZATION_ID, SITE_ORIGIN, WEBSITE_ID } from "@/lib/organization";
+import { RESEARCH_HUB_PATH } from "@/lib/research/bay-area-report";
+import { canonicalUrl, ORGANIZATION_NAME } from "@/lib/seo";
+
+export const MONTHLY_NOV_2026_PATH = "/research/monthly-november-2026";
+export const MONTHLY_NOV_2026_TITLE = "OpenMidmarket Monthly: SF & Bay Area Mid-Market Multifamily Intelligence — November 2026";
+export const MONTHLY_NOV_2026_SHORT_TITLE = "SF & Bay Area Mid-Market Multifamily Intelligence — November 2026";
+export const MONTHLY_NOV_2026_DESCRIPTION =
+    "November 2026 Bay Area mid-market multifamily report covering 2–4 and 5–50 unit rents, supply, cap rates, GRM, active price cuts, commercial loan terms, WARN Act signals, and 2027 ballot/zoning deadlines across SF, San Mateo, Santa Clara, and Alameda Counties.";
+
+export type CountyKey = "sf" | "sm" | "sc" | "al";
+
+export type CountyMeta = {
+    key: CountyKey;
+    name: string;
+    lightColor: string;
+    darkColor: string;
+};
+
+export const MONTHS = ["Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"] as const;
+export const VISIBLE_MONTH_INDICES = new Set([0, 2, 4, 6, 8, 9]);
+
+export const COUNTIES: readonly CountyMeta[] = [
+    { key: "sf", name: "San Francisco", lightColor: "#0f1f4b", darkColor: "#60a5fa" },
+    { key: "sm", name: "San Mateo", lightColor: "#0284c7", darkColor: "#38bdf8" },
+    { key: "sc", name: "Santa Clara", lightColor: "#0d9488", darkColor: "#2dd4bf" },
+    { key: "al", name: "Alameda", lightColor: "#d97706", darkColor: "#fbbf24" },
+];
+
+export const HERO_KPIS = [
+    { label: "1BR Asking Rent", value: "$2,595", accent: false },
+    { label: "2BR Asking Rent", value: "$3,200", accent: false },
+    { label: "Avg. Cap Rate (5–50u)", value: "5.42%", accent: true },
+    { label: "Active Units / wk", value: "2,359", accent: false },
+] as const;
+
+export const BRIEF_SHIFTS = [
+    {
+        stat: "31.8% cuts",
+        tone: "accent" as const,
+        lead: "SF rents hit a wall.",
+        body: "1BRs flattened at $4,195 and nearly a third of multi-week SF listings cut price in November.",
+    },
+    {
+        stat: "-26% supply",
+        tone: "success" as const,
+        lead: "Outside SF, inventory drained fast.",
+        body: "Weekly 1BR supply fell 26%–27% YTD across Alameda, Santa Clara, and San Mateo.",
+    },
+    {
+        stat: "6.70% cap",
+        tone: "success" as const,
+        lead: "Only Alameda clears above debt cost.",
+        body: "Against 6.45% agency loans, SF, San Mateo, and Santa Clara all trade in negative leverage.",
+    },
+    {
+        stat: "0% raised",
+        tone: "error" as const,
+        lead: "Sellers are cutting, not pushing.",
+        body: "21.9% of active 5–50u listings and 29.3% of 2–4u listings trimmed price by month-end.",
+    },
+    {
+        stat: "Jan 1 cliff",
+        tone: "warning" as const,
+        lead: "East Bay taxes jump while Peninsula wins.",
+        body: "Berkeley W/X and Oakland FF hit Jan 1; Redwood City defeated Measure E rent control.",
+    },
+] as const;
+
+export const RENT_SERIES: Record<1 | 2, Record<CountyKey, readonly (number | null)[]>> = {
+    1: {
+        sf: [3295, 3350, 3500, 3650, 3795, 3995, 4100, null, 4200, 4195],
+        sm: [2550, 2595, 2650, 2650, 2695, 2750, 2775, null, 2795, 2800],
+        sc: [2375, 2395, 2395, 2400, 2425, 2500, 2500, null, 2595, 2525],
+        al: [1995, 2000, 2000, 2050, 2095, 2095, 2118, null, 2150, 2150],
+    },
+    2: {
+        sf: [4900, 4950, 4995, 5000, 5369, 5500, 6100, null, 6000, 5995],
+        sm: [3500, 3500, 3500, 3545, 3650, 3682, 3850, null, 3850, 3800],
+        sc: [2950, 2995, 2999, 3075, 3000, 3100, 3200, null, 3200, 3205],
+        al: [2500, 2550, 2550, 2595, 2595, 2600, 2600, null, 2600, 2650],
+    },
+};
+
+export const INVENTORY_SERIES: Record<1 | 2, Record<CountyKey, readonly (number | null)[]>> = {
+    1: {
+        sf: [250, 250, 227, 193, 219, 231, 238, null, 271, 278],
+        sm: [189, 171, 149, 154, 142, 138, 135, null, 121, 137],
+        sc: [365, 334, 333, 335, 295, 270, 249, null, 258, 267],
+        al: [576, 589, 566, 545, 518, 526, 525, null, 418, 426],
+    },
+    2: {
+        sf: [183, 182, 169, 163, 162, 162, 169, null, 239, 245],
+        sm: [145, 159, 131, 115, 111, 128, 125, null, 160, 161],
+        sc: [402, 389, 370, 402, 399, 369, 340, null, 321, 326],
+        al: [709, 654, 648, 660, 671, 648, 582, null, 505, 519],
+    },
+};
+
+export const RENT_CUTS_SERIES: Record<CountyKey, readonly (number | null)[]> = {
+    sf: [null, 12.0, 10.2, 11.3, 13.3, 14.7, 9.7, null, 23.3, 31.8],
+    sm: [null, 9.6, 11.1, 12.1, 11.4, 10.7, 8.4, null, 10.8, 16.4],
+    sc: [null, 11.4, 10.5, 11.8, 15.5, 11.6, 12.2, null, 10.1, 15.2],
+    al: [null, 11.2, 11.7, 9.2, 13.3, 7.3, 7.0, null, 7.0, 14.0],
+};
+
+export const CONCESSIONS_SERIES: Record<1 | 2, Record<CountyKey, readonly (number | null)[]>> = {
+    1: {
+        sf: [1.2, 0.4, 0.5, 0.0, 0.2, 0.6, 1.1, null, 1.0, 1.1],
+        sm: [1.1, 1.0, 2.4, 2.7, 2.0, 1.5, 0.0, null, 0.9, 0.9],
+        sc: [3.7, 3.2, 2.5, 2.5, 2.7, 2.3, 2.3, null, 1.3, 1.6],
+        al: [5.7, 4.7, 3.1, 3.0, 3.3, 3.4, 4.4, null, 3.4, 3.3],
+    },
+    2: {
+        sf: [0.0, 0.0, 0.0, 0.0, 0.2, 0.4, 0.6, null, 0.4, 0.4],
+        sm: [2.1, 3.2, 4.7, 3.6, 4.1, 2.6, 1.6, null, 3.7, 2.6],
+        sc: [2.3, 2.1, 2.0, 2.1, 1.8, 2.0, 2.2, null, 1.2, 1.7],
+        al: [5.2, 5.3, 4.3, 3.7, 3.1, 2.8, 2.8, null, 4.9, 4.0],
+    },
+};
+
+export type CityMover = {
+    city: string;
+    rent: string;
+    mom: number;
+    ytd: string;
+    units: number;
+};
+
+export const CITY_MOVERS: Record<1 | 2, { rising: readonly CityMover[]; softening: readonly CityMover[] }> = {
+    1: {
+        rising: [
+            { city: "Palo Alto", rent: "$3,395", mom: 6.1, ytd: "+7.9%", units: 52 },
+            { city: "Burlingame", rent: "$2,850", mom: 3.6, ytd: "+5.8%", units: 31 },
+            { city: "Berkeley", rent: "$2,350", mom: 2.2, ytd: "+4.4%", units: 134 },
+        ],
+        softening: [
+            { city: "Alameda", rent: "$2,175", mom: -5.2, ytd: "+3.8%", units: 45 },
+            { city: "Sunnyvale", rent: "$2,525", mom: -4.7, ytd: "+6.5%", units: 65 },
+            { city: "Emeryville", rent: "$2,400", mom: -4.0, ytd: "+14.3%", units: 42 },
+        ],
+    },
+    2: {
+        rising: [
+            { city: "Palo Alto", rent: "$4,620", mom: 4.5, ytd: "+17.0%", units: 53 },
+            { city: "Santa Clara", rent: "$3,450", mom: 4.5, ytd: "+17.1%", units: 54 },
+            { city: "Fremont", rent: "$2,977", mom: 2.7, ytd: "+11.1%", units: 57 },
+        ],
+        softening: [
+            { city: "Daly City", rent: "$3,350", mom: -6.9, ytd: "+6.3%", units: 30 },
+            { city: "Campbell", rent: "$2,995", mom: -6.4, ytd: "+4.5%", units: 36 },
+            { city: "Redwood City", rent: "$4,000", mom: -2.4, ytd: "+8.1%", units: 47 },
+        ],
+    },
+};
+
+export const RENT_TAKEAWAYS = [
+    { lead: "Price SF turns sharp.", body: "Over-testing $4,200+ in winter costs weeks of vacancy." },
+    { lead: "Track cuts, not free months.", body: "SF landlords trim face rent (31.8%) rather than ad concessions (1.0%)." },
+    { lead: "Hold East Bay renewals.", body: "Shrinking inventory backs steady Oakland and Peninsula pricing." },
+] as const;
+
+export type AssetTier = "5-50" | "2-4";
+
+export type ClosedSalesRow = {
+    county: string;
+    cap: string;
+    q3cap: string;
+    ppu: string;
+    ppsf: string;
+    vol: string;
+    dom: string;
+};
+
+export type ActiveSalesRow = {
+    county: string;
+    cap: string;
+    grm: string;
+    ppu: string;
+    ppsf: string;
+    active: string;
+    cuts: string;
+    avgCut: string;
+    stale: string;
+};
+
+export const SALES_CLOSED: Record<AssetTier, readonly ClosedSalesRow[]> = {
+    "5-50": [
+        { county: "San Francisco", cap: "5.07%", q3cap: "5.35%", ppu: "$383,333", ppsf: "$470", vol: "188", dom: "106d" },
+        { county: "San Mateo", cap: "4.92%", q3cap: "—", ppu: "$354,167", ppsf: "$368", vol: "53", dom: "82d" },
+        { county: "Santa Clara", cap: "5.04%", q3cap: "4.44%", ppu: "$296,154", ppsf: "$433", vol: "66", dom: "84d" },
+        { county: "Alameda", cap: "6.70%", q3cap: "7.70%", ppu: "$202,000", ppsf: "$293", vol: "128", dom: "124d" },
+    ],
+    "2-4": [
+        { county: "San Francisco", cap: "4.88%", q3cap: "4.05%", ppu: "$715,000", ppsf: "$595", vol: "759", dom: "72d" },
+        { county: "San Mateo", cap: "3.98%", q3cap: "3.85%", ppu: "$700,000", ppsf: "$600", vol: "135", dom: "106d" },
+        { county: "Santa Clara", cap: "4.20%", q3cap: "4.29%", ppu: "$647,500", ppsf: "$688", vol: "311", dom: "69d" },
+        { county: "Alameda", cap: "5.53%", q3cap: "4.06%", ppu: "$334,782", ppsf: "$365", vol: "549", dom: "90d" },
+    ],
+};
+
+export const SALES_ACTIVE: Record<AssetTier, readonly ActiveSalesRow[]> = {
+    "5-50": [
+        { county: "San Francisco", cap: "5.70%", grm: "11.77×", ppu: "$364,500", ppsf: "$330", active: "44", cuts: "13.6%", avgCut: "-9.6%", stale: "15.9%" },
+        { county: "San Mateo", cap: "4.51%", grm: "14.78×", ppu: "$448,684", ppsf: "$653", active: "20", cuts: "15.0%", avgCut: "-4.9%", stale: "30.0%" },
+        { county: "Santa Clara", cap: "5.21%", grm: "12.13×", ppu: "$360,417", ppsf: "$465", active: "30", cuts: "23.3%", avgCut: "-4.4%", stale: "33.3%" },
+        { county: "Alameda", cap: "6.17%", grm: "9.86×", ppu: "$250,000", ppsf: "$310", active: "75", cuts: "28.0%", avgCut: "-9.3%", stale: "40.0%" },
+    ],
+    "2-4": [
+        { county: "San Francisco", cap: "5.19%", grm: "15.76×", ppu: "$607,500", ppsf: "$430", active: "18", cuts: "27.8%", avgCut: "-7.1%", stale: "16.7%" },
+        { county: "San Mateo", cap: "4.83%", grm: "16.81×", ppu: "$561,875", ppsf: "$552", active: "4", cuts: "25.0%", avgCut: "-9.0%", stale: "0.0%" },
+        { county: "Santa Clara", cap: "4.39%", grm: "15.31×", ppu: "$470,000", ppsf: "$515", active: "19", cuts: "21.1%", avgCut: "-7.6%", stale: "15.8%" },
+        { county: "Alameda", cap: "6.14%", grm: "10.99×", ppu: "$298,750", ppsf: "$425", active: "17", cuts: "41.2%", avgCut: "-8.4%", stale: "41.2%" },
+    ],
+};
+
+export type CapPeriod = "ttm" | "q3" | "ask";
+
+export const CAP_COMPARE: Record<CapPeriod, readonly { name: string; val: number | null }[]> = {
+    ttm: [
+        { name: "Alameda", val: 6.7 },
+        { name: "San Francisco", val: 5.07 },
+        { name: "Santa Clara", val: 5.04 },
+        { name: "San Mateo", val: 4.92 },
+    ],
+    q3: [
+        { name: "Alameda", val: 7.7 },
+        { name: "San Francisco", val: 5.35 },
+        { name: "Santa Clara", val: 4.44 },
+        { name: "San Mateo", val: null },
+    ],
+    ask: [
+        { name: "Alameda", val: 6.17 },
+        { name: "San Francisco", val: 5.7 },
+        { name: "Santa Clara", val: 5.21 },
+        { name: "San Mateo", val: 4.51 },
+    ],
+};
+
+export const LOAN_TERMS: Record<AssetTier, { note: string; rows: readonly { term: string; rate: string; dscr: string; ltv: string }[] }> = {
+    "5-50": {
+        note: "Agency terms require 1.25× DSCR, which typically caps actual Bay Area LTV at 50%–62% outside Alameda. Bridge rates exclude rate-cap cost.",
+        rows: [
+            { term: "2-Year Bridge (IO)", rate: "6.75%–8.90%", dscr: "1.00×–1.10×", ltv: "70%–75%" },
+            { term: "5-Year Fixed", rate: "6.05%–6.80%", dscr: "1.25× min", ltv: "75% max" },
+            { term: "7-Year Fixed", rate: "6.10%–6.75%", dscr: "1.25× min", ltv: "80% max" },
+            { term: "10-Year Fixed", rate: "6.01%–6.61%", dscr: "1.25× min", ltv: "80% max" },
+        ],
+    },
+    "2-4": {
+        note: "Conventional 2–4u investment loans cap at 75% LTV (25% down). Par 30-yr DSCR fixed runs ~7.12% at 70% LTV (+12.5 bps 2–4u adjustment).",
+        rows: [
+            { term: "2-Year Rehab (IO)", rate: "8.50%–10.50%", dscr: "0.75×–1.00×", ltv: "75%–80%" },
+            { term: "5-Year DSCR ARM", rate: "6.75%–7.35%", dscr: "1.00×–1.15×", ltv: "75%–80%" },
+            { term: "7-Year DSCR ARM", rate: "6.85%–7.45%", dscr: "1.00×–1.20×", ltv: "75%–80%" },
+            { term: "10-Year / 30-Yr Fix", rate: "7.10%–7.50%", dscr: "1.00×–1.20×", ltv: "75% max" },
+        ],
+    },
+};
+
+export const SALES_TAKEAWAYS = [
+    { lead: "Alameda’s 150 bps gap.", body: "Sellers ask 6.17% while Q3 closed at 7.70% — leaving 40% stale ≥180d." },
+    { lead: "SF 5–50u stays liquid.", body: "Lowest cut rate (13.6%) and deepest volume (188 TTM trades)." },
+    { lead: "Use GRM on 2–4 units.", body: "Owner-users push SF/Peninsula pricing to $700k+/unit (15×–17× GRM)." },
+] as const;
+
+export const ECONOMY_SIGNALS = [
+    {
+        county: "San Francisco",
+        tag: "Net capital inflow",
+        tone: "success" as const,
+        metric1: "9.74M SF",
+        label1: "AI office footprint",
+        metric2: "2,589",
+        label2: "WARN workers YTD",
+        lead: "Anthropic’s $81.3B IPO",
+        body: "& $240M AI housing fund buoy luxury demand, but non-AI renters are balking above $4,200.",
+    },
+    {
+        county: "San Mateo",
+        tag: "Redwood City rebound",
+        tone: "success" as const,
+        metric1: "$111.2M",
+        label1: "RWC office loan",
+        metric2: "1,553",
+        label2: "WARN workers YTD",
+        lead: "RWC captured 36% of Peninsula leases.",
+        body: "Scarce Class A pushes high earners into renovated Caltrain Class B/C stock.",
+    },
+    {
+        county: "Santa Clara",
+        tag: "Bifurcated tech",
+        tone: "warning" as const,
+        metric1: "Nvidia HQ",
+        label1: "+ 1M SF Hadrian",
+        metric2: "3,369",
+        label2: "WARN workers YTD",
+        lead: "AI hardware hiring lifts 2BRs",
+        body: "(+4.5% MoM in Palo Alto & Santa Clara) while legacy-tech cuts soften Sunnyvale 1BRs.",
+    },
+    {
+        county: "Alameda",
+        tag: "Spillover demand",
+        tone: "warning" as const,
+        metric1: "8.3%",
+        label1: "Direct ind. vacancy",
+        metric2: "3,250",
+        label2: "WARN workers YTD",
+        lead: "A $2,045/mo discount to SF",
+        body: "keeps Oakland & Berkeley transit corridors tight despite soft local industrial leasing.",
+    },
+] as const;
+
+export type PolicyItem = {
+    name: string;
+    status: string;
+    tone: "error" | "warning" | "success" | "accent";
+    impact: string;
+};
+
+export const BALLOT_ITEMS: readonly PolicyItem[] = [
+    { name: "Berkeley Measure W", status: "Eff. Jan 1, 2027", tone: "error", impact: "Adds 3.0% ($1.9M+) and 3.5% ($3.0M+) transfer-tax cliffs; hits >80% of listings." },
+    { name: "Berkeley Measure X", status: "Eff. Jan 1, 2027", tone: "error", impact: "Drops tenant-association threshold to 5+ units; caps banked rent hikes at 10%/yr." },
+    { name: "Oakland Measure FF", status: "Eff. Jan 1, 2027", tone: "error", impact: "Ends foreclosure transfer-tax exemption on 5+ units (1–4u remain exempt)." },
+    { name: "SF Proposition J", status: "Eff. Mar 1, 2027", tone: "warning", impact: "Taxes 5+u foreclosures at 2.25%–5.50% (Prop I failed 51.7%–48.3%)." },
+    { name: "Redwood City Measure E", status: "Defeated · 53.7% No", tone: "success", impact: "Local rent control rejected (certified Dec 3); Peninsula stays under AB 1482." },
+    { name: "2027 CA Landlord Laws", status: "Jan 1 & Apr 1, 2027", tone: "warning", impact: "Eviction-service rules (AB 747/2042), AI photo tags (AB 2025), pet rules (SB 1296), active SB 721 fines." },
+];
+
+export const ZONING_ITEMS: readonly PolicyItem[] = [
+    { name: "California SB 79", status: "Active Jul 1, 2026", tone: "success", impact: "By-right 65–75 ft & 100–120 du/ac within 0.5 mi of BART/Caltrain (bars rent-controlled demos)." },
+    { name: "San Mateo Plan 2040", status: "Proposed Nov 30", tone: "accent", impact: "Six new high-density & mixed-use districts along Caltrain and El Camino Real (7,015 RHNA units)." },
+    { name: "Mountain View Upzoning", status: "Approved Nov 24", tone: "success", impact: "Council approved residential overhaul adding capacity for 10,000–16,000 new homes." },
+    { name: "San Jose & ADU Play", status: "Permanent Dec 2", tone: "success", impact: "San Jose made construction tax breaks permanent; ADU upside now pitched on >21% of listings." },
+];
+
+export function monthlyNov2026JsonLd(): Record<string, unknown> {
+    const url = canonicalUrl(MONTHLY_NOV_2026_PATH);
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Report",
+                "@id": `${url}#report`,
+                url,
+                name: MONTHLY_NOV_2026_TITLE,
+                description: MONTHLY_NOV_2026_DESCRIPTION,
+                datePublished: "2026-12-11",
+                dateModified: "2026-12-11",
+                inLanguage: "en-US",
+                isPartOf: { "@id": WEBSITE_ID },
+                publisher: { "@id": ORGANIZATION_ID, name: ORGANIZATION_NAME },
+                about: {
+                    "@type": "Place",
+                    name: "San Francisco Bay Area, CA",
+                },
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": `${url}#breadcrumb`,
+                itemListElement: [
+                    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+                    { "@type": "ListItem", position: 2, name: "Research", item: canonicalUrl(RESEARCH_HUB_PATH) },
+                    { "@type": "ListItem", position: 3, name: "Monthly Report — November 2026", item: url },
+                ],
+            },
+        ],
+    };
+}

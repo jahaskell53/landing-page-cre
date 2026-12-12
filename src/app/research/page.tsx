@@ -12,6 +12,11 @@ import {
     RESEARCH_HUB_PATH,
     researchHubJsonLd,
 } from "@/lib/research/bay-area-report";
+import {
+    MONTHLY_NOV_2026_DESCRIPTION,
+    MONTHLY_NOV_2026_PATH,
+    MONTHLY_NOV_2026_SHORT_TITLE,
+} from "@/lib/research/monthly-november-2026";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 3600;
@@ -45,19 +50,41 @@ export default async function ResearchHubPage() {
         <MarketPageShell jsonLd={researchHubJsonLd()} hero={hero}>
             <section>
                 <h2 className="mb-4 text-lg font-semibold tracking-tight text-gray-900 sm:text-xl dark:text-gray-100">Reports</h2>
-                <Link
-                    href={BAY_AREA_REPORT_PATH}
-                    className="group flex items-start justify-between gap-4 rounded-xl border border-gray-200/80 bg-white p-5 shadow-2xs transition-all hover:border-blue-900/40 hover:shadow-xs sm:p-6 dark:border-gray-800 dark:bg-gray-900/50 dark:hover:border-blue-400/40"
-                >
-                    <div>
-                        <p className="text-xs font-semibold tracking-wider text-blue-900 uppercase dark:text-blue-400">Quarterly · Live data</p>
-                        <p className="mt-1.5 text-lg font-semibold tracking-tight text-gray-900 group-hover:text-blue-900 dark:text-gray-100 dark:group-hover:text-blue-400">
-                            {bayAreaReportDocumentTitle(report)}
-                        </p>
-                        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">{bayAreaReportDescription(report)}</p>
-                    </div>
-                    <ArrowRight className="mt-1 size-4 shrink-0 text-gray-400/70 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-900 dark:group-hover:text-blue-400" />
-                </Link>
+                <div className="space-y-4">
+                    <Link
+                        href={MONTHLY_NOV_2026_PATH}
+                        className="group flex items-start justify-between gap-4 rounded-xl border border-gray-200/80 bg-white p-5 shadow-2xs transition-all hover:border-blue-900/40 hover:shadow-xs sm:p-6 dark:border-gray-800 dark:bg-gray-900/50 dark:hover:border-blue-400/40"
+                    >
+                        <div>
+                            <p className="text-xs font-semibold tracking-wider text-blue-900 uppercase dark:text-blue-400">
+                                Monthly · November 2026
+                            </p>
+                            <p className="mt-1.5 text-lg font-semibold tracking-tight text-gray-900 group-hover:text-blue-900 dark:text-gray-100 dark:group-hover:text-blue-400">
+                                {MONTHLY_NOV_2026_SHORT_TITLE}
+                            </p>
+                            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                                {MONTHLY_NOV_2026_DESCRIPTION}
+                            </p>
+                        </div>
+                        <ArrowRight className="mt-1 size-4 shrink-0 text-gray-400/70 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-900 dark:group-hover:text-blue-400" />
+                    </Link>
+
+                    <Link
+                        href={BAY_AREA_REPORT_PATH}
+                        className="group flex items-start justify-between gap-4 rounded-xl border border-gray-200/80 bg-white p-5 shadow-2xs transition-all hover:border-blue-900/40 hover:shadow-xs sm:p-6 dark:border-gray-800 dark:bg-gray-900/50 dark:hover:border-blue-400/40"
+                    >
+                        <div>
+                            <p className="text-xs font-semibold tracking-wider text-blue-900 uppercase dark:text-blue-400">Quarterly · Live data</p>
+                            <p className="mt-1.5 text-lg font-semibold tracking-tight text-gray-900 group-hover:text-blue-900 dark:text-gray-100 dark:group-hover:text-blue-400">
+                                {bayAreaReportDocumentTitle(report)}
+                            </p>
+                            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                                {bayAreaReportDescription(report)}
+                            </p>
+                        </div>
+                        <ArrowRight className="mt-1 size-4 shrink-0 text-gray-400/70 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-900 dark:group-hover:text-blue-400" />
+                    </Link>
+                </div>
             </section>
 
             <section>
