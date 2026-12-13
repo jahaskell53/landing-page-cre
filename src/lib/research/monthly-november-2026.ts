@@ -81,19 +81,19 @@ export const CREXI_RENT_YOY: Record<1 | 2, string> = {
 
 export const BRIEF_SHIFTS = [
     {
-        stat: "31.8% cuts",
+        stat: "32% cuts",
         tone: "accent" as const,
         lead: "SF rents hit a wall.",
-        body: "1BRs flattened at $4,195 and nearly a third of multi-week SF listings cut price in November.",
+        body: "1BRs flattened around $4,200 and nearly a third of multi-week SF listings cut price in November.",
     },
     {
         stat: "-26% supply",
         tone: "accent" as const,
         lead: "Outside SF, inventory drained fast.",
-        body: "Weekly 1BR supply fell 26%–27% YTD across Alameda, Santa Clara, and San Mateo.",
+        body: "Weekly 1BR supply fell 26%–28% YTD across Alameda, Santa Clara, and San Mateo.",
     },
     {
-        stat: "6.77% cap",
+        stat: "6.8% cap",
         tone: "accent" as const,
         lead: "Only Alameda clears above debt cost.",
         body: "Against 6.45% agency loans, SF, San Mateo, and Santa Clara all trade in negative leverage.",
@@ -102,7 +102,7 @@ export const BRIEF_SHIFTS = [
         stat: "0% raised",
         tone: "accent" as const,
         lead: "Sellers are cutting, not pushing.",
-        body: "21.9% of active 5–50u listings and 29.3% of 2–4u listings trimmed price by month-end.",
+        body: "22% of active 5–50u listings and 29% of 2–4u listings trimmed price by month-end.",
     },
     {
         stat: "Jan 1 cliff",
@@ -193,52 +193,52 @@ export const CITY_MOVERS: Record<MoverWindow, Record<1 | 2, { rising: readonly C
     mom: {
         1: {
             rising: [
-                { city: "Palo Alto", rent: "$3,395", change: 6.1, secondaryLabel: "YTD +7.9%", units: 52 },
-                { city: "Burlingame", rent: "$2,850", change: 3.6, secondaryLabel: "YTD +5.8%", units: 31 },
-                { city: "Berkeley", rent: "$2,350", change: 2.2, secondaryLabel: "YTD +4.4%", units: 134 },
+                { city: "Palo Alto", rent: "$3,400", change: 6.1, secondaryLabel: "YTD +8%", units: 52 },
+                { city: "Burlingame", rent: "$2,900", change: 3.6, secondaryLabel: "YTD +6%", units: 31 },
+                { city: "Berkeley", rent: "$2,400", change: 2.2, secondaryLabel: "YTD +4%", units: 134 },
             ],
             lagging: [
-                { city: "Alameda", rent: "$2,175", change: -5.2, secondaryLabel: "YTD +3.8%", units: 45 },
-                { city: "Sunnyvale", rent: "$2,525", change: -4.7, secondaryLabel: "YTD +6.5%", units: 65 },
-                { city: "Emeryville", rent: "$2,400", change: -4.0, secondaryLabel: "YTD +14.3%", units: 42 },
+                { city: "Alameda", rent: "$2,200", change: -5.2, secondaryLabel: "YTD +4%", units: 45 },
+                { city: "Sunnyvale", rent: "$2,500", change: -4.7, secondaryLabel: "YTD +7%", units: 65 },
+                { city: "Emeryville", rent: "$2,400", change: -4.0, secondaryLabel: "YTD +14%", units: 42 },
             ],
         },
         2: {
             rising: [
-                { city: "Palo Alto", rent: "$4,620", change: 4.5, secondaryLabel: "YTD +17.0%", units: 53 },
-                { city: "Santa Clara", rent: "$3,450", change: 4.5, secondaryLabel: "YTD +17.1%", units: 54 },
-                { city: "Fremont", rent: "$2,977", change: 2.7, secondaryLabel: "YTD +11.1%", units: 57 },
+                { city: "Palo Alto", rent: "$4,600", change: 4.5, secondaryLabel: "YTD +17%", units: 53 },
+                { city: "Santa Clara", rent: "$3,500", change: 4.5, secondaryLabel: "YTD +17%", units: 54 },
+                { city: "Fremont", rent: "$3,000", change: 2.7, secondaryLabel: "YTD +11%", units: 57 },
             ],
             lagging: [
-                { city: "Daly City", rent: "$3,350", change: -6.9, secondaryLabel: "YTD +6.3%", units: 30 },
-                { city: "Campbell", rent: "$2,995", change: -6.4, secondaryLabel: "YTD +4.5%", units: 36 },
-                { city: "Redwood City", rent: "$4,000", change: -2.4, secondaryLabel: "YTD +8.1%", units: 47 },
+                { city: "Daly City", rent: "$3,400", change: -6.9, secondaryLabel: "YTD +6%", units: 30 },
+                { city: "Campbell", rent: "$3,000", change: -6.4, secondaryLabel: "YTD +5%", units: 36 },
+                { city: "Redwood City", rent: "$4,000", change: -2.4, secondaryLabel: "YTD +8%", units: 47 },
             ],
         },
     },
     ytd: {
         1: {
             rising: [
-                { city: "San Francisco", rent: "$4,150", change: 22.0, secondaryLabel: "Raw +27.1% · ±2.0%", units: 539 },
-                { city: "San Mateo", rent: "$2,825", change: 14.8, secondaryLabel: "Raw +12.5% · ±3.4%", units: 56 },
-                { city: "Mountain View", rent: "$2,800", change: 10.8, secondaryLabel: "Raw +20.6% · ±2.7%", units: 41 },
+                { city: "San Francisco", rent: "$4,200", change: 22.0, secondaryLabel: "Raw +27% · ±2%", units: 539 },
+                { city: "San Mateo", rent: "$2,800", change: 14.8, secondaryLabel: "Raw +13% · ±3%", units: 56 },
+                { city: "Mountain View", rent: "$2,800", change: 10.8, secondaryLabel: "Raw +21% · ±3%", units: 41 },
             ],
             lagging: [
-                { city: "San Jose", rent: "$2,250", change: 1.9, secondaryLabel: "Raw +4.3% · ±1.6%", units: 191 },
-                { city: "Hayward", rent: "$1,950", change: 2.5, secondaryLabel: "Raw +3.1% · ±5.9%", units: 42 },
-                { city: "San Leandro", rent: "$1,995", change: 5.7, secondaryLabel: "Raw +5.3% · ±3.1%", units: 46 },
+                { city: "San Jose", rent: "$2,300", change: 1.9, secondaryLabel: "Raw +4% · ±2%", units: 191 },
+                { city: "Hayward", rent: "$2,000", change: 2.5, secondaryLabel: "Raw +3% · ±6%", units: 42 },
+                { city: "San Leandro", rent: "$2,000", change: 5.7, secondaryLabel: "Raw +5% · ±3%", units: 46 },
             ],
         },
         2: {
             rising: [
-                { city: "San Francisco", rent: "$5,995", change: 17.7, secondaryLabel: "Raw +22.4% · ±2.0%", units: 487 },
-                { city: "San Mateo", rent: "$3,925", change: 14.4, secondaryLabel: "Raw +6.5% · ±3.0%", units: 36 },
-                { city: "Mountain View", rent: "$3,450", change: 9.1, secondaryLabel: "Raw +9.4% · ±3.6%", units: 45 },
+                { city: "San Francisco", rent: "$6,000", change: 17.7, secondaryLabel: "Raw +22% · ±2%", units: 487 },
+                { city: "San Mateo", rent: "$3,900", change: 14.4, secondaryLabel: "Raw +7% · ±3%", units: 36 },
+                { city: "Mountain View", rent: "$3,500", change: 9.1, secondaryLabel: "Raw +9% · ±4%", units: 45 },
             ],
             lagging: [
-                { city: "Berkeley", rent: "$2,975", change: -0.5, secondaryLabel: "Raw +1.5% · ±2.0%", units: 104 },
-                { city: "San Leandro", rent: "$2,490", change: 0.3, secondaryLabel: "Raw +2.2% · ±2.1%", units: 57 },
-                { city: "San Jose", rent: "$2,991", change: 2.9, secondaryLabel: "Raw +7.0% · ±1.2%", units: 231 },
+                { city: "Berkeley", rent: "$3,000", change: -0.5, secondaryLabel: "Raw +2% · ±2%", units: 104 },
+                { city: "San Leandro", rent: "$2,500", change: 0.3, secondaryLabel: "Raw +2% · ±2%", units: 57 },
+                { city: "San Jose", rent: "$3,000", change: 2.9, secondaryLabel: "Raw +7% · ±1%", units: 231 },
             ],
         },
     },
@@ -247,11 +247,11 @@ export const CITY_MOVERS: Record<MoverWindow, Record<1 | 2, { rising: readonly C
 export const RENT_TAKEAWAYS = [
     {
         lead: "Don't overprice SF vacancies.",
-        body: "SF 1BR rents stalled at $4,195 in November — asking $4,200+ in winter usually just leaves units sitting empty for extra weeks.",
+        body: "SF 1BR rents stalled around $4,200 in November — asking $4,200+ in winter usually just leaves units sitting empty for extra weeks.",
     },
     {
         lead: "Watch price cuts, not free months.",
-        body: "Almost no SF landlords advertise free months (1.4%). Instead, nearly a third (31.8%) cut their asking rent directly.",
+        body: "Almost no SF landlords advertise free months (1.4%). Instead, nearly a third (32%) cut their asking rent directly.",
     },
     {
         lead: "Hold firm on East Bay and Peninsula renewals.",
@@ -285,31 +285,31 @@ export type ActiveSalesRow = {
 
 export const SALES_CLOSED: Record<AssetTier, readonly ClosedSalesRow[]> = {
     "5-50": [
-        { county: "San Francisco", cap: "4.99%", q3cap: "4.84%", ppu: "$359,375", ppsf: "$468", vol: "269", dom: "147d" },
-        { county: "San Mateo", cap: "4.65%", q3cap: "4.27%", ppu: "$359,375", ppsf: "$383", vol: "67", dom: "101d" },
-        { county: "Santa Clara", cap: "5.09%", q3cap: "5.09%", ppu: "$291,612", ppsf: "$478", vol: "112", dom: "97d" },
-        { county: "Alameda", cap: "6.77%", q3cap: "7.31%", ppu: "$192,763", ppsf: "$274", vol: "209", dom: "146d" },
+        { county: "San Francisco", cap: "5.0%", q3cap: "4.8%", ppu: "$359k", ppsf: "$468", vol: "269", dom: "147d" },
+        { county: "San Mateo", cap: "4.7%", q3cap: "4.3%", ppu: "$359k", ppsf: "$383", vol: "67", dom: "101d" },
+        { county: "Santa Clara", cap: "5.1%", q3cap: "5.1%", ppu: "$292k", ppsf: "$478", vol: "112", dom: "97d" },
+        { county: "Alameda", cap: "6.8%", q3cap: "7.3%", ppu: "$193k", ppsf: "$274", vol: "209", dom: "146d" },
     ],
     "2-4": [
-        { county: "San Francisco", cap: "5.18%", q3cap: "4.48%", ppu: "$743,333", ppsf: "$611", vol: "865", dom: "90d" },
-        { county: "San Mateo", cap: "3.81%", q3cap: "4.22%", ppu: "$656,000", ppsf: "$585", vol: "116", dom: "82d" },
-        { county: "Santa Clara", cap: "4.28%", q3cap: "4.31%", ppu: "$610,000", ppsf: "$675", vol: "349", dom: "110d" },
-        { county: "Alameda", cap: "5.74%", q3cap: "6.37%", ppu: "$330,000", ppsf: "$358", vol: "649", dom: "124d" },
+        { county: "San Francisco", cap: "5.2%", q3cap: "4.5%", ppu: "$743k", ppsf: "$611", vol: "865", dom: "90d" },
+        { county: "San Mateo", cap: "3.8%", q3cap: "4.2%", ppu: "$656k", ppsf: "$585", vol: "116", dom: "82d" },
+        { county: "Santa Clara", cap: "4.3%", q3cap: "4.3%", ppu: "$610k", ppsf: "$675", vol: "349", dom: "110d" },
+        { county: "Alameda", cap: "5.7%", q3cap: "6.4%", ppu: "$330k", ppsf: "$358", vol: "649", dom: "124d" },
     ],
 };
 
 export const SALES_ACTIVE: Record<AssetTier, readonly ActiveSalesRow[]> = {
     "5-50": [
-        { county: "San Francisco", cap: "5.70%", grm: "11.77×", ppu: "$364,500", ppsf: "$330", active: "44", cuts: "13.6%", avgCut: "-9.6%", stale: "15.9%" },
-        { county: "San Mateo", cap: "4.51%", grm: "14.78×", ppu: "$448,684", ppsf: "$653", active: "20", cuts: "15.0%", avgCut: "-4.9%", stale: "30.0%" },
-        { county: "Santa Clara", cap: "5.21%", grm: "12.13×", ppu: "$360,417", ppsf: "$465", active: "30", cuts: "23.3%", avgCut: "-4.4%", stale: "33.3%" },
-        { county: "Alameda", cap: "6.17%", grm: "9.86×", ppu: "$250,000", ppsf: "$310", active: "75", cuts: "28.0%", avgCut: "-9.3%", stale: "40.0%" },
+        { county: "San Francisco", cap: "5.7%", grm: "11.8×", ppu: "$365k", ppsf: "$330", active: "44", cuts: "14%", avgCut: "-9.6%", stale: "16%" },
+        { county: "San Mateo", cap: "4.5%", grm: "14.8×", ppu: "$449k", ppsf: "$653", active: "20", cuts: "15%", avgCut: "-4.9%", stale: "30%" },
+        { county: "Santa Clara", cap: "5.2%", grm: "12.1×", ppu: "$360k", ppsf: "$465", active: "30", cuts: "23%", avgCut: "-4.4%", stale: "33%" },
+        { county: "Alameda", cap: "6.2%", grm: "9.9×", ppu: "$250k", ppsf: "$310", active: "75", cuts: "28%", avgCut: "-9.3%", stale: "40%" },
     ],
     "2-4": [
-        { county: "San Francisco", cap: "5.19%", grm: "15.76×", ppu: "$607,500", ppsf: "$430", active: "18", cuts: "27.8%", avgCut: "-7.1%", stale: "16.7%" },
-        { county: "San Mateo", cap: "4.83%", grm: "16.81×", ppu: "$561,875", ppsf: "$552", active: "4", cuts: "25.0%", avgCut: "-9.0%", stale: "0.0%" },
-        { county: "Santa Clara", cap: "4.39%", grm: "15.31×", ppu: "$470,000", ppsf: "$515", active: "19", cuts: "21.1%", avgCut: "-7.6%", stale: "15.8%" },
-        { county: "Alameda", cap: "6.14%", grm: "10.99×", ppu: "$298,750", ppsf: "$425", active: "17", cuts: "41.2%", avgCut: "-8.4%", stale: "41.2%" },
+        { county: "San Francisco", cap: "5.2%", grm: "15.8×", ppu: "$608k", ppsf: "$430", active: "18", cuts: "28%", avgCut: "-7.1%", stale: "17%" },
+        { county: "San Mateo", cap: "4.8%", grm: "16.8×", ppu: "$562k", ppsf: "$552", active: "4", cuts: "25%", avgCut: "-9.0%", stale: "0%" },
+        { county: "Santa Clara", cap: "4.4%", grm: "15.3×", ppu: "$470k", ppsf: "$515", active: "19", cuts: "21%", avgCut: "-7.6%", stale: "16%" },
+        { county: "Alameda", cap: "6.1%", grm: "11.0×", ppu: "$299k", ppsf: "$425", active: "17", cuts: "41%", avgCut: "-8.4%", stale: "41%" },
     ],
 };
 
@@ -360,24 +360,24 @@ export const LOAN_TERMS: Record<AssetTier, { note: string; rows: readonly { term
 export const SALES_TAKEAWAYS = [
     {
         lead: "Alameda sellers are priced too high.",
-        body: "Sellers are asking a 6.17% cap rate while buyers closed Q3 at 7.31% — leaving 40% of listings unsold for 6+ months.",
+        body: "Sellers are asking a 6.2% cap rate while buyers closed Q3 at 7.3% — leaving 40% of listings unsold for 6+ months.",
     },
     {
         lead: "SF 5–50u buildings are still moving.",
-        body: "Fewest price cuts (13.6%) and the most volume over the past year (269 single-building sales, plus 48 in a Nov 2 portfolio deal).",
+        body: "Fewest price cuts (14%) and the most volume over the past year (269 single-building sales, plus 48 in a Nov 2 portfolio deal).",
     },
     {
         lead: "Skip cap rates on 2–4 units.",
-        body: "Buyers living in one unit push SF and Peninsula prices to $656k–$743k/unit — compare by price per unit or annual rent multiple (15×–17× GRM).",
+        body: "Buyers living in one unit push SF and Peninsula prices to $660k–$740k/unit — compare by price per unit or annual rent multiple (15×–17× GRM).",
     },
 ] as const;
 
 export const ECONOMY_SIGNALS = [
     {
         county: "San Francisco",
-        metric1: "9.74M sq ft",
+        metric1: "9.7M sq ft",
         label1: "AI office space (+37% YTD)",
-        metric2: "2,589",
+        metric2: "2,600",
         label2: "Layoff notices YTD",
         summary: "AI hiring and IPO wealth support high-end demand, but everyday renters are hitting a ceiling.",
         detail: "AI companies now occupy 13.6% of San Francisco’s leased office space. Anthropic’s $81.3B IPO created massive employee wealth, and OpenAI and Anthropic backed a new $240M fund to restart stalled housing projects. Outside AI, however, renters are pushing back once 1-bedroom prices cross $4,200/month.",
@@ -386,16 +386,16 @@ export const ECONOMY_SIGNALS = [
         county: "San Mateo",
         metric1: "1.8M sq ft",
         label1: "Q3 office leasing (7-yr high)",
-        metric2: "1,553",
+        metric2: "1,600",
         label2: "Layoff notices YTD",
         summary: "SF’s AI office boom is spilling down 101, and a $1,300/mo rent discount is pulling commuters onto Caltrain.",
         detail: "San Mateo County hit a 29-quarter high in Q3 office leasing (1.8M sq ft), with AI and robotics firms like Replit (147K sq ft in Foster City), Skydio, and Sunday AI signing 1.1M+ sq ft of new leases—mostly in North and Central County alongside Hadrian’s 1M sq ft South SF campus. At ~$1,300/mo less than SF for a 1BR (and ~$2,000/mo less for a 2BR) along electric Caltrain, Mid-Peninsula supply dropped 28% and quality-adjusted San Mateo rents jumped ~14%–15% YTD.",
     },
     {
         county: "Santa Clara",
-        metric1: "693K sq ft",
+        metric1: "690K sq ft",
         label1: "Nvidia HQ expansion",
-        metric2: "3,369",
+        metric2: "3,400",
         label2: "Layoff notices YTD",
         summary: "AI hardware hiring is lifting 2-bedrooms, while older tech layoffs weigh on 1-bedrooms.",
         detail: "Santa Clara approved Nvidia’s 693,000 sq ft headquarters expansion in November, and AI firms like Databricks are adding big offices—pushing 2-bedroom rents up 4.5% in a single month in Palo Alto and Santa Clara. At the same time, Santa Clara logged the Bay Area’s highest layoff count, cooling 1-bedroom rents in cities like Sunnyvale.",
@@ -404,10 +404,10 @@ export const ECONOMY_SIGNALS = [
         county: "Alameda",
         metric1: "8.3%",
         label1: "Warehouse vacancy",
-        metric2: "3,250",
+        metric2: "3,300",
         label2: "Layoff notices YTD",
         summary: "Local job growth is slow, but SF’s high rents keep East Bay apartments full.",
-        detail: "East Bay warehouse rents are down 3.6% from last year and local layoffs remain elevated. Even so, renting a 1-bedroom in Alameda County costs about $2,045/month less than San Francisco—driving steady commuter demand into Oakland and Berkeley neighborhoods near BART.",
+        detail: "East Bay warehouse rents are down 3.6% from last year and local layoffs remain elevated. Even so, renting a 1-bedroom in Alameda County costs about $2,000/month less than San Francisco—driving steady commuter demand into Oakland and Berkeley neighborhoods near BART.",
     },
 ] as const;
 

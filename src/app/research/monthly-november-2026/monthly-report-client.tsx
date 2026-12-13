@@ -1126,7 +1126,7 @@ export function MonthlyReportClient() {
                                 const cy = capPad.t + idx * rowH + rowH / 2;
                                 const spread = it.val !== null ? it.val - 6.45 : null;
                                 const spreadText =
-                                    spread !== null ? `${spread >= 0 ? "+" : ""}${spread.toFixed(2)}%` : "";
+                                    spread !== null ? `${spread >= 0 ? "+" : ""}${spread.toFixed(1)}%` : "";
                                 return (
                                     <g key={it.name}>
                                         <text
@@ -1164,7 +1164,7 @@ export function MonthlyReportClient() {
                                                     fontWeight={600}
                                                     className="fill-gray-900 dark:fill-gray-100"
                                                 >
-                                                    {it.val.toFixed(2)}%{" "}
+                                                    {it.val.toFixed(1)}%{" "}
                                                     <tspan
                                                         fontWeight={500}
                                                         className={
