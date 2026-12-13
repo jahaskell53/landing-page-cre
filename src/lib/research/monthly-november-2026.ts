@@ -13,8 +13,8 @@ import { RESEARCH_HUB_PATH } from "@/lib/research/bay-area-report";
 import { canonicalUrl, ORGANIZATION_NAME } from "@/lib/seo";
 
 export const MONTHLY_NOV_2026_PATH = "/research/monthly-november-2026";
-export const MONTHLY_NOV_2026_TITLE = "OpenMidmarket Monthly: SF & Bay Area Mid-Market Multifamily Intelligence — November 2026";
-export const MONTHLY_NOV_2026_SHORT_TITLE = "SF & Bay Area Mid-Market Multifamily Intelligence — November 2026";
+export const MONTHLY_NOV_2026_TITLE = "OpenMidmarket Monthly: Bay Area Mid-Market Multifamily Intelligence — November 2026";
+export const MONTHLY_NOV_2026_SHORT_TITLE = "Bay Area Mid-Market Multifamily Intelligence — November 2026";
 export const MONTHLY_NOV_2026_DESCRIPTION =
     "November 2026 Bay Area mid-market multifamily report covering 2–4 and 5–50 unit rents, supply, cap rates, GRM, active price cuts, commercial loan terms, WARN Act signals, and 2027 ballot/zoning deadlines across SF, San Mateo, Santa Clara, and Alameda Counties.";
 

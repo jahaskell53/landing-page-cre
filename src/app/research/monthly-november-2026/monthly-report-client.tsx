@@ -537,7 +537,7 @@ export function MonthlyReportClient() {
                     </p>
 
                     <h1 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight text-gray-900 sm:text-5xl sm:leading-[1.08] dark:text-gray-100">
-                        SF &amp; Bay Area Mid-Market Multifamily Intelligence
+                        Bay Area Mid-Market Multifamily Intelligence
                     </h1>
 
                     <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-600 dark:text-gray-400">
