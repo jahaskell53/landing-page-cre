@@ -33,6 +33,7 @@ import {
     type AssetTier,
     type CapPeriod,
     type CountyKey,
+    type MoverWindow,
 } from "@/lib/research/monthly-november-2026";
 
 type RentSource = "zillow" | "crexi";
@@ -413,6 +414,7 @@ export function MonthlyReportClient() {
     const [rentScale, setRentScale] = useState<RentScale>("rel");
     const [supplyMode, setSupplyMode] = useState<SupplyMode>("inv");
     const [supplyScale, setSupplyScale] = useState<RentScale>("abs");
+    const [moverWindow, setMoverWindow] = useState<MoverWindow>("mom");
     const [tier, setTier] = useState<AssetTier>("5-50");
     const [salesView, setSalesView] = useState<SalesView>("closed");
     const [capPeriod, setCapPeriod] = useState<CapPeriod>("ttm");
@@ -496,8 +498,12 @@ export function MonthlyReportClient() {
               relSupplyStep
             : 10;
 
-    const movers = CITY_MOVERS[bed];
-    const maxMoverAbs = Math.max(...movers.rising.map((m) => Math.abs(m.mom)), ...movers.softening.map((m) => Math.abs(m.mom)), 7);
+    const movers = CITY_MOVERS[moverWindow][bed];
+    const maxMoverAbs = Math.max(
+        ...movers.rising.map((m) => Math.abs(m.change)),
+        ...movers.lagging.map((m) => Math.abs(m.change)),
+        moverWindow === "ytd" ? 20 : 7,
+    );
 
     const capItems = CAP_COMPARE[capPeriod];
     const capMin = 3.0;
@@ -752,31 +758,68 @@ export function MonthlyReportClient() {
 
                     {/* Visual 3: City Spotlight */}
                     <div>
-                        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-                            <h3 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-gray-100">
-                                City Spotlight: Top Movers ({bed}BR)
-                            </h3>
-                            <span className="text-xs text-gray-500 dark:text-gray-400">MoM % · YTD % · Active units</span>
+                        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                            <div>
+                                <h3 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-gray-100">
+                                    City Spotlight: {moverWindow === "mom" ? "November Movers" : "Year-to-Date Movers"} ({bed}BR)
+                                </h3>
+                                <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+                                    {moverWindow === "mom"
+                                        ? "Nov vs. Oct · Cities with 30+ active units"
+                                        : "Feb → Nov ’26 · Cities with 30+ active units"}
+                                </p>
+                            </div>
+                            <div className="shrink-0">
+                                <SegmentedSwitch
+                                    ariaLabel="City movers timeframe"
+                                    value={moverWindow}
+                                    onChange={setMoverWindow}
+                                    options={[
+                                        { value: "mom", label: "This Month" },
+                                        { value: "ytd", label: "YTD" },
+                                    ]}
+                                />
+                            </div>
                         </div>
 
                         <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
                             {(
                                 [
-                                    { title: "Fastest Rising", items: movers.rising, up: true },
-                                    { title: "Softening", items: movers.softening, up: false },
+                                    { title: "Fastest Rising", items: movers.rising, kind: "rising" },
+                                    {
+                                        title: moverWindow === "mom" ? "Softening" : "Slowest Growth",
+                                        items: movers.lagging,
+                                        kind: moverWindow === "mom" ? "softening" : "slowest",
+                                    },
                                 ] as const
                             ).map((group) => (
                                 <div key={group.title} className="space-y-5">
                                     <p
                                         className={`text-xs font-semibold tracking-[0.12em] uppercase ${
-                                            group.up ? "text-emerald-700 dark:text-emerald-400" : "text-red-600 dark:text-red-400"
+                                            group.kind === "rising"
+                                                ? "text-emerald-700 dark:text-emerald-400"
+                                                : group.kind === "softening"
+                                                  ? "text-red-600 dark:text-red-400"
+                                                  : "text-gray-500 dark:text-gray-400"
                                         }`}
                                     >
                                         {group.title}
                                     </p>
                                     <div className="space-y-5">
                                         {group.items.map((r) => {
-                                            const pct = Math.max(12, Math.round((Math.abs(r.mom) / maxMoverAbs) * 100));
+                                            const pct = Math.max(10, Math.round((Math.abs(r.change) / maxMoverAbs) * 100));
+                                            const valColor =
+                                                group.kind === "rising"
+                                                    ? "text-emerald-700 dark:text-emerald-400"
+                                                    : r.change < 0
+                                                      ? "text-red-600 dark:text-red-400"
+                                                      : "text-gray-600 dark:text-gray-300";
+                                            const barColor =
+                                                group.kind === "rising"
+                                                    ? "bg-emerald-600 dark:bg-emerald-400"
+                                                    : r.change < 0
+                                                      ? "bg-red-500 dark:bg-red-400"
+                                                      : "bg-gray-400 dark:bg-gray-500";
                                             return (
                                                 <div key={r.city} className="space-y-1.5">
                                                     <div className="flex items-baseline justify-between text-sm tabular-nums">
@@ -786,27 +829,16 @@ export function MonthlyReportClient() {
                                                                 {r.rent}
                                                             </span>
                                                         </span>
-                                                        <span
-                                                            className={`font-semibold ${
-                                                                group.up
-                                                                    ? "text-emerald-700 dark:text-emerald-400"
-                                                                    : "text-red-600 dark:text-red-400"
-                                                            }`}
-                                                        >
-                                                            {r.mom > 0 ? "+" : ""}
-                                                            {r.mom.toFixed(1)}%
+                                                        <span className={`font-semibold ${valColor}`}>
+                                                            {r.change > 0 ? "+" : ""}
+                                                            {r.change.toFixed(1)}%
                                                         </span>
                                                     </div>
                                                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-200/80 dark:bg-gray-800">
-                                                        <div
-                                                            className={`h-full rounded-full ${
-                                                                group.up ? "bg-emerald-600 dark:bg-emerald-400" : "bg-red-500 dark:bg-red-400"
-                                                            }`}
-                                                            style={{ width: `${pct}%` }}
-                                                        />
+                                                        <div className={`h-full rounded-full ${barColor}`} style={{ width: `${pct}%` }} />
                                                     </div>
                                                     <div className="flex justify-between text-xs text-gray-500 tabular-nums dark:text-gray-400">
-                                                        <span>YTD {r.ytd}</span>
+                                                        <span>{r.secondaryLabel}</span>
                                                         <span>{r.units} active</span>
                                                     </div>
                                                 </div>

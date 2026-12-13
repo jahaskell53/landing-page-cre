@@ -179,38 +179,68 @@ export const CONCESSIONS_SERIES: Record<1 | 2, Record<CountyKey, readonly (numbe
     },
 };
 
+export type MoverWindow = "mom" | "ytd";
+
 export type CityMover = {
     city: string;
     rent: string;
-    mom: number;
-    ytd: string;
+    change: number;
+    secondaryLabel: string;
     units: number;
 };
 
-export const CITY_MOVERS: Record<1 | 2, { rising: readonly CityMover[]; softening: readonly CityMover[] }> = {
-    1: {
-        rising: [
-            { city: "Palo Alto", rent: "$3,395", mom: 6.1, ytd: "+7.9%", units: 52 },
-            { city: "Burlingame", rent: "$2,850", mom: 3.6, ytd: "+5.8%", units: 31 },
-            { city: "Berkeley", rent: "$2,350", mom: 2.2, ytd: "+4.4%", units: 134 },
-        ],
-        softening: [
-            { city: "Alameda", rent: "$2,175", mom: -5.2, ytd: "+3.8%", units: 45 },
-            { city: "Sunnyvale", rent: "$2,525", mom: -4.7, ytd: "+6.5%", units: 65 },
-            { city: "Emeryville", rent: "$2,400", mom: -4.0, ytd: "+14.3%", units: 42 },
-        ],
+export const CITY_MOVERS: Record<MoverWindow, Record<1 | 2, { rising: readonly CityMover[]; lagging: readonly CityMover[] }>> = {
+    mom: {
+        1: {
+            rising: [
+                { city: "Palo Alto", rent: "$3,395", change: 6.1, secondaryLabel: "YTD +7.9%", units: 52 },
+                { city: "Burlingame", rent: "$2,850", change: 3.6, secondaryLabel: "YTD +5.8%", units: 31 },
+                { city: "Berkeley", rent: "$2,350", change: 2.2, secondaryLabel: "YTD +4.4%", units: 134 },
+            ],
+            lagging: [
+                { city: "Alameda", rent: "$2,175", change: -5.2, secondaryLabel: "YTD +3.8%", units: 45 },
+                { city: "Sunnyvale", rent: "$2,525", change: -4.7, secondaryLabel: "YTD +6.5%", units: 65 },
+                { city: "Emeryville", rent: "$2,400", change: -4.0, secondaryLabel: "YTD +14.3%", units: 42 },
+            ],
+        },
+        2: {
+            rising: [
+                { city: "Palo Alto", rent: "$4,620", change: 4.5, secondaryLabel: "YTD +17.0%", units: 53 },
+                { city: "Santa Clara", rent: "$3,450", change: 4.5, secondaryLabel: "YTD +17.1%", units: 54 },
+                { city: "Fremont", rent: "$2,977", change: 2.7, secondaryLabel: "YTD +11.1%", units: 57 },
+            ],
+            lagging: [
+                { city: "Daly City", rent: "$3,350", change: -6.9, secondaryLabel: "YTD +6.3%", units: 30 },
+                { city: "Campbell", rent: "$2,995", change: -6.4, secondaryLabel: "YTD +4.5%", units: 36 },
+                { city: "Redwood City", rent: "$4,000", change: -2.4, secondaryLabel: "YTD +8.1%", units: 47 },
+            ],
+        },
     },
-    2: {
-        rising: [
-            { city: "Palo Alto", rent: "$4,620", mom: 4.5, ytd: "+17.0%", units: 53 },
-            { city: "Santa Clara", rent: "$3,450", mom: 4.5, ytd: "+17.1%", units: 54 },
-            { city: "Fremont", rent: "$2,977", mom: 2.7, ytd: "+11.1%", units: 57 },
-        ],
-        softening: [
-            { city: "Daly City", rent: "$3,350", mom: -6.9, ytd: "+6.3%", units: 30 },
-            { city: "Campbell", rent: "$2,995", mom: -6.4, ytd: "+4.5%", units: 36 },
-            { city: "Redwood City", rent: "$4,000", mom: -2.4, ytd: "+8.1%", units: 47 },
-        ],
+    ytd: {
+        1: {
+            rising: [
+                { city: "San Francisco", rent: "$4,195", change: 27.1, secondaryLabel: "Nov MoM -0.1%", units: 588 },
+                { city: "Mountain View", rent: "$2,900", change: 20.8, secondaryLabel: "Nov MoM -0.9%", units: 47 },
+                { city: "San Mateo", rent: "$2,973", change: 15.5, secondaryLabel: "Nov MoM +0.4%", units: 59 },
+            ],
+            lagging: [
+                { city: "Hayward", rent: "$1,950", change: 2.9, secondaryLabel: "Nov MoM 0.0%", units: 46 },
+                { city: "Alameda", rent: "$2,175", change: 3.8, secondaryLabel: "Nov MoM -4.8%", units: 47 },
+                { city: "San Jose", rent: "$2,295", change: 4.3, secondaryLabel: "Nov MoM 0.0%", units: 206 },
+            ],
+        },
+        2: {
+            rising: [
+                { city: "San Francisco", rent: "$5,995", change: 22.3, secondaryLabel: "Nov MoM -0.1%", units: 514 },
+                { city: "Santa Clara", rent: "$3,450", change: 17.3, secondaryLabel: "Nov MoM +4.5%", units: 56 },
+                { city: "Sunnyvale", rent: "$3,295", change: 13.8, secondaryLabel: "Nov MoM -1.6%", units: 75 },
+            ],
+            lagging: [
+                { city: "Alameda", rent: "$2,700", change: -1.8, secondaryLabel: "Nov MoM -2.2%", units: 52 },
+                { city: "Berkeley", rent: "$2,999", change: 1.7, secondaryLabel: "Nov MoM 0.0%", units: 110 },
+                { city: "San Leandro", rent: "$2,495", change: 4.1, secondaryLabel: "Nov MoM +1.8%", units: 59 },
+            ],
+        },
     },
 };
 
