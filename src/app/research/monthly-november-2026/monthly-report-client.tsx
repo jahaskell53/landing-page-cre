@@ -1139,10 +1139,6 @@ export function MonthlyReportClient() {
                                         <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">{row.metric2}</p>
                                         <p className="text-xs text-gray-500 dark:text-gray-400">{row.label2}</p>
                                     </div>
-                                    <div>
-                                        <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">{row.metric3}</p>
-                                        <p className="text-xs text-gray-500 dark:text-gray-400">{row.label3}</p>
-                                    </div>
                                 </div>
                                 <div className="space-y-1.5 text-sm sm:col-span-6">
                                     <p className="font-semibold text-gray-900 dark:text-gray-100">{row.summary}</p>
