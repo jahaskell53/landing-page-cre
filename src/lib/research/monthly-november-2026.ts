@@ -93,8 +93,12 @@ export const BRIEF_SHIFTS = [
         body: "Alameda closed at a 6.8% cap rate—above the 6.45% agency loan rate. San Francisco, San Mateo, and Santa Clara all traded below debt cost.",
     },
     {
-        title: "East Bay taxes jump; Peninsula rent control fails",
-        body: "Berkeley Measures W and X and Oakland Measure FF take effect January 1. Redwood City voters rejected Measure E.",
+        title: "East Bay transfer taxes rise January 1",
+        body: "Berkeley Measures W and X and Oakland Measure FF take effect January 1, raising transfer taxes and tightening rent rules.",
+    },
+    {
+        title: "Peninsula rent control failed",
+        body: "Redwood City voters rejected Measure E (53.7% No), keeping the Peninsula under California’s statewide AB 1482 cap.",
     },
 ] as const;
 

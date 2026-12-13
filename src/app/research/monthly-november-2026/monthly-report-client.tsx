@@ -592,7 +592,7 @@ export function MonthlyReportClient() {
                 {/* 01 · EXECUTIVE SUMMARY */}
                 <section id="brief" className="scroll-mt-20 border-b border-gray-200/80 py-20 sm:py-28 dark:border-gray-800">
                     <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                        Four shifts that matter this month
+                        Five shifts that matter this month
                     </h2>
 
                     <div className="mt-12 divide-y divide-gray-200/80 dark:divide-gray-800">
