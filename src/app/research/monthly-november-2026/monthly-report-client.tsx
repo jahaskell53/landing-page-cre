@@ -433,7 +433,6 @@ export function MonthlyReportClient() {
     const bedLabel = bed === 1 ? "1-Bedroom" : "2-Bedroom";
     const isCrexiRent = rentSource === "crexi";
     const isRelativeRent = rentScale === "rel";
-    const rentBaseMonth = isCrexiRent ? "Nov ’25" : "Feb ’26";
     const fmtRel = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
     const fmtRelAxis = (v: number) => `${v > 0 ? "+" : ""}${Math.round(v)}%`;
     const fmtPp = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(1)} pp`;
@@ -629,7 +628,7 @@ export function MonthlyReportClient() {
                     <div className="space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                                {isRelativeRent ? `Rent Growth (since ${rentBaseMonth}) — ${bedLabel}` : `Median Asking Rent — ${bedLabel}`}
+                                {isRelativeRent ? `Rent Growth — ${bedLabel}` : `Median Asking Rent — ${bedLabel}`}
                             </h3>
                             <div className="flex flex-wrap gap-2">
                                 <SegmentedSwitch
@@ -681,14 +680,14 @@ export function MonthlyReportClient() {
                             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                                 {supplyMode === "inv"
                                     ? isRelativeSupply
-                                        ? `Available Units Change (since Feb ’26) — ${bedLabel}`
+                                        ? `Available Units Change — ${bedLabel}`
                                         : `Available Units per Week — ${bedLabel}`
                                     : supplyMode === "cuts"
                                       ? isRelativeSupply
-                                          ? "Price Cuts Change (vs. Mar ’26) — 1–2BR"
+                                          ? "Price Cuts Change — 1–2BR"
                                           : "Share of Listings Cutting Rent — 1–2BR"
                                       : isRelativeSupply
-                                        ? `Concessions Change (vs. Feb ’26) — ${bedLabel}`
+                                        ? `Concessions Change — ${bedLabel}`
                                         : `Listings Offering Concessions — ${bedLabel}`}
                             </h3>
                             <div className="flex flex-wrap gap-2">
