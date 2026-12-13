@@ -71,7 +71,7 @@ export const HERO_KPIS = [
     { label: "1BR Asking Rent", value: "$2,600", accent: false },
     { label: "2BR Asking Rent", value: "$3,200", accent: false },
     { label: "Cap Rate", value: "5.5%", accent: true },
-    { label: "Active Units / wk", value: "2,400", accent: false },
+    { label: "Net Jobs Added", value: "+44,000", accent: false },
 ] as const;
 
 export const CREXI_RENT_YOY: Record<1 | 2, string> = {
