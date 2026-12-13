@@ -553,19 +553,19 @@ export function MonthlyReportClient() {
                         className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-gray-500 dark:text-gray-400"
                     >
                         <a href="#brief" className="transition-colors hover:text-gray-900 dark:hover:text-gray-100">
-                            01 Brief
+                            Brief
                         </a>
                         <a href="#rents" className="transition-colors hover:text-gray-900 dark:hover:text-gray-100">
-                            02 Rents
+                            Rents
                         </a>
                         <a href="#sales" className="transition-colors hover:text-gray-900 dark:hover:text-gray-100">
-                            03 Sales &amp; Debt
+                            Sales &amp; Debt
                         </a>
                         <a href="#economy" className="transition-colors hover:text-gray-900 dark:hover:text-gray-100">
-                            04 Economy
+                            Economy
                         </a>
                         <a href="#policy" className="transition-colors hover:text-gray-900 dark:hover:text-gray-100">
-                            05 Policy &amp; Zoning
+                            Policy &amp; Zoning
                         </a>
                     </nav>
 
@@ -591,22 +591,18 @@ export function MonthlyReportClient() {
             <main className="mx-auto max-w-4xl px-6 sm:px-10">
                 {/* 01 · EXECUTIVE SUMMARY */}
                 <section id="brief" className="scroll-mt-20 border-b border-gray-200/80 py-20 sm:py-28 dark:border-gray-800">
-                    <p className="text-xs font-semibold tracking-[0.14em] text-blue-900 uppercase dark:text-blue-400">
-                        01 · The 60-Second Brief
-                    </p>
-                    <h2 className="mt-3 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
+                    <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
                         Four shifts that matter this month
                     </h2>
 
                     <div className="mt-12 divide-y divide-gray-200/80 dark:divide-gray-800">
                         {BRIEF_SHIFTS.map((item) => (
-                            <div key={item.stat} className="flex flex-col gap-1.5 py-6 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:gap-8">
-                                <span className={`shrink-0 text-base font-semibold tabular-nums sm:w-28 ${toneTextClass(item.tone)}`}>
-                                    {item.stat}
-                                </span>
-                                <p className="text-[15px] leading-relaxed text-gray-700 dark:text-gray-300">
-                                    <strong className="font-semibold text-gray-900 dark:text-gray-100">{item.lead}</strong> {item.body}
-                                </p>
+                            <div
+                                key={item.title}
+                                className="grid grid-cols-1 gap-1.5 py-6 first:pt-0 last:pb-0 sm:grid-cols-12 sm:items-baseline sm:gap-8"
+                            >
+                                <h3 className="text-base font-semibold text-blue-900 sm:col-span-5 dark:text-blue-400">{item.title}</h3>
+                                <p className="text-[15px] leading-relaxed text-gray-700 sm:col-span-7 dark:text-gray-300">{item.body}</p>
                             </div>
                         ))}
                     </div>
@@ -616,10 +612,7 @@ export function MonthlyReportClient() {
                 <section id="rents" className="scroll-mt-20 space-y-16 border-b border-gray-200/80 py-20 sm:py-28 dark:border-gray-800">
                     <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                         <div>
-                            <p className="text-xs font-semibold tracking-[0.14em] text-blue-900 uppercase dark:text-blue-400">
-                                02 · Rental Market &amp; Supply
-                            </p>
-                            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
+                            <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
                                 County rents &amp; supply
                             </h2>
                         </div>
@@ -881,11 +874,8 @@ export function MonthlyReportClient() {
                 <section id="sales" className="scroll-mt-20 space-y-16 border-b border-gray-200/80 py-20 sm:py-28 dark:border-gray-800">
                     <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                         <div>
-                            <p className="text-xs font-semibold tracking-[0.14em] text-blue-900 uppercase dark:text-blue-400">
-                                03 · Sales, Pricing &amp; Debt
-                            </p>
-                            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                                Pricing, velocity &amp; loan terms
+                            <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
+                                Sales, pricing &amp; loan terms
                             </h2>
                         </div>
 
@@ -1018,7 +1008,8 @@ export function MonthlyReportClient() {
                                         Building Yield (Cap Rate) vs. Loan Cost — 5–50 Units
                                     </h3>
                                     <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                                        Past 6.45% (green) yields more than a standard agency loan costs; below requires rent growth or extra cash down.
+                                        Past 6.45% (green), building yield beats a standard agency loan. Below it, buyers rely on rent growth or
+                                        larger down payments.
                                     </p>
                                 </div>
                                 <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
@@ -1257,10 +1248,7 @@ export function MonthlyReportClient() {
                 {/* 04 · LOCAL ECONOMY */}
                 <section id="economy" className="scroll-mt-20 space-y-12 border-b border-gray-200/80 py-20 sm:py-28 dark:border-gray-800">
                     <div>
-                        <p className="text-xs font-semibold tracking-[0.14em] text-blue-900 uppercase dark:text-blue-400">
-                            04 · Local Economy &amp; Employment
-                        </p>
-                        <h2 className="mt-3 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
+                        <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
                             Jobs, major investments &amp; hiring
                         </h2>
                         <p className="mt-2 max-w-2xl text-sm text-gray-500 dark:text-gray-400">
@@ -1302,11 +1290,8 @@ export function MonthlyReportClient() {
                 <section id="policy" className="scroll-mt-20 space-y-12 py-20 sm:py-28">
                     <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                         <div>
-                            <p className="text-xs font-semibold tracking-[0.14em] text-blue-900 uppercase dark:text-blue-400">
-                                05 · Policy &amp; Zoning Watch
-                            </p>
-                            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                                Deadlines &amp; upzoning
+                            <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
+                                Policy deadlines &amp; upzoning
                             </h2>
                         </div>
 
