@@ -88,7 +88,7 @@ export const BRIEF_SHIFTS = [
     },
     {
         title: "Fewer rentals on the market outside SF",
-        body: "Weekly 1-bedroom listings fell 26%–28% since February across San Mateo, Santa Clara, and Alameda as renters priced out of SF moved there and local hiring stayed steady. With fewer open units to choose from, landlords outside SF can hold their ground on renewal rents.",
+        body: "Weekly 1-bedroom apartment listings fell 13%–24% since March across San Mateo, Santa Clara, and Alameda as renters priced out of SF moved there and local hiring stayed steady. With fewer open units to choose from, landlords outside SF can hold their ground on renewal rents.",
         href: "#supply",
         linkLabel: "See available units →",
     },
@@ -219,7 +219,7 @@ export const CREXI_VOLUME_SERIES: Record<RentUnitTier, Record<1 | 2, Record<Coun
     },
 };
 
-export const INVENTORY_SERIES: Record<1 | 2, Record<CountyKey, readonly (number | null)[]>> = {
+export const NON_REIT_INVENTORY_SERIES: Record<1 | 2, Record<CountyKey, readonly (number | null)[]>> = {
     1: {
         sf: [250, 250, 227, 193, 219, 231, 238, null, 271, 278],
         sm: [189, 171, 149, 154, 142, 138, 135, null, 121, 137],
@@ -231,6 +231,21 @@ export const INVENTORY_SERIES: Record<1 | 2, Record<CountyKey, readonly (number 
         sm: [145, 159, 131, 115, 111, 128, 125, null, 160, 161],
         sc: [402, 389, 370, 402, 399, 369, 340, null, 321, 326],
         al: [709, 654, 648, 660, 671, 648, 582, null, 505, 519],
+    },
+};
+
+export const INVENTORY_SERIES: Record<1 | 2, Record<CountyKey, readonly (number | null)[]>> = {
+    1: {
+        sf: [null, 659, 637, 587, 601, 646, 698, null, 858, 899],
+        sm: [null, 729, 669, 679, 598, 523, 556, null, 652, 636],
+        sc: [null, 2485, 2392, 2224, 1740, 1707, 1851, null, 2054, 2076],
+        al: [null, 2256, 2135, 1985, 1814, 1829, 1790, null, 1765, 1708],
+    },
+    2: {
+        sf: [null, 427, 409, 394, 396, 426, 542, null, 692, 724],
+        sm: [null, 513, 445, 439, 414, 413, 458, null, 601, 539],
+        sc: [null, 2190, 2076, 1937, 1687, 1796, 2000, null, 2220, 2150],
+        al: [null, 2144, 2068, 2079, 1988, 1920, 1873, null, 1865, 1852],
     },
 };
 

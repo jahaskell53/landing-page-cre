@@ -19,6 +19,7 @@ import {
     INVENTORY_SERIES,
     LOAN_TERMS,
     MONTHS,
+    NON_REIT_INVENTORY_SERIES,
     RENT_CUTS_SERIES,
     RENT_SERIES,
     SALES_ACTIVE,
@@ -513,7 +514,7 @@ export function MonthlyReportClient() {
 
     const rentSeries: LineSeries[] = COUNTIES.map((c) => {
         const raw = isCrexiRent ? CREXI_RENT_SERIES[rentTier][bed][c.key] : RENT_SERIES[bed][c.key];
-        const volumeValues = isCrexiRent ? CREXI_VOLUME_SERIES[rentTier][bed][c.key] : INVENTORY_SERIES[bed][c.key];
+        const volumeValues = isCrexiRent ? CREXI_VOLUME_SERIES[rentTier][bed][c.key] : NON_REIT_INVENTORY_SERIES[bed][c.key];
         if (!isRelativeRent) {
             return { ...c, values: raw, volumeValues };
         }
@@ -823,32 +824,37 @@ export function MonthlyReportClient() {
                             height={225}
                             yMinOverride={isRelativeSupply ? relSupplyMin : 0}
                             yMaxOverride={isRelativeSupply ? relSupplyMax : supplyMode === "cuts" ? 36 : undefined}
-                            step={isRelativeSupply ? relSupplyStep : supplyMode === "inv" ? 200 : 10}
+                            step={isRelativeSupply ? relSupplyStep : supplyMode === "inv" ? 500 : 10}
                             showDelta={!isRelativeSupply && supplyMode === "inv"}
                             formatY={
                                 isRelativeSupply
                                     ? supplyMode === "inv"
                                         ? fmtRelAxis
                                         : fmtPpAxis
-                                    : (v) => (supplyMode === "inv" ? `${Math.round(v)}` : `${Math.round(v)}%`)
+                                    : (v) => (supplyMode === "inv" ? `${Math.round(v).toLocaleString()}` : `${Math.round(v)}%`)
                             }
                             formatEnd={
                                 isRelativeSupply
                                     ? supplyMode === "inv"
                                         ? fmtRel
                                         : fmtPp
-                                    : (v) => (supplyMode === "inv" ? `${Math.round(v)}/wk` : `${v.toFixed(1)}%`)
+                                    : (v) => (supplyMode === "inv" ? `${Math.round(v).toLocaleString()}/wk` : `${v.toFixed(1)}%`)
                             }
-                            formatRaw={(raw) => (supplyMode === "inv" ? `${Math.round(raw)}/wk` : `${raw.toFixed(1)}%`)}
+                            formatRaw={(raw) => (supplyMode === "inv" ? `${Math.round(raw).toLocaleString()}/wk` : `${raw.toFixed(1)}%`)}
                             formatTooltip={
                                 isRelativeSupply
                                     ? supplyMode === "inv"
-                                        ? (v, raw) => (raw !== null && raw !== undefined ? `${fmtRel(v)} (${Math.round(raw)}/wk)` : fmtRel(v))
+                                        ? (v, raw) => (raw !== null && raw !== undefined ? `${fmtRel(v)} (${Math.round(raw).toLocaleString()}/wk)` : fmtRel(v))
                                         : (v, raw) => (raw !== null && raw !== undefined ? `${fmtPp(v)} (${raw.toFixed(1)}%)` : fmtPp(v))
-                                    : (v) => (supplyMode === "inv" ? `${Math.round(v)}/wk` : `${v.toFixed(1)}%`)
+                                    : (v) => (supplyMode === "inv" ? `${Math.round(v).toLocaleString()}/wk` : `${v.toFixed(1)}%`)
                             }
                             ariaLabel="County rental supply and pricing stress"
                         />
+                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                            {supplyMode === "inv"
+                                ? "All Zillow apartment listings (REIT & non-REIT) · REIT tracking starts Mar ’26 (complete weekly runs only)."
+                                : "Share of non-REIT apartment listings active 7+ days that reduced asking rent during the month."}
+                        </p>
                     </div>
 
                     {/* Visual 3: City Spotlight */}
@@ -1343,10 +1349,11 @@ export function MonthlyReportClient() {
                                 <p>
                                     <strong className="text-gray-900 dark:text-gray-100">Rents:</strong> Median asking rent (not average) across all
                                     bath counts combined (e.g., 2/1 and 2/2 together). Crexi covers unfurnished 2–4u, 5–50u, and 50+ unit (REIT)
-                                    apartment history (Nov ’25–Nov ’26); Zillow covers OpenMidmarket’s weekly non-REIT apartment index
-                                    (Feb 16–Nov 30, 2026; $501–$29,999/mo; single-family homes and townhomes excluded; September had a collection
-                                    gap). City Movers requires ≥30 active Nov units, and the YTD view filters to unfurnished units adjusted for
-                                    size, type, and ZIP code.
+                                    apartment history (Nov ’25–Nov ’26); Zillow rents and price cuts cover OpenMidmarket’s weekly non-REIT
+                                    apartment index (Feb 16–Nov 30, 2026; $501–$29,999/mo; single-family homes and townhomes excluded; September
+                                    had a collection gap). Weekly Inventory includes all Zillow apartments (REIT &amp; non-REIT) from Mar ’26
+                                    using complete weekly runs. City Movers requires ≥30 active Nov units, and the YTD view filters to
+                                    unfurnished units adjusted for size, type, and ZIP code.
                                 </p>
                                 <p>
                                     <strong className="text-gray-900 dark:text-gray-100">Sales &amp; Listings:</strong> Deduplicated county-recorder /
