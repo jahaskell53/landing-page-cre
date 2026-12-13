@@ -336,8 +336,6 @@ export const SALES_TAKEAWAYS = [
 export const ECONOMY_SIGNALS = [
     {
         county: "San Francisco",
-        tag: "AI wealth boom",
-        tone: "success" as const,
         metric1: "9.74M sq ft",
         label1: "AI office space (+37% YTD)",
         metric2: "2,589",
@@ -347,8 +345,6 @@ export const ECONOMY_SIGNALS = [
     },
     {
         county: "San Mateo",
-        tag: "Peninsula job rebound",
-        tone: "success" as const,
         metric1: "$111.2M",
         label1: "Redwood City build loan",
         metric2: "1,553",
@@ -358,8 +354,6 @@ export const ECONOMY_SIGNALS = [
     },
     {
         county: "Santa Clara",
-        tag: "Split tech job market",
-        tone: "warning" as const,
         metric1: "693K sq ft",
         label1: "Nvidia HQ expansion",
         metric2: "3,369",
@@ -369,8 +363,6 @@ export const ECONOMY_SIGNALS = [
     },
     {
         county: "Alameda",
-        tag: "SF commuter spillover",
-        tone: "warning" as const,
         metric1: "8.3%",
         label1: "Warehouse vacancy",
         metric2: "3,250",

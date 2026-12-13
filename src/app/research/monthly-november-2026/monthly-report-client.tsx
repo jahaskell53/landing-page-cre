@@ -1240,7 +1240,6 @@ export function MonthlyReportClient() {
                             <div key={row.county} className="grid grid-cols-1 gap-5 py-7 sm:grid-cols-12 sm:gap-8">
                                 <div className="sm:col-span-3">
                                     <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">{row.county}</h3>
-                                    <p className={`mt-1 text-xs font-semibold ${toneTextClass(row.tone)}`}>{row.tag}</p>
                                 </div>
                                 <div className="grid grid-cols-2 gap-4 tabular-nums sm:col-span-3 sm:grid-cols-1 sm:gap-3.5">
                                     <div>
