@@ -393,8 +393,8 @@ export const ECONOMY_SIGNALS = [
         label2: "Net jobs added (+25K, South Bay)",
         metric3: "3.9%",
         label3: "Unemployment (Oct ’26)",
-        summary: "AI hardware hiring lifts 2-bedrooms, while older tech cuts cool 1-bedrooms.",
-        detail: "Healthcare, hardware manufacturing, and professional services led the Bay Area’s strongest hiring (+25,100 jobs). Nvidia’s expansion helped lift 2-bedroom rents 4.5% in November in Palo Alto and Santa Clara, while older tech layoffs cooled 1-bedrooms in Sunnyvale.",
+        summary: "Strong hiring lifts north county, while San Jose keeps overall rents moderate.",
+        detail: "Healthcare, hardware manufacturing, and professional services drove the Bay Area’s fastest job growth (+25,100 jobs), alongside Nvidia’s 690K sq ft HQ expansion. Like-for-like rents jumped 9%–11% this year in Mountain View and stayed firm in Palo Alto and Santa Clara, while San Jose grew just 2%–3%.",
     },
     {
         county: "Alameda",
