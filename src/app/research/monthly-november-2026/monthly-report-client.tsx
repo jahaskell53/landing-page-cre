@@ -697,7 +697,7 @@ export function MonthlyReportClient() {
                                           : "Multi-Week Rent Cuts (%) — 1–2BR"
                                       : isRelativeSupply
                                         ? `Concessions Shift (Feb ’26 = 0 pp) — ${bedLabel}`
-                                        : `Written Concession Mentions (%) — ${bedLabel}`}
+                                        : `Active Rental Concessions (%) — ${bedLabel}`}
                             </h3>
                             <div className="flex flex-wrap gap-2">
                                 <SegmentedSwitch
@@ -726,7 +726,7 @@ export function MonthlyReportClient() {
                             height={225}
                             yMinOverride={isRelativeSupply ? relSupplyMin : 0}
                             yMaxOverride={
-                                isRelativeSupply ? relSupplyMax : supplyMode === "cuts" ? 36 : supplyMode === "conc" ? 6 : undefined
+                                isRelativeSupply ? relSupplyMax : supplyMode === "cuts" ? 36 : supplyMode === "conc" ? 8 : undefined
                             }
                             step={isRelativeSupply ? relSupplyStep : supplyMode === "inv" ? 200 : supplyMode === "cuts" ? 10 : 2}
                             showDelta={!isRelativeSupply && supplyMode === "inv"}

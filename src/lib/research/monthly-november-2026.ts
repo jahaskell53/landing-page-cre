@@ -166,16 +166,16 @@ export const RENT_CUTS_SERIES: Record<CountyKey, readonly (number | null)[]> = {
 
 export const CONCESSIONS_SERIES: Record<1 | 2, Record<CountyKey, readonly (number | null)[]>> = {
     1: {
-        sf: [1.2, 0.4, 0.5, 0.0, 0.2, 0.6, 1.1, null, 1.0, 1.1],
-        sm: [1.1, 1.0, 2.4, 2.7, 2.0, 1.5, 0.0, null, 0.9, 0.9],
-        sc: [3.7, 3.2, 2.5, 2.5, 2.7, 2.3, 2.3, null, 1.3, 1.6],
-        al: [5.7, 4.7, 3.1, 3.0, 3.3, 3.4, 4.4, null, 3.4, 3.3],
+        sf: [1.1, 0.6, 1.0, 0.6, 0.6, 1.1, 1.3, null, 0.9, 1.4],
+        sm: [3.1, 2.7, 4.2, 4.5, 3.6, 2.7, 1.4, null, 1.3, 1.0],
+        sc: [7.0, 6.0, 4.8, 5.5, 3.9, 2.9, 1.7, null, 2.9, 3.7],
+        al: [6.6, 6.1, 3.9, 4.1, 4.4, 4.6, 5.6, null, 5.1, 3.5],
     },
     2: {
-        sf: [0.0, 0.0, 0.0, 0.0, 0.2, 0.4, 0.6, null, 0.4, 0.4],
-        sm: [2.1, 3.2, 4.7, 3.6, 4.1, 2.6, 1.6, null, 3.7, 2.6],
-        sc: [2.3, 2.1, 2.0, 2.1, 1.8, 2.0, 2.2, null, 1.2, 1.7],
-        al: [5.2, 5.3, 4.3, 3.7, 3.1, 2.8, 2.8, null, 4.9, 4.0],
+        sf: [0.5, 0.5, 1.1, 1.2, 0.7, 1.3, 1.7, null, 1.0, 0.1],
+        sm: [2.0, 3.3, 4.1, 2.7, 3.6, 1.7, 0.7, null, 2.5, 2.6],
+        sc: [4.4, 4.4, 3.3, 4.3, 3.7, 3.6, 3.2, null, 2.9, 3.0],
+        al: [7.1, 6.9, 5.6, 5.1, 4.3, 3.5, 3.0, null, 5.7, 4.7],
     },
 };
 
@@ -246,7 +246,7 @@ export const CITY_MOVERS: Record<MoverWindow, Record<1 | 2, { rising: readonly C
 
 export const RENT_TAKEAWAYS = [
     { lead: "Price SF turns sharp.", body: "Over-testing $4,200+ in winter costs weeks of vacancy." },
-    { lead: "Track cuts, not free months.", body: "SF landlords trim face rent (31.8%) rather than ad concessions (1.0%)." },
+    { lead: "Track cuts, not free months.", body: "SF landlords trim face rent (31.8%) rather than ad concessions (1.4%)." },
     { lead: "Hold East Bay renewals.", body: "Shrinking inventory backs steady Oakland and Peninsula pricing." },
 ] as const;
 
