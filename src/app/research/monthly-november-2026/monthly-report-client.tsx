@@ -444,7 +444,7 @@ export function MonthlyReportClient() {
     const fmtRent = (v: number) => `$${(Math.round(v / 100) * 100).toLocaleString()}`;
 
     const rentSeries: LineSeries[] = COUNTIES.map((c) => {
-        const raw = CREXI_RENT_SERIES[c.key];
+        const raw = CREXI_RENT_SERIES[bed][c.key];
         if (!isRelativeRent) {
             return { ...c, values: raw };
         }
@@ -612,15 +612,26 @@ export function MonthlyReportClient() {
                             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                                 {isRelativeRent ? "Rent Growth" : "Median Asking Rent"}
                             </h3>
-                            <SegmentedSwitch
-                                ariaLabel="Rent chart scale"
-                                value={rentScale}
-                                onChange={setRentScale}
-                                options={[
-                                    { value: "rel", label: "% Change" },
-                                    { value: "abs", label: "$ Rent" },
-                                ]}
-                            />
+                            <div className="flex flex-wrap gap-2">
+                                <SegmentedSwitch
+                                    ariaLabel="Bedroom filter"
+                                    value={bed}
+                                    onChange={setBed}
+                                    options={[
+                                        { value: 1, label: "1-Bedroom" },
+                                        { value: 2, label: "2-Bedroom" },
+                                    ]}
+                                />
+                                <SegmentedSwitch
+                                    ariaLabel="Rent chart scale"
+                                    value={rentScale}
+                                    onChange={setRentScale}
+                                    options={[
+                                        { value: "rel", label: "% Change" },
+                                        { value: "abs", label: "$ Rent" },
+                                    ]}
+                                />
+                            </div>
                         </div>
                         <SmoothCountyChart
                             series={rentSeries}
@@ -641,30 +652,18 @@ export function MonthlyReportClient() {
                                     ? (v, raw) => (raw ? `${fmtRel(v)} (${fmtRent(raw)})` : fmtRel(v))
                                     : fmtRent
                             }
-                            ariaLabel="Median asking rent by county for 2–50 unit unfurnished apartments (all beds/baths)"
+                            ariaLabel={`Median asking rent by county for ${bedLabel} apartments`}
                         />
                         <p className="text-xs text-gray-500 dark:text-gray-400">
-                            Median asking rent · all beds/baths · 2–50 unit apartments · furnished excluded.
+                            Median asking rent · all bath counts · 2–50 unit apartments · furnished excluded.
                         </p>
                     </div>
 
                     {/* Visual 2: Supply / Cuts */}
-                    <div className="space-y-4">
-                        <div className="flex justify-end">
-                            <SegmentedSwitch
-                                ariaLabel="Bedroom filter"
-                                value={bed}
-                                onChange={setBed}
-                                options={[
-                                    { value: 1, label: "1-Bedroom" },
-                                    { value: 2, label: "2-Bedroom" },
-                                ]}
-                            />
-                        </div>
-                        <div
-                            id="supply"
-                            className="scroll-mt-20 space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50"
-                        >
+                    <div
+                        id="supply"
+                        className="scroll-mt-20 space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50"
+                    >
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                                 {supplyMode === "inv"
@@ -727,7 +726,6 @@ export function MonthlyReportClient() {
                             }
                             ariaLabel="County rental supply and pricing stress"
                         />
-                        </div>
                     </div>
 
                     {/* Visual 3: City Spotlight */}
@@ -1220,11 +1218,12 @@ export function MonthlyReportClient() {
                             </summary>
                             <div className="mt-4 max-w-2xl space-y-2.5 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
                                 <p>
-                                    <strong className="text-gray-900 dark:text-gray-100">Rents:</strong> Median asking rent (not average).
-                                    Crexi covers unfurnished 2–50 unit apartment history across all beds/baths (Nov ’25–Nov ’26); Zillow covers
-                                    OpenMidmarket’s weekly non-REIT apartment index (Feb 16–Nov 30, 2026; $501–$29,999/mo; single-family homes
-                                    and townhomes excluded; September had a collection gap). City Movers requires ≥30 active Nov units, and the
-                                    YTD view filters to unfurnished units adjusted for size, type, and ZIP code.
+                                    <strong className="text-gray-900 dark:text-gray-100">Rents:</strong> Median asking rent (not average) across all
+                                    bath counts combined (e.g., 2/1 and 2/2 together). Crexi covers unfurnished 2–50 unit apartment history
+                                    (Nov ’25–Nov ’26); Zillow covers OpenMidmarket’s weekly non-REIT apartment index (Feb 16–Nov 30, 2026;
+                                    $501–$29,999/mo; single-family homes and townhomes excluded; September had a collection gap). City Movers
+                                    requires ≥30 active Nov units, and the YTD view filters to unfurnished units adjusted for size, type, and ZIP
+                                    code.
                                 </p>
                                 <p>
                                     <strong className="text-gray-900 dark:text-gray-100">Sales &amp; Listings:</strong> Deduplicated county-recorder /
