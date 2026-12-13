@@ -1227,18 +1227,22 @@ export function MonthlyReportClient() {
                             04 · Local Economy &amp; Employment
                         </p>
                         <h2 className="mt-3 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                            Capital inflows vs. WARN layoffs
+                            Jobs, major investments &amp; layoffs
                         </h2>
+                        <p className="mt-2 max-w-2xl text-sm text-gray-500 dark:text-gray-400">
+                            How office leasing, company expansions, and formal mass-layoff notices (California WARN filings) are shaping renter
+                            demand in each county.
+                        </p>
                     </div>
 
                     <div className="divide-y divide-gray-200/80 border-y border-gray-200/80 dark:divide-gray-800 dark:border-gray-800">
                         {ECONOMY_SIGNALS.map((row) => (
-                            <div key={row.county} className="grid grid-cols-1 items-baseline gap-4 py-7 sm:grid-cols-12">
+                            <div key={row.county} className="grid grid-cols-1 gap-5 py-7 sm:grid-cols-12 sm:gap-8">
                                 <div className="sm:col-span-3">
                                     <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">{row.county}</h3>
-                                    <p className={`mt-0.5 text-xs font-medium ${toneTextClass(row.tone)}`}>{row.tag}</p>
+                                    <p className={`mt-1 text-xs font-semibold ${toneTextClass(row.tone)}`}>{row.tag}</p>
                                 </div>
-                                <div className="flex gap-8 tabular-nums sm:col-span-4">
+                                <div className="grid grid-cols-2 gap-4 tabular-nums sm:col-span-3 sm:grid-cols-1 sm:gap-3.5">
                                     <div>
                                         <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">{row.metric1}</p>
                                         <p className="text-xs text-gray-500 dark:text-gray-400">{row.label1}</p>
@@ -1248,9 +1252,10 @@ export function MonthlyReportClient() {
                                         <p className="text-xs text-gray-500 dark:text-gray-400">{row.label2}</p>
                                     </div>
                                 </div>
-                                <p className="text-sm text-gray-600 sm:col-span-5 dark:text-gray-400">
-                                    <strong className="font-semibold text-gray-900 dark:text-gray-100">{row.lead}</strong> {row.body}
-                                </p>
+                                <div className="space-y-1.5 text-sm sm:col-span-6">
+                                    <p className="font-semibold text-gray-900 dark:text-gray-100">{row.summary}</p>
+                                    <p className="leading-relaxed text-gray-600 dark:text-gray-400">{row.detail}</p>
+                                </div>
                             </div>
                         ))}
                     </div>
