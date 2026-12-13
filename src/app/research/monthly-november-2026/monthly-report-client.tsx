@@ -46,6 +46,7 @@ type LineSeries = {
     darkColor: string;
     values: readonly (number | null)[];
     rawValues?: readonly (number | null)[];
+    volumeValues?: readonly (number | null)[];
 };
 
 /**
@@ -159,7 +160,6 @@ function SmoothCountyChart({
     formatEnd,
     formatTooltip,
     formatRaw = (raw) => `$${Math.round(raw).toLocaleString()}`,
-    volumeBars,
     volumeLabel,
     ariaLabel,
 }: {
@@ -177,11 +177,11 @@ function SmoothCountyChart({
     formatEnd: (v: number, raw?: number | null) => string;
     formatTooltip: (v: number, raw?: number | null) => string;
     formatRaw?: (raw: number) => string;
-    volumeBars?: readonly (number | null)[];
     volumeLabel?: string;
     ariaLabel: string;
 }) {
-    const [isolatedKey, setIsolatedKey] = useState<CountyKey | null>(null);
+    const [selectedKey, setSelectedKey] = useState<CountyKey | null>(null);
+    const [hoverKey, setHoverKey] = useState<CountyKey | null>(null);
     const [hoverIdx, setHoverIdx] = useState<number | null>(null);
     const [isDark, setIsDark] = useState(false);
 
@@ -193,15 +193,20 @@ function SmoothCountyChart({
         return () => observer.disconnect();
     }, []);
 
-    const hasVolume = Boolean(volumeBars && volumeBars.some((v) => v !== null && v !== undefined));
-    const volNums = hasVolume ? volumeBars!.filter((v): v is number => v !== null && v !== undefined) : [];
-    const volMaxRaw = hasVolume ? Math.max(...volNums, 1) : 1;
-    const volStep = volMaxRaw > 800 ? 500 : volMaxRaw > 300 ? 200 : volMaxRaw > 120 ? 100 : 50;
+    const isolatedKey = hoverKey ?? selectedKey;
+    const hasVolumeCapability = series.some((s) => s.volumeValues && s.volumeValues.some((v) => v !== null && v !== undefined));
+    const activeVolSeries = isolatedKey
+        ? series.find((s) => s.key === isolatedKey && s.volumeValues && s.volumeValues.some((v) => v !== null && v !== undefined))
+        : undefined;
+    const activeVolValues = activeVolSeries?.volumeValues ?? null;
+    const volNums = activeVolValues ? activeVolValues.filter((v): v is number => v !== null && v !== undefined) : [];
+    const volMaxRaw = volNums.length > 0 ? Math.max(...volNums, 1) : 1;
+    const volStep = volMaxRaw > 800 ? 500 : volMaxRaw > 300 ? 200 : volMaxRaw > 120 ? 100 : volMaxRaw > 40 ? 50 : 10;
     const volTop = Math.ceil((volMaxRaw * 1.35) / volStep) * volStep;
 
     const W = 720;
     const H = height;
-    const pad = { t: 14, r: hasVolume ? 46 : 16, b: 30, l: 52 };
+    const pad = { t: 14, r: hasVolumeCapability ? 46 : 16, b: 30, l: 52 };
     const pW = W - pad.l - pad.r;
     const pH = H - pad.t - pad.b;
 
@@ -236,16 +241,18 @@ function SmoothCountyChart({
                     const latest = s.values[s.values.length - 1];
                     const latestRaw = s.rawValues ? s.rawValues[s.rawValues.length - 1] : null;
                     const dimmed = isolatedKey !== null && isolatedKey !== s.key;
+                    const isSelected = selectedKey === s.key;
                     return (
                         <button
                             key={s.key}
                             type="button"
-                            onMouseEnter={() => setIsolatedKey(s.key)}
-                            onMouseLeave={() => setIsolatedKey(null)}
-                            onClick={() => setIsolatedKey((cur) => (cur === s.key ? null : s.key))}
-                            className={`cursor-pointer rounded-xl border border-gray-200/80 bg-gray-50/70 px-3.5 py-2.5 text-left transition-opacity dark:border-gray-800 dark:bg-gray-900/60 ${
-                                dimmed ? "opacity-45" : "opacity-100"
-                            }`}
+                            aria-pressed={isSelected}
+                            onMouseEnter={() => setHoverKey(s.key)}
+                            onMouseLeave={() => setHoverKey(null)}
+                            onClick={() => setSelectedKey((cur) => (cur === s.key ? null : s.key))}
+                            className={`cursor-pointer rounded-xl border bg-gray-50/70 px-3.5 py-2.5 text-left transition-opacity dark:bg-gray-900/60 ${
+                                isSelected ? "border-gray-400 dark:border-gray-600" : "border-gray-200/80 dark:border-gray-800"
+                            } ${dimmed ? "opacity-45" : "opacity-100"}`}
                         >
                             <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
                                 <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: color }} />
@@ -264,9 +271,9 @@ function SmoothCountyChart({
             {/* Full-width SVG Plot + Inline Hover Readout */}
             <div className="relative">
                 <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={ariaLabel}>
-                    {hasVolume
-                        ? volumeBars!.map((vol, i) => {
-                              if (vol === null || vol === undefined) return null;
+                    {activeVolValues
+                        ? activeVolValues.map((vol, i) => {
+                              if (vol === null || vol === undefined || vol <= 0) return null;
                               const barH = Math.max(2, (vol / volTop) * pH);
                               const x1 = Math.max(pad.l, xp(i) - barW / 2);
                               const x2 = Math.min(W - pad.r, xp(i) + barW / 2);
@@ -283,7 +290,7 @@ function SmoothCountyChart({
                                           isDark
                                               ? active
                                                   ? "rgba(148, 163, 184, 0.3)"
-                                                  : "rgba(148, 163, 184, 0.14)"
+                                                  : "rgba(148, 163, 184, 0.16)"
                                               : active
                                                 ? "rgba(148, 163, 184, 0.38)"
                                                 : "rgba(148, 163, 184, 0.22)"
@@ -310,7 +317,7 @@ function SmoothCountyChart({
                                 <text x={pad.l - 12} y={y + 4} textAnchor="end" fontSize={12} className="fill-gray-500 dark:fill-gray-400">
                                     {formatY(v)}
                                 </text>
-                                {hasVolume ? (
+                                {activeVolValues ? (
                                     <text x={W - pad.r + 8} y={y + 4} textAnchor="start" fontSize={11} className="fill-gray-400 dark:fill-gray-500">
                                         {Math.round(volTop * t).toLocaleString()}
                                     </text>
@@ -454,11 +461,11 @@ function SmoothCountyChart({
                                     </strong>
                                 </div>
                             ))}
-                            {hasVolume && volumeBars![safeHoverIdx] !== null && volumeBars![safeHoverIdx] !== undefined ? (
+                            {activeVolSeries && activeVolValues?.[safeHoverIdx] !== null && activeVolValues?.[safeHoverIdx] !== undefined ? (
                                 <div className="mt-1 flex items-center justify-between gap-4 border-t border-gray-200/80 pt-1 text-gray-500 dark:border-gray-800 dark:text-gray-400">
-                                    <span>Volume</span>
+                                    <span>{activeVolSeries.name} vol</span>
                                     <strong className="font-semibold text-gray-700 dark:text-gray-300">
-                                        {(volumeBars![safeHoverIdx] as number).toLocaleString()}
+                                        {(activeVolValues[safeHoverIdx] as number).toLocaleString()}
                                         {volumeLabel ? ` ${volumeLabel}` : ""}
                                     </strong>
                                 </div>
@@ -506,23 +513,18 @@ export function MonthlyReportClient() {
 
     const rentSeries: LineSeries[] = COUNTIES.map((c) => {
         const raw = isCrexiRent ? CREXI_RENT_SERIES[rentTier][bed][c.key] : RENT_SERIES[bed][c.key];
+        const volumeValues = isCrexiRent ? CREXI_VOLUME_SERIES[rentTier][bed][c.key] : INVENTORY_SERIES[bed][c.key];
         if (!isRelativeRent) {
-            return { ...c, values: raw };
+            return { ...c, values: raw, volumeValues };
         }
         const base = raw.find((v) => v !== null) ?? null;
         return {
             ...c,
             values: raw.map((v) => (v === null || !base ? null : ((v - base) / base) * 100)),
             rawValues: raw,
+            volumeValues,
         };
     });
-
-    const rentVolumeBars: readonly (number | null)[] = isCrexiRent
-        ? CREXI_VOLUME_SERIES[rentTier][bed]
-        : MONTHS.map((_, i) => {
-              const vals = COUNTIES.map((c) => INVENTORY_SERIES[bed][c.key][i]);
-              return vals.every((v) => v === null) ? null : vals.reduce<number>((sum, v) => sum + (v ?? 0), 0);
-          });
 
     const relRentVals = isRelativeRent ? rentSeries.flatMap((s) => s.values.filter((v): v is number => v !== null)) : [];
     const relMinRaw = relRentVals.length > 0 ? Math.min(0, ...relRentVals) : 0;
@@ -741,18 +743,17 @@ export function MonthlyReportClient() {
                                     ? (v, raw) => (raw ? `${fmtRel(v)} (${fmtRent(raw)})` : fmtRel(v))
                                     : fmtRent
                             }
-                            volumeBars={rentVolumeBars}
                             volumeLabel={isCrexiRent ? "listings" : "units/wk"}
                             ariaLabel={`Median asking rent by county for ${bedLabel} apartments`}
                         />
                         <p className="text-xs text-gray-500 dark:text-gray-400">
                             {isCrexiRent
                                 ? rentTier === "2_4"
-                                    ? "Median asking rent · all bath counts · 2–4 unit apartments · furnished excluded · bars show monthly listing volume."
+                                    ? "Median asking rent · all bath counts · 2–4 unit apartments · furnished excluded · select a county to view volume."
                                     : rentTier === "5_50"
-                                      ? "Median asking rent · all bath counts · 5–50 unit apartments · furnished excluded · bars show monthly listing volume."
-                                      : "Median asking rent · all bath counts · 50+ unit (REIT) apartments · furnished excluded · bars show monthly listing volume."
-                                : "Median asking rent · all bath counts · non-REIT apartments · furnished not excluded · bars show weekly active unit volume."}
+                                      ? "Median asking rent · all bath counts · 5–50 unit apartments · furnished excluded · select a county to view volume."
+                                      : "Median asking rent · all bath counts · 50+ unit (REIT) apartments · furnished excluded · select a county to view volume."
+                                : "Median asking rent · all bath counts · non-REIT apartments · furnished not excluded · select a county to view volume."}
                         </p>
                         <div className="border-t border-gray-200/70 pt-5 dark:border-gray-800">
                             <p className="text-xs font-semibold tracking-[0.12em] text-gray-500 uppercase dark:text-gray-400">
