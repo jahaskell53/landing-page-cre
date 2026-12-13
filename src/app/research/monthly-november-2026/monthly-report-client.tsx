@@ -579,7 +579,21 @@ export function MonthlyReportClient() {
                                 key={item.title}
                                 className="grid grid-cols-1 gap-1.5 py-6 first:pt-0 last:pb-0 sm:grid-cols-12 sm:items-baseline sm:gap-8"
                             >
-                                <h3 className="text-base font-semibold text-gray-900 sm:col-span-5 dark:text-gray-100">{item.title}</h3>
+                                <div className="sm:col-span-5">
+                                    <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">{item.title}</h3>
+                                    <a
+                                        href={item.href}
+                                        onClick={() => {
+                                            if (item.href === "#supply") setSupplyMode("inv");
+                                            if (item.href === "#policy" || item.href === "#redwood-city-measure-e") {
+                                                setPolicyTab("ballot");
+                                            }
+                                        }}
+                                        className="mt-1 inline-block text-xs font-medium text-blue-900 transition-colors hover:underline dark:text-blue-400"
+                                    >
+                                        {item.linkLabel}
+                                    </a>
+                                </div>
                                 <p className="text-[15px] leading-relaxed text-gray-600 sm:col-span-7 dark:text-gray-400">
                                     {renderFormattedText(item.body)}
                                 </p>
@@ -664,7 +678,10 @@ export function MonthlyReportClient() {
                     </div>
 
                     {/* Visual 2: Supply / Cuts */}
-                    <div className="space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50">
+                    <div
+                        id="supply"
+                        className="scroll-mt-20 space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50"
+                    >
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                                 {supplyMode === "inv"
@@ -931,7 +948,10 @@ export function MonthlyReportClient() {
                     </div>
 
                     {/* Clean Single-Bar Leverage Visual */}
-                    <div className="space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50">
+                    <div
+                        id="cap-rates"
+                        className="scroll-mt-20 space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50"
+                    >
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                             <div className="space-y-2">
                                 <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
@@ -1154,8 +1174,13 @@ export function MonthlyReportClient() {
                     </div>
 
                     <div className="divide-y divide-gray-200/80 border-y border-gray-200/80 text-sm dark:divide-gray-800 dark:border-gray-800">
-                        {policyRows.map((item) => (
-                            <div key={item.name} className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:gap-8">
+                        {policyRows.map((item) => {
+                            const rowId = item.name
+                                .toLowerCase()
+                                .replace(/[^a-z0-9]+/g, "-")
+                                .replace(/(^-|-$)/g, "");
+                            return (
+                                <div key={item.name} id={rowId} className="grid scroll-mt-20 grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:gap-8">
                                 <div className="sm:col-span-4">
                                     <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">{item.name}</h3>
                                     {item.status && <p className={`mt-1 text-xs font-semibold ${toneTextClass(item.tone)}`}>{item.status}</p>}
@@ -1178,7 +1203,8 @@ export function MonthlyReportClient() {
                                     )}
                                 </div>
                             </div>
-                        ))}
+                            );
+                        })}
                     </div>
 
                     {/* Primary OM Deep Navy Banner */}
