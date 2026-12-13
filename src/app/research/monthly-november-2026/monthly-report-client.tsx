@@ -855,6 +855,31 @@ export function MonthlyReportClient() {
                                 ? "All Zillow apartment listings (REIT & non-REIT) · REIT tracking starts Mar ’26 (complete weekly runs only)."
                                 : "Share of non-REIT apartment listings active 7+ days that reduced asking rent during the month."}
                         </p>
+                        <div className="border-t border-gray-200/70 pt-5 dark:border-gray-800">
+                            <p className="text-xs font-semibold tracking-[0.12em] text-gray-500 uppercase dark:text-gray-400">
+                                Key takeaways
+                            </p>
+                            <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                                <li>
+                                    <span className="font-medium text-gray-900 dark:text-gray-100">
+                                        SF’s inventory build is concentrated above $4,000/mo, not across the board.
+                                    </span>{" "}
+                                    Sub-$4k SF units absorbed at the same pace as outer counties, while $4k+ non-REIT listings and Class A REIT availabilities stacked up as landlords tested pricing ahead of demand.
+                                </li>
+                                <li>
+                                    <span className="font-medium text-gray-900 dark:text-gray-100">
+                                        Seasonality explains the ~15% cut baseline; SF over-pricing explains the 31.8% spike.
+                                    </span>{" "}
+                                    Winter leasing slowdown lifted price cuts into the mid-teens across the East Bay, Peninsula, and South Bay—and near 20% on SF units under $4k—while $4k+ SF listings cut at roughly double that rate.
+                                </li>
+                                <li>
+                                    <span className="font-medium text-gray-900 dark:text-gray-100">
+                                        Outer counties drained inventory via spillover without matching SF concessions.
+                                    </span>{" "}
+                                    With non-REIT face rents well below SF’s rent-to-income ceiling, priced-out SF commuters and steady local absorption kept available stock tight and preserved renewal pricing power.
+                                </li>
+                            </ul>
+                        </div>
                     </div>
 
                     {/* Visual 3: City Spotlight */}
