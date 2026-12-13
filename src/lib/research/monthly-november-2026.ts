@@ -319,9 +319,18 @@ export const LOAN_TERMS: Record<AssetTier, { note: string; rows: readonly { term
 };
 
 export const SALES_TAKEAWAYS = [
-    { lead: "Alameda’s 114 bps gap.", body: "Sellers ask 6.17% while Q3 closed at 7.31% — leaving 40% stale ≥180d." },
-    { lead: "SF 5–50u stays liquid.", body: "Lowest cut rate (13.6%) and deepest volume (269 single-asset TTM trades + 48 portfolio transfers)." },
-    { lead: "Use GRM on 2–4 units.", body: "Owner-users push SF/Peninsula pricing to $656k–$743k/unit (15×–17× GRM)." },
+    {
+        lead: "Alameda sellers are priced too high.",
+        body: "Sellers are asking a 6.17% cap rate while buyers closed Q3 at 7.31% — leaving 40% of listings unsold for 6+ months.",
+    },
+    {
+        lead: "SF 5–50u buildings are still moving.",
+        body: "Fewest price cuts (13.6%) and the most volume over the past year (269 single-building sales, plus 48 in a Nov 2 portfolio deal).",
+    },
+    {
+        lead: "Skip cap rates on 2–4 units.",
+        body: "Buyers living in one unit push SF and Peninsula prices to $656k–$743k/unit — compare by price per unit or annual rent multiple (15×–17× GRM).",
+    },
 ] as const;
 
 export const ECONOMY_SIGNALS = [
