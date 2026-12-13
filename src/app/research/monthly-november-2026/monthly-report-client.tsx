@@ -414,7 +414,7 @@ export function MonthlyReportClient() {
     const [rentScale, setRentScale] = useState<RentScale>("rel");
     const [supplyMode, setSupplyMode] = useState<SupplyMode>("inv");
     const [supplyScale, setSupplyScale] = useState<RentScale>("abs");
-    const [moverWindow, setMoverWindow] = useState<MoverWindow>("mom");
+    const [moverWindow, setMoverWindow] = useState<MoverWindow>("ytd");
     const [tier, setTier] = useState<AssetTier>("5-50");
     const [salesView, setSalesView] = useState<SalesView>("closed");
     const [capPeriod, setCapPeriod] = useState<CapPeriod>("ttm");
@@ -765,8 +765,8 @@ export function MonthlyReportClient() {
                                 </h3>
                                 <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
                                     {moverWindow === "mom"
-                                        ? "Nov vs. Oct · Cities with 30+ active units"
-                                        : "Feb → Nov ’26 · Cities with 30+ active units"}
+                                        ? "Nov vs. Oct · Raw median · Zillow non-REIT (30+u)"
+                                        : "Feb → Nov ’26 · Quality-adjusted (same-ZIP, unfurnished) · Zillow non-REIT"}
                                 </p>
                             </div>
                             <div className="shrink-0">
@@ -775,8 +775,8 @@ export function MonthlyReportClient() {
                                     value={moverWindow}
                                     onChange={setMoverWindow}
                                     options={[
-                                        { value: "mom", label: "This Month" },
                                         { value: "ytd", label: "YTD" },
+                                        { value: "mom", label: "This Month" },
                                     ]}
                                 />
                             </div>

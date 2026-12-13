@@ -219,35 +219,44 @@ export const CITY_MOVERS: Record<MoverWindow, Record<1 | 2, { rising: readonly C
     ytd: {
         1: {
             rising: [
-                { city: "San Francisco", rent: "$4,195", change: 27.1, secondaryLabel: "Nov MoM -0.1%", units: 588 },
-                { city: "Mountain View", rent: "$2,900", change: 20.8, secondaryLabel: "Nov MoM -0.9%", units: 47 },
-                { city: "San Mateo", rent: "$2,973", change: 15.5, secondaryLabel: "Nov MoM +0.4%", units: 59 },
+                { city: "San Francisco", rent: "$4,150", change: 22.0, secondaryLabel: "Raw +27.1% · ±2.0%", units: 539 },
+                { city: "San Mateo", rent: "$2,825", change: 14.8, secondaryLabel: "Raw +12.5% · ±3.4%", units: 56 },
+                { city: "Mountain View", rent: "$2,800", change: 10.8, secondaryLabel: "Raw +20.6% · ±2.7%", units: 41 },
             ],
             lagging: [
-                { city: "Hayward", rent: "$1,950", change: 2.9, secondaryLabel: "Nov MoM 0.0%", units: 46 },
-                { city: "Alameda", rent: "$2,175", change: 3.8, secondaryLabel: "Nov MoM -4.8%", units: 47 },
-                { city: "San Jose", rent: "$2,295", change: 4.3, secondaryLabel: "Nov MoM 0.0%", units: 206 },
+                { city: "San Jose", rent: "$2,250", change: 1.9, secondaryLabel: "Raw +4.3% · ±1.6%", units: 191 },
+                { city: "Hayward", rent: "$1,950", change: 2.5, secondaryLabel: "Raw +3.1% · ±5.9%", units: 42 },
+                { city: "San Leandro", rent: "$1,995", change: 5.7, secondaryLabel: "Raw +5.3% · ±3.1%", units: 46 },
             ],
         },
         2: {
             rising: [
-                { city: "San Francisco", rent: "$5,995", change: 22.3, secondaryLabel: "Nov MoM -0.1%", units: 514 },
-                { city: "Santa Clara", rent: "$3,450", change: 17.3, secondaryLabel: "Nov MoM +4.5%", units: 56 },
-                { city: "Sunnyvale", rent: "$3,295", change: 13.8, secondaryLabel: "Nov MoM -1.6%", units: 75 },
+                { city: "San Francisco", rent: "$5,995", change: 17.7, secondaryLabel: "Raw +22.4% · ±2.0%", units: 487 },
+                { city: "San Mateo", rent: "$3,925", change: 14.4, secondaryLabel: "Raw +6.5% · ±3.0%", units: 36 },
+                { city: "Mountain View", rent: "$3,450", change: 9.1, secondaryLabel: "Raw +9.4% · ±3.6%", units: 45 },
             ],
             lagging: [
-                { city: "Alameda", rent: "$2,700", change: -1.8, secondaryLabel: "Nov MoM -2.2%", units: 52 },
-                { city: "Berkeley", rent: "$2,999", change: 1.7, secondaryLabel: "Nov MoM 0.0%", units: 110 },
-                { city: "San Leandro", rent: "$2,495", change: 4.1, secondaryLabel: "Nov MoM +1.8%", units: 59 },
+                { city: "Berkeley", rent: "$2,975", change: -0.5, secondaryLabel: "Raw +1.5% · ±2.0%", units: 104 },
+                { city: "San Leandro", rent: "$2,490", change: 0.3, secondaryLabel: "Raw +2.2% · ±2.1%", units: 57 },
+                { city: "San Jose", rent: "$2,991", change: 2.9, secondaryLabel: "Raw +7.0% · ±1.2%", units: 231 },
             ],
         },
     },
 };
 
 export const RENT_TAKEAWAYS = [
-    { lead: "Price SF turns sharp.", body: "Over-testing $4,200+ in winter costs weeks of vacancy." },
-    { lead: "Track cuts, not free months.", body: "SF landlords trim face rent (31.8%) rather than ad concessions (1.4%)." },
-    { lead: "Hold East Bay renewals.", body: "Shrinking inventory backs steady Oakland and Peninsula pricing." },
+    {
+        lead: "Don't overprice SF vacancies.",
+        body: "SF 1BR rents stalled at $4,195 in November — asking $4,200+ in winter usually just leaves units sitting empty for extra weeks.",
+    },
+    {
+        lead: "Watch price cuts, not free months.",
+        body: "Almost no SF landlords advertise free months (1.4%). Instead, nearly a third (31.8%) cut their asking rent directly.",
+    },
+    {
+        lead: "Hold firm on East Bay and Peninsula renewals.",
+        body: "Available 1BR supply outside SF fell 26%–28% since February, so you don't need to discount to keep tenants.",
+    },
 ] as const;
 
 export type AssetTier = "5-50" | "2-4";
