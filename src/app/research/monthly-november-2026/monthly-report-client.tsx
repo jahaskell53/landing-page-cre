@@ -601,7 +601,7 @@ export function MonthlyReportClient() {
                                 key={item.title}
                                 className="grid grid-cols-1 gap-1.5 py-6 first:pt-0 last:pb-0 sm:grid-cols-12 sm:items-baseline sm:gap-8"
                             >
-                                <h3 className="text-base font-semibold text-blue-900 sm:col-span-5 dark:text-blue-400">{item.title}</h3>
+                                <h3 className="text-base font-semibold text-gray-900 sm:col-span-5 dark:text-gray-100">{item.title}</h3>
                                 <p className="text-[15px] leading-relaxed text-gray-700 sm:col-span-7 dark:text-gray-300">{item.body}</p>
                             </div>
                         ))}
