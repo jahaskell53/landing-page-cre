@@ -629,7 +629,7 @@ export function MonthlyReportClient() {
                     <div className="space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                                {isRelativeRent ? `Rent Growth (${rentBaseMonth} = 0%) — ${bedLabel}` : `Median Asking Rent — ${bedLabel}`}
+                                {isRelativeRent ? `Rent Growth (since ${rentBaseMonth}) — ${bedLabel}` : `Median Asking Rent — ${bedLabel}`}
                             </h3>
                             <div className="flex flex-wrap gap-2">
                                 <SegmentedSwitch
@@ -637,8 +637,8 @@ export function MonthlyReportClient() {
                                     value={rentSource}
                                     onChange={setRentSource}
                                     options={[
-                                        { value: "crexi", label: "Crexi 12M YoY" },
-                                        { value: "zillow", label: "Zillow ’26" },
+                                        { value: "crexi", label: "Crexi (12 mo)" },
+                                        { value: "zillow", label: "Zillow (YTD)" },
                                     ]}
                                 />
                                 <SegmentedSwitch
@@ -646,8 +646,8 @@ export function MonthlyReportClient() {
                                     value={rentScale}
                                     onChange={setRentScale}
                                     options={[
-                                        { value: "rel", label: "Relative %" },
-                                        { value: "abs", label: "Absolute" },
+                                        { value: "rel", label: "% Change" },
+                                        { value: "abs", label: "$ Rent" },
                                     ]}
                                 />
                             </div>
@@ -681,15 +681,15 @@ export function MonthlyReportClient() {
                             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                                 {supplyMode === "inv"
                                     ? isRelativeSupply
-                                        ? `Inventory Change (Feb ’26 = 0%) — ${bedLabel}`
-                                        : `Active Weekly Inventory — ${bedLabel}`
+                                        ? `Available Units Change (since Feb ’26) — ${bedLabel}`
+                                        : `Available Units per Week — ${bedLabel}`
                                     : supplyMode === "cuts"
                                       ? isRelativeSupply
-                                          ? "Rent Cuts Shift (Mar ’26 = 0 pp) — 1–2BR"
-                                          : "Multi-Week Rent Cuts (%) — 1–2BR"
+                                          ? "Price Cuts Change (vs. Mar ’26) — 1–2BR"
+                                          : "Share of Listings Cutting Rent — 1–2BR"
                                       : isRelativeSupply
-                                        ? `Concessions Shift (Feb ’26 = 0 pp) — ${bedLabel}`
-                                        : `Active Rental Concessions (%) — ${bedLabel}`}
+                                        ? `Concessions Change (vs. Feb ’26) — ${bedLabel}`
+                                        : `Listings Offering Concessions — ${bedLabel}`}
                             </h3>
                             <div className="flex flex-wrap gap-2">
                                 <SegmentedSwitch
@@ -697,9 +697,9 @@ export function MonthlyReportClient() {
                                     value={supplyMode}
                                     onChange={setSupplyMode}
                                     options={[
-                                        { value: "inv", label: "Inventory" },
-                                        { value: "cuts", label: "Rent Cuts %" },
-                                        { value: "conc", label: "Concessions %" },
+                                        { value: "inv", label: "Available Units" },
+                                        { value: "cuts", label: "Price Cuts" },
+                                        { value: "conc", label: "Concessions" },
                                     ]}
                                 />
                                 <SegmentedSwitch
@@ -707,8 +707,8 @@ export function MonthlyReportClient() {
                                     value={supplyScale}
                                     onChange={setSupplyScale}
                                     options={[
-                                        { value: "abs", label: "Absolute" },
-                                        { value: "rel", label: "Relative" },
+                                        { value: "abs", label: "Actual" },
+                                        { value: "rel", label: "Change" },
                                     ]}
                                 />
                             </div>
@@ -758,7 +758,7 @@ export function MonthlyReportClient() {
                                 <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
                                     {moverWindow === "mom"
                                         ? "November vs. October median"
-                                        : "Quality-adjusted YTD (same-ZIP, unfurnished)"}
+                                        : "Adjusted for unit size, type & ZIP code (Feb–Nov ’26)"}
                                 </p>
                             </div>
                             <div className="shrink-0">
@@ -863,8 +863,8 @@ export function MonthlyReportClient() {
                                 value={salesView}
                                 onChange={setSalesView}
                                 options={[
-                                    { value: "closed", label: "Closed (TTM)" },
-                                    { value: "active", label: "Active (Nov)" },
+                                    { value: "closed", label: "Closed (12 mo)" },
+                                    { value: "active", label: "For Sale (Nov)" },
                                 ]}
                             />
                         </div>
@@ -875,7 +875,7 @@ export function MonthlyReportClient() {
                         <div className="mb-4">
                             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                                 {salesView === "closed"
-                                    ? `${tier} Units · Closed Sales (TTM)`
+                                    ? `${tier} Units · Closed Sales (Past 12 Months)`
                                     : `${tier} Units · Active Listings (Nov)`}
                             </h3>
                         </div>
@@ -886,12 +886,12 @@ export function MonthlyReportClient() {
                                     <thead className="border-b border-gray-200/80 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
                                         <tr>
                                             <th className="px-6 py-4 font-medium">County</th>
-                                            <th className="px-4 py-4 text-right font-medium">Med $/Unit</th>
-                                            <th className="px-4 py-4 text-right font-medium">Med $/SqFt</th>
-                                            <th className="px-4 py-4 text-right font-medium">TTM Cap</th>
+                                            <th className="px-4 py-4 text-right font-medium">$/Unit</th>
+                                            <th className="px-4 py-4 text-right font-medium">$/SqFt</th>
+                                            <th className="px-4 py-4 text-right font-medium">12-Mo Cap</th>
                                             <th className="px-4 py-4 text-right font-medium">Q3 Cap</th>
-                                            <th className="px-4 py-4 text-right font-medium">Trades</th>
-                                            <th className="px-6 py-4 text-right font-medium">Med DOM</th>
+                                            <th className="px-4 py-4 text-right font-medium">Sales</th>
+                                            <th className="px-6 py-4 text-right font-medium">Days to Sell</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-gray-200/70 dark:divide-gray-800">
@@ -924,10 +924,10 @@ export function MonthlyReportClient() {
                                             <th className="px-4 py-4 text-right font-medium">{is24 ? "Ask GRM" : "Ask Cap"}</th>
                                             <th className="px-4 py-4 text-right font-medium">{is24 ? "Ask Cap" : "Ask GRM"}</th>
                                             <th className="px-4 py-4 text-right font-medium">Ask $/Unit</th>
-                                            <th className="px-4 py-4 text-right font-medium">Active</th>
+                                            <th className="px-4 py-4 text-right font-medium">For Sale</th>
                                             <th className="px-4 py-4 text-right font-medium">Price Cuts</th>
                                             <th className="px-4 py-4 text-right font-medium">Avg Cut</th>
-                                            <th className="px-6 py-4 text-right font-medium">≥180d</th>
+                                            <th className="px-6 py-4 text-right font-medium">6+ Mo Old</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-gray-200/70 dark:divide-gray-800">
@@ -970,13 +970,13 @@ export function MonthlyReportClient() {
                                         Cap Rate vs. Loan Cost — 5–50 Units
                                     </h3>
                                     <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                                        Green clears the 6.45% agency loan rate; navy sits below it.
+                                        Green means building income beats the 6.45% loan rate; navy means it falls short.
                                     </p>
                                 </div>
                                 <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
                                     <span className="inline-flex items-center gap-1.5">
                                         <span className="inline-block w-4 border-t-2 border-dashed border-gray-500 dark:border-gray-400" />
-                                        10Y Treasury 5.01%
+                                        10-Yr Treasury 5.01%
                                     </span>
                                     <span className="inline-flex items-center gap-1.5">
                                         <span className="inline-block w-4 border-t-2 border-dashed border-gray-800 dark:border-gray-100" />
@@ -990,9 +990,9 @@ export function MonthlyReportClient() {
                                     value={capPeriod}
                                     onChange={setCapPeriod}
                                     options={[
-                                        { value: "ttm", label: "TTM Closed" },
+                                        { value: "ttm", label: "12-Mo Closed" },
                                         { value: "q3", label: "Q3 Closed" },
-                                        { value: "ask", label: "Nov Ask" },
+                                        { value: "ask", label: "Nov Asking" },
                                     ]}
                                 />
                             </div>
@@ -1135,7 +1135,9 @@ export function MonthlyReportClient() {
                         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <div>
                                 <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">Commercial Loan Terms (Nov 30, 2026)</h3>
-                                <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">5Y UST 4.85% · 10Y UST 5.01% · SOFR 3.91%</p>
+                                <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+                                    5-Yr Treasury 4.85% · 10-Yr Treasury 5.01% · SOFR 3.91%
+                                </p>
                             </div>
                             <SegmentedSwitch
                                 ariaLabel="Loan tier"
@@ -1153,9 +1155,9 @@ export function MonthlyReportClient() {
                                 <thead className="border-b border-gray-200/80 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
                                     <tr>
                                         <th className="px-6 py-4 font-medium">Loan Term</th>
-                                        <th className="px-4 py-4 text-right font-medium">Indicative Rate</th>
+                                        <th className="px-4 py-4 text-right font-medium">Rate</th>
                                         <th className="px-4 py-4 text-right font-medium">Min. DSCR</th>
-                                        <th className="px-6 py-4 text-right font-medium">Program Max LTV</th>
+                                        <th className="px-6 py-4 text-right font-medium">Max LTV</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-gray-200/70 dark:divide-gray-800">

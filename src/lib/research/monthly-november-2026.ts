@@ -82,7 +82,7 @@ export const CREXI_RENT_YOY: Record<1 | 2, string> = {
 export const BRIEF_SHIFTS = [
     {
         title: "SF rents hit a wall",
-        body: "San Francisco 1BR asking rents stalled near $4,200 in November, and 32% of multi-week listings cut price.",
+        body: "San Francisco 1BR asking rents stalled near $4,200 in November, and 32% of listings on the market over a week cut price.",
     },
     {
         title: "Outside SF, inventory drained fast",
@@ -90,7 +90,7 @@ export const BRIEF_SHIFTS = [
     },
     {
         title: "Only Alameda clears above debt cost",
-        body: "Alameda closed at a 6.8% cap rate—above the 6.45% agency loan rate. San Francisco, San Mateo, and Santa Clara all traded below debt cost.",
+        body: "Alameda buildings closed at a 6.8% cap rate, beating the 6.45% agency loan rate. Buildings in San Francisco, San Mateo, and Santa Clara all sold below debt cost.",
     },
     {
         title: "East Bay transfer taxes rise January 1",
@@ -98,7 +98,7 @@ export const BRIEF_SHIFTS = [
     },
     {
         title: "Peninsula rent control failed",
-        body: "Redwood City voters rejected Measure E (53.7% No), keeping the Peninsula under California’s statewide AB 1482 cap.",
+        body: "Redwood City voters rejected Measure E (53.7% No), keeping the Peninsula under California’s statewide rent cap (AB 1482).",
     },
 ] as const;
 
@@ -328,7 +328,7 @@ export const CAP_COMPARE: Record<CapPeriod, readonly { name: string; val: number
 
 export const LOAN_TERMS: Record<AssetTier, { note: string; rows: readonly { term: string; rate: string; dscr: string; ltv: string }[] }> = {
     "5-50": {
-        note: "Agency loans require a 1.25× DSCR, which caps actual LTV at 50%–62% outside Alameda. Bridge rates exclude rate-cap costs.",
+        note: "Agency loans require 1.25× debt coverage (DSCR), which caps actual borrowing at 50%–62% LTV outside Alameda. Bridge rates exclude rate-cap costs.",
         rows: [
             { term: "2-Year Bridge (IO)", rate: "6.75%–8.90%", dscr: "1.00×–1.10×", ltv: "70%–75%" },
             { term: "5-Year Fixed", rate: "6.05%–6.80%", dscr: "1.25× min", ltv: "75% max" },
@@ -337,7 +337,7 @@ export const LOAN_TERMS: Record<AssetTier, { note: string; rows: readonly { term
         ],
     },
     "2-4": {
-        note: "Conventional 2–4 unit investment loans cap at 75% LTV (25% down). A 30-year DSCR fixed loan prices near 7.12% at 70% LTV.",
+        note: "Conventional 2–4 unit investment loans require at least 25% down (75% max LTV). A 30-year DSCR fixed loan runs near 7.12% at 70% LTV.",
         rows: [
             { term: "2-Year Rehab (IO)", rate: "8.50%–10.50%", dscr: "0.75×–1.00×", ltv: "75%–80%" },
             { term: "5-Year DSCR ARM", rate: "6.75%–7.35%", dscr: "1.00×–1.15×", ltv: "75%–80%" },
@@ -350,15 +350,15 @@ export const LOAN_TERMS: Record<AssetTier, { note: string; rows: readonly { term
 export const SALES_TAKEAWAYS = [
     {
         lead: "Alameda sellers ask too much.",
-        body: "Sellers ask a 6.2% cap rate while Q3 deals closed at 7.3%. As a result, 40% of active listings have sat for six months or more.",
+        body: "Sellers ask a 6.2% cap rate while Q3 deals closed at 7.3%. As a result, 40% of listings have sat unsold for six months or more.",
     },
     {
         lead: "SF 5–50 unit buildings still move.",
-        body: "San Francisco posted the fewest price cuts (14%) and the highest volume over the past year: 269 single-building sales, plus a 48-building portfolio trade on November 2.",
+        body: "San Francisco saw the fewest price cuts (14%) and the most sales over the past year: 269 single buildings, plus a 48-building portfolio deal on November 2.",
     },
     {
         lead: "Judge 2–4 units by price per unit, not cap rate.",
-        body: "Owner-occupants push SF and Peninsula prices to $660k–$740k per unit. Compare buildings by price per unit or gross rent multiplier (15×–17× GRM).",
+        body: "Buyers who live in one unit push SF and Peninsula prices to $660k–$740k per unit. Compare these buildings by price per unit or annual rent multiple (15×–17× GRM).",
     },
 ] as const;
 
@@ -368,44 +368,44 @@ export const ECONOMY_SIGNALS = [
         metric1: "9.7M sq ft",
         label1: "AI office space (+37% YTD)",
         metric2: "+1.2% YoY",
-        label2: "Net jobs (SF–SM metro)",
+        label2: "Net jobs added (SF–San Mateo)",
         metric3: "3.7%",
         label3: "Unemployment (Oct ’26)",
         summary: "AI wealth lifts luxury rents, while everyday renters balk near $4,200.",
-        detail: "AI firms lease 13.6% of San Francisco’s occupied offices. Anthropic’s $81.3B IPO minted local wealth, and SF–San Mateo added 13,200 jobs over the past year—yet non-AI renters resist 1-bedrooms above $4,200.",
+        detail: "AI firms lease 13.6% of San Francisco’s occupied offices. Anthropic’s $81.3B IPO minted new local wealth, and SF–San Mateo added 13,200 jobs over the past year—yet non-AI renters push back on 1-bedrooms above $4,200.",
     },
     {
         county: "San Mateo",
         metric1: "1.8M sq ft",
         label1: "Q3 office leasing (7-yr high)",
         metric2: "+1.2% YoY",
-        label2: "Net jobs (SF–SM metro)",
+        label2: "Net jobs added (SF–San Mateo)",
         metric3: "3.6%",
         label3: "Unemployment (Oct ’26)",
         summary: "AI leasing spills down Highway 101, and lower rents pull commuters onto Caltrain.",
-        detail: "AI and robotics firms (Replit, Skydio, Sunday AI, Hadrian) drove more than 1.1M sq ft of new Peninsula leases. With 1-bedrooms ~$1,300/month cheaper than San Francisco along electric Caltrain, local supply fell 28% and quality-adjusted rents rose ~14%–15% YTD.",
+        detail: "AI and robotics firms (Replit, Skydio, Sunday AI, Hadrian) signed over 1.1M sq ft of new Peninsula leases. With 1-bedrooms ~$1,300/month cheaper than San Francisco along electric Caltrain, local supply fell 28% and like-for-like rents jumped ~14%–15% this year.",
     },
     {
         county: "Santa Clara",
         metric1: "690K sq ft",
         label1: "Nvidia HQ expansion",
         metric2: "+2.1% YoY",
-        label2: "Net jobs (+25K, San Jose MSA)",
+        label2: "Net jobs added (+25K, South Bay)",
         metric3: "3.9%",
         label3: "Unemployment (Oct ’26)",
-        summary: "AI hardware hiring lifts 2-bedrooms, while legacy tech cuts cool 1-bedrooms.",
-        detail: "Healthcare, hardware manufacturing, and professional services led the Bay Area’s strongest hiring (+25,100 jobs). Nvidia’s expansion lifted 2-bedroom rents 4.5% in November in Palo Alto and Santa Clara, while legacy tech layoffs cooled 1-bedrooms in Sunnyvale.",
+        summary: "AI hardware hiring lifts 2-bedrooms, while older tech cuts cool 1-bedrooms.",
+        detail: "Healthcare, hardware manufacturing, and professional services led the Bay Area’s strongest hiring (+25,100 jobs). Nvidia’s expansion helped lift 2-bedroom rents 4.5% in November in Palo Alto and Santa Clara, while older tech layoffs cooled 1-bedrooms in Sunnyvale.",
     },
     {
         county: "Alameda",
         metric1: "8.3%",
         label1: "Warehouse vacancy",
         metric2: "+0.5% YoY",
-        label2: "Net jobs (East Bay metro)",
+        label2: "Net jobs added (East Bay)",
         metric3: "4.3%",
         label3: "Unemployment (Oct ’26)",
         summary: "Local job growth lags, but SF’s rent gap keeps East Bay apartments full.",
-        detail: "East Bay payrolls added 5,700 jobs over the past year as government and healthcare offset manufacturing and construction cuts, and warehouse rents fell 3.6%. Still, a ~$2,000/month 1-bedroom discount to San Francisco keeps Oakland and Berkeley apartments near BART full.",
+        detail: "East Bay employers added 5,700 jobs over the past year as government and healthcare offset manufacturing and construction cuts, and warehouse rents fell 3.6%. Still, a ~$2,000/month 1-bedroom discount vs. San Francisco keeps Oakland and Berkeley apartments near BART full.",
     },
 ] as const;
 
@@ -429,57 +429,57 @@ export const BALLOT_ITEMS: readonly PolicyItem[] = [
         status: "Starts Jan 1, 2027",
         tone: "accent",
         summary: "Higher city transfer taxes hit $1.9M+ sales across the full price.",
-        detail: "Adds 3.0% ($1.9M+) and 3.5% ($3.0M+) brackets on the full sale price, up from 2.5% above $1.6M. Crossing $1.9M adds ~$9,500 in tax; crossing $3.0M adds ~$15,000. Affects more than 80% of Berkeley multifamily listings.",
+        detail: "Adds 3.0% ($1.9M+) and 3.5% ($3.0M+) city transfer-tax brackets on the full sale price, up from 2.5% above $1.6M. Crossing $1.9M adds ~$9,500 in tax; crossing $3.0M adds ~$15,000. Hits over 80% of Berkeley multifamily listings.",
     },
     {
         name: "Berkeley Measure X",
         status: "Starts Jan 1, 2027",
         tone: "accent",
         summary: "Annual catch-up rent hikes cap at 10%, and 5+ unit buildings can unionize.",
-        detail: "Bars stacking unused past increases above 10% in any 12-month period, lowers the tenant-union threshold in self-managed buildings from 10 units to 5, and moves the Rent Board fee deadline to September 30.",
+        detail: "Stops landlords from stacking unused past rent hikes above 10% in any 12 months. Also lowers the size needed for tenants in self-managed buildings to form a union from 10 units to 5, and moves the Rent Board fee deadline to September 30.",
     },
     {
         name: "Oakland Measure FF",
         status: "Starts Jan 1, 2027",
         tone: "accent",
         summary: "Lenders now owe city transfer tax on 5+ unit foreclosures.",
-        detail: "Taxes foreclosures and deeds-in-lieu on fair market value—up to 2.5% above $5M—rather than loan balance. Exempts 1–4 unit homes, community banks under $10B, and qualifying affordable conversions.",
+        detail: "Ends Oakland’s transfer-tax break when banks take back 5+ unit buildings in foreclosure. The city taxes full market value (up to 2.5% above $5M) instead of the loan balance. Exempts 1–4 unit homes, small community banks (under $10B), and affordable-housing conversions.",
     },
     {
         name: "San Francisco Proposition J",
         status: "Starts Mar 1, 2027",
         tone: "accent",
         summary: "Foreclosures on 5+ unit buildings face 2.25%–5.50% transfer taxes with no grace period.",
-        detail: "Ends SF’s foreclosure tax exemption for 5+ unit and commercial properties with no grandfathering on March 1 (1–4 units stay exempt). Voters rejected Prop I (51.7% No), which would have locked in the 5.5%–6.0% tax on $10M+ sales.",
+        detail: "Ends SF’s foreclosure tax break for 5+ unit and commercial buildings, with no exception for foreclosures already in progress on March 1 (1–4 unit homes stay exempt). Voters rejected Prop I (51.7% No), which would have locked in the 5.5%–6.0% tax on $10M+ sales.",
     },
     {
         name: "Redwood City Measure E",
         status: "Defeated · 53.7% No",
         tone: "accent",
         summary: "Voters rejected local rent control, keeping Redwood City under California’s state cap.",
-        detail: "Measure E would have capped rent hikes at 60% of inflation (5% max) and required four months’ rent or $12,000+ in relocation pay. The Peninsula stays under AB 1482 (up to 8.8% through July 2027).",
+        detail: "Measure E would have capped rent hikes at 60% of inflation (5% max) and required four months’ rent or $12,000+ to displace a tenant. Instead, the Peninsula stays under California’s state cap (AB 1482: up to 8.8% through July 2027).",
     },
     {
         name: "2027 California Landlord Laws",
         status: "Jan 1 & Apr 1, 2027",
         tone: "accent",
-        summary: "New state rules cover eviction service, edited listing photos, pet policies, and disaster caps.",
+        summary: "New state rules cover eviction notices, edited listing photos, pet policies, and disaster caps.",
         points: [
             {
-                label: "Eviction service (Jan 1 · AB 747 / AB 2042):",
-                text: "Three in-person attempts with GPS-timestamped photos before posting, plus a six-language summons.",
+                label: "Eviction notices (Jan 1 · AB 747 / AB 2042):",
+                text: "Process servers must try in-person delivery three times with GPS-timestamped photos before posting papers, using a new six-language form.",
             },
             {
                 label: "AI and edited photos (Jan 1 · AB 2025):",
-                text: "Disclose AI or digitally altered listing photos and link to the original (basic lighting and cropping exempt).",
+                text: "Ads using AI or edited photos (like virtual staging) must disclose it and link to the original. Basic lighting and cropping are fine.",
             },
             {
                 label: "Written pet policies (Apr 1 · SB 1296):",
-                text: "Publish a written pet policy in ads and applications (no-pet policies remain legal).",
+                text: "Landlords must post a written pet policy in every ad and hand it out with applications. No-pet rules are still legal.",
             },
             {
-                label: "Disaster caps and balcony fines (Jan 1 & ongoing):",
-                text: "SB 1365 extends the 10% emergency rent cap to all lease lengths; SB 721 balcony fines remain active.",
+                label: "Disaster rent caps and balcony fines (Jan 1 & ongoing):",
+                text: "SB 1365 extends the 10% emergency rent-hike cap to leases of any length during declared disasters. SB 721 balcony inspection fines stay active.",
             },
         ],
     },
@@ -491,28 +491,28 @@ export const ZONING_ITEMS: readonly PolicyItem[] = [
         status: "Active Jul 1, 2026",
         tone: "accent",
         summary: "State law allows taller apartments near BART and Caltrain despite stricter local zoning.",
-        detail: "Allows 5+ unit buildings up to 65–75 feet (6–7 stories) and 100–120 units per acre within half a mile of major rail stops without local rezoning. Rent-controlled buildings cannot be demolished to use it.",
+        detail: "Lets developers build 5+ unit apartments up to 6–7 stories (65–75 ft) within half a mile of BART and Caltrain without a local rezoning vote. Existing rent-controlled buildings cannot be torn down to use it.",
     },
     {
         name: "San Mateo Plan 2040",
         status: "Proposed Nov 30",
         tone: "accent",
         summary: "Six new high-density districts along Caltrain and El Camino Real.",
-        detail: "Targets 7,015 new homes by concentrating taller multifamily and mixed-use zoning along transit corridors.",
+        detail: "Rezones six corridors for taller apartments and mixed-use buildings to meet San Mateo’s state target of 7,015 new homes.",
     },
     {
         name: "Mountain View Upzoning",
         status: "Approved Nov 24",
         tone: "accent",
         summary: "A citywide zoning overhaul adds capacity for 10,000–16,000 homes.",
-        detail: "Raises residential density across transit and commercial corridors, expanding redevelopment options for older mid-market sites.",
+        detail: "Raises building density along transit and commercial corridors, giving owners of older mid-market buildings more long-term redevelopment upside.",
     },
     {
         name: "San Jose & ADU Play",
         status: "Permanent Dec 2",
         tone: "accent",
-        summary: "San Jose locked in construction tax breaks as ADU upside spreads.",
-        detail: "San Jose made multifamily construction tax discounts permanent. Bay Area-wide, more than 21% of listings now pitch backyard ADUs as value-add upside.",
+        summary: "San Jose locked in construction tax breaks as backyard-unit upside spreads.",
+        detail: "San Jose made construction tax breaks permanent for new apartments. Across the Bay Area, over 21% of listings now pitch adding backyard units (ADUs) to boost income.",
     },
 ];
 
