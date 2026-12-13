@@ -416,7 +416,7 @@ export type PolicyPoint = {
 
 export type PolicyItem = {
     name: string;
-    status: string;
+    status?: string;
     tone: "error" | "warning" | "success" | "accent";
     summary?: string;
     detail?: string;
@@ -461,7 +461,6 @@ export const BALLOT_ITEMS: readonly PolicyItem[] = [
     },
     {
         name: "2027 California Landlord Laws",
-        status: "Jan 1 & Apr 1, 2027",
         tone: "accent",
         points: [
             {

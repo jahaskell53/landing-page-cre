@@ -1252,7 +1252,7 @@ export function MonthlyReportClient() {
                             <div key={item.name} className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:gap-8">
                                 <div className="sm:col-span-4">
                                     <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">{item.name}</h3>
-                                    <p className={`mt-1 text-xs font-semibold ${toneTextClass(item.tone)}`}>{item.status}</p>
+                                    {item.status && <p className={`mt-1 text-xs font-semibold ${toneTextClass(item.tone)}`}>{item.status}</p>}
                                 </div>
                                 <div className="space-y-2 sm:col-span-8">
                                     {item.summary && <p className="font-semibold text-gray-900 dark:text-gray-100">{item.summary}</p>}
