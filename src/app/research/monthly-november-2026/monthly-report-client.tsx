@@ -989,11 +989,11 @@ export function MonthlyReportClient() {
                                 </div>
                                 <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
                                     <span className="inline-flex items-center gap-1.5">
-                                        <span className="inline-block h-0.5 w-3 bg-amber-600 dark:bg-amber-400" />
+                                        <span className="inline-block h-0.5 w-3 bg-gray-400 dark:bg-gray-500" />
                                         10Y Treasury 5.01%
                                     </span>
                                     <span className="inline-flex items-center gap-1.5">
-                                        <span className="inline-block h-0.5 w-3 bg-red-600 dark:bg-red-400" />
+                                        <span className="inline-block h-0.5 w-3 bg-gray-700 dark:bg-gray-200" />
                                         Agency loan 6.45%
                                     </span>
                                     <span className="inline-flex items-center gap-1.5">
@@ -1053,7 +1053,7 @@ export function MonthlyReportClient() {
                                 y1={capPad.t - 4}
                                 x2={capX(5.01)}
                                 y2={capH - capPad.b}
-                                className="stroke-amber-600 dark:stroke-amber-400"
+                                className="stroke-gray-400 dark:stroke-gray-500"
                                 strokeWidth={1.5}
                                 strokeDasharray="3,3"
                             />
@@ -1063,7 +1063,7 @@ export function MonthlyReportClient() {
                                 textAnchor="middle"
                                 fontSize={12}
                                 fontWeight={600}
-                                className="fill-amber-700 dark:fill-amber-400"
+                                className="fill-gray-400 dark:fill-gray-400"
                             >
                                 5.01%
                             </text>
@@ -1074,7 +1074,7 @@ export function MonthlyReportClient() {
                                 y1={capPad.t - 4}
                                 x2={capX(6.45)}
                                 y2={capH - capPad.b}
-                                className="stroke-red-600 dark:stroke-red-400"
+                                className="stroke-gray-700 dark:stroke-gray-200"
                                 strokeWidth={1.5}
                                 strokeDasharray="3,3"
                             />
@@ -1084,7 +1084,7 @@ export function MonthlyReportClient() {
                                 textAnchor="middle"
                                 fontSize={12}
                                 fontWeight={600}
-                                className="fill-red-600 dark:fill-red-400"
+                                className="fill-gray-700 dark:fill-gray-200"
                             >
                                 6.45%
                             </text>
