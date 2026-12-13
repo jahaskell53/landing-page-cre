@@ -174,6 +174,21 @@ export const CREXI_RENT_SERIES: Record<RentUnitTier, Record<1 | 2, Record<County
     },
 };
 
+export const CREXI_VOLUME_SERIES: Record<RentUnitTier, Record<1 | 2, readonly number[]>> = {
+    "2_4": {
+        1: [39, 32, 39, 28, 34, 24, 30, 48, 40, 37, 35, 38, 25],
+        2: [88, 58, 87, 57, 62, 42, 68, 74, 65, 61, 53, 63, 49],
+    },
+    "5_50": {
+        1: [418, 323, 324, 262, 310, 286, 271, 416, 392, 355, 338, 361, 259],
+        2: [256, 174, 206, 177, 197, 164, 217, 292, 277, 207, 177, 191, 159],
+    },
+    "50_plus": {
+        1: [521, 386, 549, 478, 451, 435, 432, 447, 519, 463, 423, 525, 514],
+        2: [444, 285, 437, 333, 275, 345, 336, 397, 355, 339, 300, 397, 401],
+    },
+};
+
 export const INVENTORY_SERIES: Record<1 | 2, Record<CountyKey, readonly (number | null)[]>> = {
     1: {
         sf: [250, 250, 227, 193, 219, 231, 238, null, 271, 278],
