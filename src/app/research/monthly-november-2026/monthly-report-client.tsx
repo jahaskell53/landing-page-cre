@@ -28,6 +28,7 @@ import {
     type CapPeriod,
     type CountyKey,
     type MoverWindow,
+    type RentUnitTier,
 } from "@/lib/research/monthly-november-2026";
 
 type RentScale = "abs" | "rel";
@@ -415,6 +416,7 @@ function SmoothCountyChart({
 
 export function MonthlyReportClient() {
     const [bed, setBed] = useState<1 | 2>(1);
+    const [rentTier, setRentTier] = useState<RentUnitTier>("5_50");
     const [rentScale, setRentScale] = useState<RentScale>("rel");
     const [supplyMode, setSupplyMode] = useState<SupplyMode>("inv");
     const [supplyScale, setSupplyScale] = useState<RentScale>("abs");
@@ -444,7 +446,7 @@ export function MonthlyReportClient() {
     const fmtRent = (v: number) => `$${(Math.round(v / 100) * 100).toLocaleString()}`;
 
     const rentSeries: LineSeries[] = COUNTIES.map((c) => {
-        const raw = CREXI_RENT_SERIES[bed][c.key];
+        const raw = CREXI_RENT_SERIES[rentTier][bed][c.key];
         if (!isRelativeRent) {
             return { ...c, values: raw };
         }
@@ -614,6 +616,16 @@ export function MonthlyReportClient() {
                             </h3>
                             <div className="flex flex-wrap gap-2">
                                 <SegmentedSwitch
+                                    ariaLabel="Building size"
+                                    value={rentTier}
+                                    onChange={setRentTier}
+                                    options={[
+                                        { value: "2_4", label: "2–4u" },
+                                        { value: "5_50", label: "5–50u" },
+                                        { value: "50_plus", label: "50+ REIT" },
+                                    ]}
+                                />
+                                <SegmentedSwitch
                                     ariaLabel="Bedroom filter"
                                     value={bed}
                                     onChange={setBed}
@@ -655,7 +667,11 @@ export function MonthlyReportClient() {
                             ariaLabel={`Median asking rent by county for ${bedLabel} apartments`}
                         />
                         <p className="text-xs text-gray-500 dark:text-gray-400">
-                            Median asking rent · all bath counts · 2–50 unit apartments · furnished excluded.
+                            {rentTier === "2_4"
+                                ? "Median asking rent · all bath counts · 2–4 unit apartments · furnished excluded."
+                                : rentTier === "5_50"
+                                  ? "Median asking rent · all bath counts · 5–50 unit apartments · furnished excluded."
+                                  : "Median asking rent · all bath counts · 50+ unit (REIT) apartments · furnished excluded."}
                         </p>
                     </div>
 
@@ -1219,11 +1235,11 @@ export function MonthlyReportClient() {
                             <div className="mt-4 max-w-2xl space-y-2.5 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
                                 <p>
                                     <strong className="text-gray-900 dark:text-gray-100">Rents:</strong> Median asking rent (not average) across all
-                                    bath counts combined (e.g., 2/1 and 2/2 together). Crexi covers unfurnished 2–50 unit apartment history
-                                    (Nov ’25–Nov ’26); Zillow covers OpenMidmarket’s weekly non-REIT apartment index (Feb 16–Nov 30, 2026;
-                                    $501–$29,999/mo; single-family homes and townhomes excluded; September had a collection gap). City Movers
-                                    requires ≥30 active Nov units, and the YTD view filters to unfurnished units adjusted for size, type, and ZIP
-                                    code.
+                                    bath counts combined (e.g., 2/1 and 2/2 together). Crexi covers unfurnished 2–4u, 5–50u, and 50+ unit (REIT)
+                                    apartment history (Nov ’25–Nov ’26); Zillow covers OpenMidmarket’s weekly non-REIT apartment index
+                                    (Feb 16–Nov 30, 2026; $501–$29,999/mo; single-family homes and townhomes excluded; September had a collection
+                                    gap). City Movers requires ≥30 active Nov units, and the YTD view filters to unfurnished units adjusted for
+                                    size, type, and ZIP code.
                                 </p>
                                 <p>
                                     <strong className="text-gray-900 dark:text-gray-100">Sales &amp; Listings:</strong> Deduplicated county-recorder /
