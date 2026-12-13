@@ -197,8 +197,6 @@ function SmoothCountyChart({
                     const color = isDark ? s.darkColor : s.lightColor;
                     const latest = s.values[s.values.length - 1];
                     const latestRaw = s.rawValues ? s.rawValues[s.rawValues.length - 1] : null;
-                    const first = s.values.find((v) => v !== null) ?? null;
-                    const delta = showDelta && first && latest !== null ? ((latest - first) / first) * 100 : null;
                     const dimmed = isolatedKey !== null && isolatedKey !== s.key;
                     return (
                         <button
@@ -215,22 +213,10 @@ function SmoothCountyChart({
                                 <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: color }} />
                                 <span className="truncate">{s.name}</span>
                             </div>
-                            <div className="mt-1 flex items-baseline gap-2 tabular-nums">
+                            <div className="mt-1 tabular-nums">
                                 <span className="text-base font-semibold text-gray-900 dark:text-gray-100">
                                     {latest !== null ? formatEnd(latest, latestRaw) : "—"}
                                 </span>
-                                {delta !== null ? (
-                                    <span
-                                        className={`text-xs font-medium ${
-                                            delta >= 0 ? "text-emerald-700 dark:text-emerald-400" : "text-gray-500 dark:text-gray-400"
-                                        }`}
-                                    >
-                                        {delta >= 0 ? "+" : ""}
-                                        {delta.toFixed(0)}%
-                                    </span>
-                                ) : latestRaw !== null ? (
-                                    <span className="text-xs text-gray-500 dark:text-gray-400">{formatRaw(latestRaw)}</span>
-                                ) : null}
                             </div>
                         </button>
                     );
@@ -932,14 +918,9 @@ export function MonthlyReportClient() {
                     <div className="space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                             <div className="space-y-2">
-                                <div>
-                                    <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                                        5–50 Unit Cap Rate vs. Loan Cost
-                                    </h3>
-                                    <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                                        Green means building income beats the loan rate whereas navy means it falls short.
-                                    </p>
-                                </div>
+                                <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+                                    5–50 Unit Cap Rate vs. Loan Cost
+                                </h3>
                                 <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
                                     <span className="inline-flex items-center gap-1.5">
                                         <span className="inline-block w-4 border-t-2 border-dashed border-gray-500 dark:border-gray-400" />
@@ -966,15 +947,6 @@ export function MonthlyReportClient() {
                         </div>
 
                         <svg viewBox={`0 0 ${capW} ${capH}`} className="h-auto w-full" role="img" aria-label="5-50 unit cap rates vs debt cost">
-                            {/* Subtle positive-leverage zone past 6.45% */}
-                            <rect
-                                x={capX(6.45)}
-                                y={capPad.t}
-                                width={capW - capPad.r - capX(6.45)}
-                                height={capPlotH}
-                                className="fill-emerald-500/[0.06] dark:fill-emerald-400/[0.07]"
-                            />
-
                             {[3, 4, 5, 6, 7, 8].map((v) => (
                                 <g key={v}>
                                     <line
@@ -1061,11 +1033,7 @@ export function MonthlyReportClient() {
                                                     width={Math.max(8, capX(it.val) - capPad.l)}
                                                     height={12}
                                                     rx={6}
-                                                    className={
-                                                        it.val >= 6.45
-                                                            ? "fill-emerald-600 dark:fill-emerald-400"
-                                                            : "fill-[#0f1f4b] dark:fill-blue-400"
-                                                    }
+                                                    className="fill-[#0f1f4b] dark:fill-blue-400"
                                                 />
                                                 <text
                                                     x={capX(it.val) + 10}
