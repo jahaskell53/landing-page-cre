@@ -937,7 +937,7 @@ export function MonthlyReportClient() {
                                         5–50 Unit Cap Rate vs. Loan Cost
                                     </h3>
                                     <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                                        Green means building income beats the 6.45% loan rate; navy means it falls short.
+                                        Green means building income beats the loan rate whereas navy means it falls short.
                                     </p>
                                 </div>
                                 <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
