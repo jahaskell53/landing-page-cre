@@ -440,6 +440,7 @@ export function MonthlyReportClient() {
     const fmtRelAxis = (v: number) => `${v > 0 ? "+" : ""}${Math.round(v)}%`;
     const fmtPp = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(1)} pp`;
     const fmtPpAxis = (v: number) => `${v > 0 ? "+" : ""}${Math.round(v)} pp`;
+    const fmtRent = (v: number) => `$${(Math.round(v / 100) * 100).toLocaleString()}`;
 
     const rentSeries: LineSeries[] = COUNTIES.map((c) => {
         const raw = isCrexiRent ? CREXI_RENT_SERIES[bed][c.key] : RENT_SERIES[bed][c.key];
@@ -673,11 +674,12 @@ export function MonthlyReportClient() {
                             step={isRelativeRent ? 5 : 500}
                             showDelta={!isRelativeRent}
                             formatY={isRelativeRent ? fmtRelAxis : (v) => `$${Math.round(v).toLocaleString()}`}
-                            formatEnd={isRelativeRent ? fmtRel : (v) => `$${Math.round(v).toLocaleString()}`}
+                            formatEnd={isRelativeRent ? fmtRel : fmtRent}
+                            formatRaw={fmtRent}
                             formatTooltip={
                                 isRelativeRent
-                                    ? (v, raw) => (raw ? `${fmtRel(v)} ($${Math.round(raw).toLocaleString()})` : fmtRel(v))
-                                    : (v) => `$${Math.round(v).toLocaleString()}`
+                                    ? (v, raw) => (raw ? `${fmtRel(v)} (${fmtRent(raw)})` : fmtRel(v))
+                                    : fmtRent
                             }
                             ariaLabel={`Median asking rent by county for ${bedLabel} apartments`}
                         />
