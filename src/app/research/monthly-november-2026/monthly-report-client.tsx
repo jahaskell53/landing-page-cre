@@ -575,7 +575,7 @@ export function MonthlyReportClient() {
                 {/* 01 · EXECUTIVE SUMMARY */}
                 <section id="brief" className="scroll-mt-20 border-b border-gray-200/80 py-20 sm:py-28 dark:border-gray-800">
                     <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                        Key shifts
+                        Brief
                     </h2>
 
                     <div className="mt-12 divide-y divide-gray-200/80 dark:divide-gray-800">
@@ -596,7 +596,7 @@ export function MonthlyReportClient() {
                     <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                                Rents &amp; supply
+                                Rents
                             </h2>
                         </div>
 
@@ -821,7 +821,7 @@ export function MonthlyReportClient() {
                     <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                                Sales &amp; debt
+                                Sales &amp; Debt
                             </h2>
                         </div>
 
@@ -1154,7 +1154,7 @@ export function MonthlyReportClient() {
                     <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                                Policy &amp; zoning
+                                Policy &amp; Zoning
                             </h2>
                         </div>
 
