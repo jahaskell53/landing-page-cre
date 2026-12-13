@@ -759,24 +759,24 @@ export function MonthlyReportClient() {
                             <p className="text-xs font-semibold tracking-[0.12em] text-gray-500 uppercase dark:text-gray-400">
                                 Key takeaways
                             </p>
-                            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                            <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
                                 <li>
                                     <span className="font-medium text-gray-900 dark:text-gray-100">
-                                        SF led every tier, but 5–50u rents cooled after September.
+                                        SF outperformed across every asset tier, but 5–50u face rents hit an affordability ceiling in Q4.
                                     </span>{" "}
-                                    SF 5–50u asking rents jumped +25.3% on 1-bedrooms ($3,192 → $4,000) and +29.4% on 2-bedrooms ($4,250 → $5,498) since last November, though both flattened out in Q4.
+                                    SF 5–50u asking rents surged +25.3% YoY on 1BRs ($3,192 → $4,000) and +29.4% YoY on 2BRs ($4,250 → $5,498) as return-to-office mandates and AI-sector hiring drove rapid urban absorption. Pricing flattened after September because rent-to-income pushback above $4,000/mo stretched days-on-market, forcing operators to trim ask prices rather than hold stale face rents.
                                 </li>
                                 <li>
                                     <span className="font-medium text-gray-900 dark:text-gray-100">
-                                        Outside SF, 5–50u 1-bedroom growth stayed modest (+5% to +9%).
+                                        Spillover demand tightened non-SF submarkets, yet 5–50u 1BR rent elasticity stayed range-bound (+5% to +9% YoY).
                                     </span>{" "}
-                                    San Mateo ($2,695, +8.0%), Santa Clara ($2,335, +8.6%), and Alameda ($1,995, +5.3%) posted steady single-digit gains, while Santa Clara 2-bedrooms stood out at +19.8% ($2,712 → $3,250).
+                                    San Mateo ($2,695, +8.0%), Santa Clara ($2,335, +8.6%), and Alameda ($1,995, +5.3%) posted modest single-digit gains, while Santa Clara 2BRs jumped +19.8% ($2,712 → $3,250). Outside SF, steady absorption kept vacancy low, but softer legacy-tech hiring capped 1BR pricing power—concentrating rent growth in 2BR roommate-share and family floorplans near South Bay employment nodes.
                                 </li>
                                 <li>
                                     <span className="font-medium text-gray-900 dark:text-gray-100">
-                                        REITs (50+ units) charge $500–$1,300/mo more than mid-market buildings.
+                                        Institutional 50+ unit REITs command a $500–$1,300/mo spread over Class B/C mid-market stock.
                                     </span>{" "}
-                                    Large 50+ unit buildings ask $5,006 for 1-bedrooms and $6,831 for 2-bedrooms in SF (+49.7% YoY on 2BRs), and $3,288–$3,446 for 1-bedrooms across the Peninsula and South Bay.
+                                    Class A 50+ unit communities ask $5,006 for 1BRs and $6,831 for 2BRs in SF (+49.7% YoY on 2BRs) and $3,288–$3,446 for 1BRs across the Peninsula and South Bay. Amenity-rich institutional product captured high-earner AI and corporate-relocation demand, widening the Class A vs. Class B/C bifurcation and giving mid-market operators room to backfill value-oriented renters.
                                 </li>
                             </ul>
                         </div>
