@@ -9,7 +9,6 @@ import {
     BRIEF_SHIFTS,
     CAP_COMPARE,
     CITY_MOVERS,
-    CONCESSIONS_SERIES,
     COUNTIES,
     CREXI_MONTHS,
     CREXI_RENT_SERIES,
@@ -35,7 +34,7 @@ import {
 
 type RentSource = "zillow" | "crexi";
 type RentScale = "abs" | "rel";
-type SupplyMode = "inv" | "cuts" | "conc";
+type SupplyMode = "inv" | "cuts";
 type SalesView = "closed" | "active";
 type PolicyTab = "ballot" | "zoning";
 
@@ -458,12 +457,7 @@ export function MonthlyReportClient() {
 
     const isRelativeSupply = supplyScale === "rel";
     const supplySeries: LineSeries[] = COUNTIES.map((c) => {
-        const raw =
-            supplyMode === "inv"
-                ? INVENTORY_SERIES[bed][c.key]
-                : supplyMode === "cuts"
-                  ? RENT_CUTS_SERIES[c.key]
-                  : CONCESSIONS_SERIES[bed][c.key];
+        const raw = supplyMode === "inv" ? INVENTORY_SERIES[bed][c.key] : RENT_CUTS_SERIES[c.key];
         if (!isRelativeSupply) {
             return { ...c, values: raw };
         }
@@ -483,16 +477,11 @@ export function MonthlyReportClient() {
     });
 
     const relSupplyVals = isRelativeSupply ? supplySeries.flatMap((s) => s.values.filter((v): v is number => v !== null)) : [];
-    const relSupplyStep = supplyMode === "inv" ? 10 : supplyMode === "cuts" ? 5 : 1;
+    const relSupplyStep = supplyMode === "inv" ? 10 : 5;
     const relSupplyMin =
-        relSupplyVals.length > 0
-            ? Math.floor((Math.min(0, ...relSupplyVals) - (supplyMode === "conc" ? 0.5 : 2)) / relSupplyStep) * relSupplyStep
-            : -10;
+        relSupplyVals.length > 0 ? Math.floor((Math.min(0, ...relSupplyVals) - 2) / relSupplyStep) * relSupplyStep : -10;
     const relSupplyMax =
-        relSupplyVals.length > 0
-            ? Math.ceil((Math.max(supplyMode === "conc" ? 1 : 5, ...relSupplyVals) + (supplyMode === "conc" ? 0.5 : 2)) / relSupplyStep) *
-              relSupplyStep
-            : 10;
+        relSupplyVals.length > 0 ? Math.ceil((Math.max(5, ...relSupplyVals) + 2) / relSupplyStep) * relSupplyStep : 10;
 
     const movers = CITY_MOVERS[moverWindow][bed];
     const maxMoverAbs = Math.max(
@@ -672,7 +661,7 @@ export function MonthlyReportClient() {
                         />
                     </div>
 
-                    {/* Visual 2: Supply / Cuts / Concessions */}
+                    {/* Visual 2: Supply / Cuts */}
                     <div className="space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
@@ -680,13 +669,9 @@ export function MonthlyReportClient() {
                                     ? isRelativeSupply
                                         ? "Available Units Change"
                                         : "Available Units per Week"
-                                    : supplyMode === "cuts"
-                                      ? isRelativeSupply
-                                          ? "Price Cuts Change"
-                                          : "Share of Listings Cutting Rent"
-                                      : isRelativeSupply
-                                        ? "Concessions Change"
-                                        : "Listings Offering Concessions"}
+                                    : isRelativeSupply
+                                      ? "Price Cuts Change"
+                                      : "Share of Listings Cutting Rent"}
                             </h3>
                             <div className="flex flex-wrap gap-2">
                                 <SegmentedSwitch
@@ -696,7 +681,6 @@ export function MonthlyReportClient() {
                                     options={[
                                         { value: "inv", label: "Available Units" },
                                         { value: "cuts", label: "Price Cuts" },
-                                        { value: "conc", label: "Concessions" },
                                     ]}
                                 />
                                 <SegmentedSwitch
@@ -714,10 +698,8 @@ export function MonthlyReportClient() {
                             series={supplySeries}
                             height={225}
                             yMinOverride={isRelativeSupply ? relSupplyMin : 0}
-                            yMaxOverride={
-                                isRelativeSupply ? relSupplyMax : supplyMode === "cuts" ? 36 : supplyMode === "conc" ? 8 : undefined
-                            }
-                            step={isRelativeSupply ? relSupplyStep : supplyMode === "inv" ? 200 : supplyMode === "cuts" ? 10 : 2}
+                            yMaxOverride={isRelativeSupply ? relSupplyMax : supplyMode === "cuts" ? 36 : undefined}
+                            step={isRelativeSupply ? relSupplyStep : supplyMode === "inv" ? 200 : 10}
                             showDelta={!isRelativeSupply && supplyMode === "inv"}
                             formatY={
                                 isRelativeSupply
