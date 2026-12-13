@@ -1275,7 +1275,7 @@ export function MonthlyReportClient() {
                                 <div className="sm:col-span-3">
                                     <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">{row.county}</h3>
                                 </div>
-                                <div className="grid grid-cols-2 gap-4 tabular-nums sm:col-span-3 sm:grid-cols-1 sm:gap-3.5">
+                                <div className="grid grid-cols-2 gap-4 tabular-nums sm:col-span-3 sm:grid-cols-1 sm:gap-3">
                                     <div>
                                         <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">{row.metric1}</p>
                                         <p className="text-xs text-gray-500 dark:text-gray-400">{row.label1}</p>
@@ -1283,6 +1283,10 @@ export function MonthlyReportClient() {
                                     <div>
                                         <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">{row.metric2}</p>
                                         <p className="text-xs text-gray-500 dark:text-gray-400">{row.label2}</p>
+                                    </div>
+                                    <div>
+                                        <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">{row.metric3}</p>
+                                        <p className="text-xs text-gray-500 dark:text-gray-400">{row.label3}</p>
                                     </div>
                                 </div>
                                 <div className="space-y-1.5 text-sm sm:col-span-6">
