@@ -42,7 +42,7 @@ export const TOOLTIP_MONTHS = [
 ] as const;
 export const VISIBLE_MONTH_INDICES = new Set([0, 2, 4, 6, 8, 9]);
 
-export const CREXI_MONTHS = ["Nov ’25", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"] as const;
+export const CREXI_MONTHS = ["Nov ’25", "Dec", "Jan ’26", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"] as const;
 export const CREXI_TOOLTIP_MONTHS = [
     "Nov 2025",
     "Dec 2025",
