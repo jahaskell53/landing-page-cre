@@ -502,7 +502,7 @@ export function MonthlyReportClient() {
             {/* Hero Band */}
             <section className="border-b border-gray-200/80 bg-white dark:border-gray-800 dark:bg-gray-950">
                 <div className="mx-auto max-w-4xl px-6 pt-12 pb-20 sm:px-10 sm:pt-16 sm:pb-24">
-                    <MarketBreadcrumbs items={[{ label: "Research", href: RESEARCH_HUB_PATH }, { label: "Monthly Report — November 2026" }]} />
+                    <MarketBreadcrumbs items={[{ label: "Research", href: RESEARCH_HUB_PATH }, { label: "November Report" }]} />
 
                     <p className="mt-2 text-xs font-semibold tracking-[0.14em] text-blue-900 uppercase dark:text-blue-400">
                         November 2026

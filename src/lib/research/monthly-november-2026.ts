@@ -538,7 +538,7 @@ export function monthlyNov2026JsonLd(): Record<string, unknown> {
                 itemListElement: [
                     { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
                     { "@type": "ListItem", position: 2, name: "Research", item: canonicalUrl(RESEARCH_HUB_PATH) },
-                    { "@type": "ListItem", position: 3, name: "Monthly Report — November 2026", item: url },
+                    { "@type": "ListItem", position: 3, name: "November Report", item: url },
                 ],
             },
         ],
