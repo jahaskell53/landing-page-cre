@@ -19,7 +19,6 @@ import {
     LOAN_TERMS,
     MONTHS,
     RENT_CUTS_SERIES,
-    RENT_SERIES,
     SALES_ACTIVE,
     SALES_CLOSED,
     TOOLTIP_MONTHS,
@@ -31,7 +30,6 @@ import {
     type MoverWindow,
 } from "@/lib/research/monthly-november-2026";
 
-type RentSource = "zillow" | "crexi";
 type RentScale = "abs" | "rel";
 type SupplyMode = "inv" | "cuts";
 type SalesView = "closed" | "active";
@@ -417,7 +415,6 @@ function SmoothCountyChart({
 
 export function MonthlyReportClient() {
     const [bed, setBed] = useState<1 | 2>(1);
-    const [rentSource, setRentSource] = useState<RentSource>("crexi");
     const [rentScale, setRentScale] = useState<RentScale>("rel");
     const [supplyMode, setSupplyMode] = useState<SupplyMode>("inv");
     const [supplyScale, setSupplyScale] = useState<RentScale>("abs");
@@ -439,7 +436,6 @@ export function MonthlyReportClient() {
     }, []);
 
     const bedLabel = bed === 1 ? "1-Bedroom" : "2-Bedroom";
-    const isCrexiRent = rentSource === "crexi";
     const isRelativeRent = rentScale === "rel";
     const fmtRel = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
     const fmtRelAxis = (v: number) => `${v > 0 ? "+" : ""}${Math.round(v)}%`;
@@ -448,7 +444,7 @@ export function MonthlyReportClient() {
     const fmtRent = (v: number) => `$${(Math.round(v / 100) * 100).toLocaleString()}`;
 
     const rentSeries: LineSeries[] = COUNTIES.map((c) => {
-        const raw = isCrexiRent ? CREXI_RENT_SERIES[bed][c.key] : RENT_SERIES[bed][c.key];
+        const raw = CREXI_RENT_SERIES[bed][c.key];
         if (!isRelativeRent) {
             return { ...c, values: raw };
         }
@@ -628,33 +624,22 @@ export function MonthlyReportClient() {
                             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                                 {isRelativeRent ? "Rent Growth" : "Median Asking Rent"}
                             </h3>
-                            <div className="flex flex-wrap gap-2">
-                                <SegmentedSwitch
-                                    ariaLabel="Rent data source"
-                                    value={rentSource}
-                                    onChange={setRentSource}
-                                    options={[
-                                        { value: "crexi", label: "Crexi" },
-                                        { value: "zillow", label: "Zillow" },
-                                    ]}
-                                />
-                                <SegmentedSwitch
-                                    ariaLabel="Rent chart scale"
-                                    value={rentScale}
-                                    onChange={setRentScale}
-                                    options={[
-                                        { value: "rel", label: "% Change" },
-                                        { value: "abs", label: "$ Rent" },
-                                    ]}
-                                />
-                            </div>
+                            <SegmentedSwitch
+                                ariaLabel="Rent chart scale"
+                                value={rentScale}
+                                onChange={setRentScale}
+                                options={[
+                                    { value: "rel", label: "% Change" },
+                                    { value: "abs", label: "$ Rent" },
+                                ]}
+                            />
                         </div>
                         <SmoothCountyChart
                             series={rentSeries}
-                            labels={isCrexiRent ? CREXI_MONTHS : MONTHS}
-                            tooltipLabels={isCrexiRent ? CREXI_TOOLTIP_MONTHS : TOOLTIP_MONTHS}
-                            visibleIndices={isCrexiRent ? CREXI_VISIBLE_MONTH_INDICES : VISIBLE_MONTH_INDICES}
-                            gapIndex={isCrexiRent ? null : 7}
+                            labels={CREXI_MONTHS}
+                            tooltipLabels={CREXI_TOOLTIP_MONTHS}
+                            visibleIndices={CREXI_VISIBLE_MONTH_INDICES}
+                            gapIndex={null}
                             height={245}
                             yMinOverride={isRelativeRent ? relYMin : undefined}
                             yMaxOverride={isRelativeRent ? relYMax : undefined}
@@ -671,9 +656,7 @@ export function MonthlyReportClient() {
                             ariaLabel={`Median asking rent by county for ${bedLabel} apartments`}
                         />
                         <p className="text-xs text-gray-500 dark:text-gray-400">
-                            {isCrexiRent
-                                ? "Median asking rent · all bath counts · 2–50 unit apartments · furnished not excluded."
-                                : "Median asking rent · all bath counts · non-REIT apartments · furnished not excluded."}
+                            Median asking rent · all bath counts · 2–50 unit apartments · furnished not excluded.
                         </p>
                     </div>
 
