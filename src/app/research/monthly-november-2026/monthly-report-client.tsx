@@ -504,7 +504,7 @@ export function MonthlyReportClient() {
     const capMax = 8.5;
     const capW = 720;
     const capH = 195;
-    const capPad = { t: 24, r: 58, b: 28, l: 112 };
+    const capPad = { t: 24, r: 118, b: 28, l: 112 };
     const capPlotW = capW - capPad.l - capPad.r;
     const capPlotH = capH - capPad.t - capPad.b;
     const capX = (v: number) => capPad.l + ((v - capMin) / (capMax - capMin)) * capPlotW;
@@ -977,37 +977,59 @@ export function MonthlyReportClient() {
 
                     {/* Clean Single-Bar Leverage Visual */}
                     <div className="space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50">
-                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                            <div>
-                                <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">Cap Rate vs. Agency Debt (5–50 Units)</h3>
-                                <div className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                            <div className="space-y-2">
+                                <div>
+                                    <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+                                        Building Yield (Cap Rate) vs. Loan Cost — 5–50 Units
+                                    </h3>
+                                    <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                                        Past 6.45% (green) yields more than a standard agency loan costs; below requires rent growth or extra cash down.
+                                    </p>
+                                </div>
+                                <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
                                     <span className="inline-flex items-center gap-1.5">
                                         <span className="inline-block h-0.5 w-3 bg-amber-600 dark:bg-amber-400" />
                                         10Y Treasury 5.01%
                                     </span>
                                     <span className="inline-flex items-center gap-1.5">
                                         <span className="inline-block h-0.5 w-3 bg-red-600 dark:bg-red-400" />
-                                        Agency SBL 6.45%
+                                        Agency loan 6.45%
                                     </span>
                                     <span className="inline-flex items-center gap-1.5">
                                         <span className="inline-block size-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-                                        Positive leverage
+                                        Above loan cost (positive leverage)
+                                    </span>
+                                    <span className="inline-flex items-center gap-1.5">
+                                        <span className="inline-block size-2 rounded-full bg-[#0f1f4b] dark:bg-blue-400" />
+                                        Below loan cost (negative leverage)
                                     </span>
                                 </div>
                             </div>
-                            <SegmentedSwitch
-                                ariaLabel="Cap rate period"
-                                value={capPeriod}
-                                onChange={setCapPeriod}
-                                options={[
-                                    { value: "ttm", label: "TTM Closed" },
-                                    { value: "q3", label: "Q3 Closed" },
-                                    { value: "ask", label: "Nov Ask" },
-                                ]}
-                            />
+                            <div className="shrink-0">
+                                <SegmentedSwitch
+                                    ariaLabel="Cap rate period"
+                                    value={capPeriod}
+                                    onChange={setCapPeriod}
+                                    options={[
+                                        { value: "ttm", label: "TTM Closed" },
+                                        { value: "q3", label: "Q3 Closed" },
+                                        { value: "ask", label: "Nov Ask" },
+                                    ]}
+                                />
+                            </div>
                         </div>
 
                         <svg viewBox={`0 0 ${capW} ${capH}`} className="h-auto w-full" role="img" aria-label="5-50 unit cap rates vs debt cost">
+                            {/* Subtle positive-leverage zone past 6.45% */}
+                            <rect
+                                x={capX(6.45)}
+                                y={capPad.t}
+                                width={capW - capPad.r - capX(6.45)}
+                                height={capPlotH}
+                                className="fill-emerald-500/[0.06] dark:fill-emerald-400/[0.07]"
+                            />
+
                             {[3, 4, 5, 6, 7, 8].map((v) => (
                                 <g key={v}>
                                     <line
@@ -1046,7 +1068,7 @@ export function MonthlyReportClient() {
                                 5.01%
                             </text>
 
-                            {/* Agency SBL 6.45% */}
+                            {/* Agency loan 6.45% */}
                             <line
                                 x1={capX(6.45)}
                                 y1={capPad.t - 4}
@@ -1070,6 +1092,9 @@ export function MonthlyReportClient() {
                             {capItems.map((it, idx) => {
                                 const rowH = capPlotH / capItems.length;
                                 const cy = capPad.t + idx * rowH + rowH / 2;
+                                const spread = it.val !== null ? it.val - 6.45 : null;
+                                const spreadText =
+                                    spread !== null ? `${spread >= 0 ? "+" : ""}${spread.toFixed(2)}%` : "";
                                 return (
                                     <g key={it.name}>
                                         <text
@@ -1107,7 +1132,17 @@ export function MonthlyReportClient() {
                                                     fontWeight={600}
                                                     className="fill-gray-900 dark:fill-gray-100"
                                                 >
-                                                    {it.val.toFixed(2)}%
+                                                    {it.val.toFixed(2)}%{" "}
+                                                    <tspan
+                                                        fontWeight={500}
+                                                        className={
+                                                            it.val >= 6.45
+                                                                ? "fill-emerald-700 dark:fill-emerald-400"
+                                                                : "fill-gray-500 dark:fill-gray-400"
+                                                        }
+                                                    >
+                                                        ({spreadText})
+                                                    </tspan>
                                                 </text>
                                             </>
                                         )}
