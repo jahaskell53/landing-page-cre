@@ -519,7 +519,7 @@ export function MonthlyReportClient() {
                     <MarketBreadcrumbs items={[{ label: "Research", href: RESEARCH_HUB_PATH }, { label: "Monthly Report — November 2026" }]} />
 
                     <p className="mt-2 text-xs font-semibold tracking-[0.14em] text-blue-900 uppercase dark:text-blue-400">
-                        Monthly · November 2026
+                        November 2026
                     </p>
 
                     <h1 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight text-gray-900 sm:text-5xl sm:leading-[1.08] dark:text-gray-100">
