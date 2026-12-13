@@ -1197,11 +1197,12 @@ export function MonthlyReportClient() {
                                     {item.summary && <p className="font-semibold text-gray-900 dark:text-gray-100">{item.summary}</p>}
                                     {item.detail && <p className="leading-relaxed text-gray-600 dark:text-gray-400">{item.detail}</p>}
                                     {item.points && (
-                                        <ul className={`space-y-2 text-gray-600 dark:text-gray-400 ${item.summary ? "pt-1" : ""}`}>
+                                        <ul className={`space-y-4 text-gray-600 dark:text-gray-400 ${item.summary ? "pt-1" : ""}`}>
                                             {item.points.map((pt) => (
-                                                <li key={pt.label} className="leading-relaxed">
-                                                    <strong className="font-medium text-gray-900 dark:text-gray-100">{pt.label}</strong>{" "}
-                                                    {pt.text}
+                                                <li key={pt.label} className="space-y-1">
+                                                    <p className="font-semibold text-gray-900 dark:text-gray-100">{pt.label}</p>
+                                                    <p className={`text-xs font-semibold ${toneTextClass(item.tone)}`}>{pt.date}</p>
+                                                    <p className="leading-relaxed">{pt.text}</p>
                                                 </li>
                                             ))}
                                         </ul>

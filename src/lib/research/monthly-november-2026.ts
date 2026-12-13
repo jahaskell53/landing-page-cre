@@ -411,6 +411,7 @@ export const ECONOMY_SIGNALS = [
 
 export type PolicyPoint = {
     label: string;
+    date: string;
     text: string;
 };
 
@@ -464,19 +465,23 @@ export const BALLOT_ITEMS: readonly PolicyItem[] = [
         tone: "accent",
         points: [
             {
-                label: "Eviction notices · Jan 1:",
+                label: "Eviction notices",
+                date: "Starts Jan 1, 2027",
                 text: "Process servers must try in-person delivery three times with GPS-timestamped photos before posting papers, using a new six-language form.",
             },
             {
-                label: "AI and edited photos · Jan 1:",
+                label: "AI and edited photos",
+                date: "Starts Jan 1, 2027",
                 text: "Ads using AI or virtual staging must disclose it and link to the original. Basic lighting and cropping are fine.",
             },
             {
-                label: "Written pet policies · Apr 1:",
+                label: "Written pet policies",
+                date: "Starts Apr 1, 2027",
                 text: "Landlords must post a written pet policy in every ad and hand it out with applications. No-pet rules are still legal.",
             },
             {
-                label: "Disaster rent caps & balcony fines · Jan 1:",
+                label: "Disaster rent caps & balcony fines",
+                date: "Starts Jan 1, 2027",
                 text: "The 10% emergency rent-hike cap now covers leases of any length during declared disasters, and SB 721 balcony inspection fines stay active.",
             },
         ],
