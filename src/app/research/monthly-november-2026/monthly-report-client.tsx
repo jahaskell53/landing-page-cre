@@ -271,10 +271,10 @@ function SmoothCountyChart({
                             y1={yp(0)}
                             x2={W - pad.r}
                             y2={yp(0)}
-                            className="stroke-gray-400 dark:stroke-gray-600"
-                            strokeWidth={1}
-                            strokeDasharray="3,3"
-                            opacity={0.6}
+                            className="stroke-gray-500 dark:stroke-gray-400"
+                            strokeWidth={1.5}
+                            strokeDasharray="4,4"
+                            opacity={0.85}
                         />
                     ) : null}
 
@@ -292,10 +292,10 @@ function SmoothCountyChart({
                             y1={pad.t}
                             x2={xp(safeHoverIdx)}
                             y2={H - pad.b}
-                            className="stroke-gray-400 dark:stroke-gray-500"
-                            strokeWidth={1}
-                            strokeDasharray="3,3"
-                            opacity={0.7}
+                            className="stroke-gray-500 dark:stroke-gray-400"
+                            strokeWidth={1.25}
+                            strokeDasharray="4,3"
+                            opacity={0.8}
                         />
                     ) : null}
 
@@ -329,9 +329,9 @@ function SmoothCountyChart({
                                         x2={xp(gapIndex + 1)}
                                         y2={yp(s.values[gapIndex + 1] as number)}
                                         stroke={color}
-                                        strokeWidth={1.5}
-                                        strokeDasharray="3,4"
-                                        opacity={0.45}
+                                        strokeWidth={2}
+                                        strokeDasharray="4,4"
+                                        opacity={0.85}
                                     />
                                 ) : null}
                                 {lastVal !== null ? (
@@ -1021,11 +1021,11 @@ export function MonthlyReportClient() {
                                 </div>
                                 <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
                                     <span className="inline-flex items-center gap-1.5">
-                                        <span className="inline-block h-0.5 w-3 bg-gray-400 dark:bg-gray-500" />
+                                        <span className="inline-block w-4 border-t-2 border-dashed border-gray-500 dark:border-gray-400" />
                                         10Y Treasury 5.01%
                                     </span>
                                     <span className="inline-flex items-center gap-1.5">
-                                        <span className="inline-block h-0.5 w-3 bg-gray-700 dark:bg-gray-200" />
+                                        <span className="inline-block w-4 border-t-2 border-dashed border-gray-800 dark:border-gray-100" />
                                         Agency loan 6.45%
                                     </span>
                                     <span className="inline-flex items-center gap-1.5">
@@ -1085,9 +1085,9 @@ export function MonthlyReportClient() {
                                 y1={capPad.t - 4}
                                 x2={capX(5.01)}
                                 y2={capH - capPad.b}
-                                className="stroke-gray-400 dark:stroke-gray-500"
-                                strokeWidth={1.5}
-                                strokeDasharray="3,3"
+                                className="stroke-gray-500 dark:stroke-gray-400"
+                                strokeWidth={2}
+                                strokeDasharray="5,4"
                             />
                             <text
                                 x={capX(5.01)}
@@ -1095,7 +1095,7 @@ export function MonthlyReportClient() {
                                 textAnchor="middle"
                                 fontSize={12}
                                 fontWeight={600}
-                                className="fill-gray-400 dark:fill-gray-400"
+                                className="fill-gray-500 dark:fill-gray-300"
                             >
                                 5.01%
                             </text>
@@ -1106,9 +1106,9 @@ export function MonthlyReportClient() {
                                 y1={capPad.t - 4}
                                 x2={capX(6.45)}
                                 y2={capH - capPad.b}
-                                className="stroke-gray-700 dark:stroke-gray-200"
-                                strokeWidth={1.5}
-                                strokeDasharray="3,3"
+                                className="stroke-gray-800 dark:stroke-gray-100"
+                                strokeWidth={2}
+                                strokeDasharray="5,4"
                             />
                             <text
                                 x={capX(6.45)}
@@ -1116,7 +1116,7 @@ export function MonthlyReportClient() {
                                 textAnchor="middle"
                                 fontSize={12}
                                 fontWeight={600}
-                                className="fill-gray-700 dark:fill-gray-200"
+                                className="fill-gray-800 dark:fill-gray-100"
                             >
                                 6.45%
                             </text>
