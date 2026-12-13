@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { MarketBreadcrumbs } from "@/app/markets/market-page-shell";
 import { APP_ORIGIN } from "@/lib/app-origin";
 import { RESEARCH_HUB_PATH } from "@/lib/research/bay-area-report";
@@ -15,7 +15,6 @@ import {
     CREXI_TOOLTIP_MONTHS,
     CREXI_VISIBLE_MONTH_INDICES,
     ECONOMY_SIGNALS,
-    HERO_KPIS,
     INVENTORY_SERIES,
     LOAN_TERMS,
     MONTHS,
@@ -46,6 +45,32 @@ type LineSeries = {
     values: readonly (number | null)[];
     rawValues?: readonly (number | null)[];
 };
+
+/**
+ * Renders lightweight inline Markdown (**bold** and *italic*) inside report copy
+ * without raw HTML injection. Plain strings without markers pass straight through.
+ */
+function renderFormattedText(text: string): ReactNode {
+    const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+    if (parts.length === 1) return text;
+    return parts.map((part, idx) => {
+        if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+            return (
+                <strong key={idx} className="font-semibold text-gray-900 dark:text-gray-100">
+                    {part.slice(2, -2)}
+                </strong>
+            );
+        }
+        if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+            return (
+                <em key={idx} className="italic">
+                    {part.slice(1, -1)}
+                </em>
+            );
+        }
+        return <Fragment key={idx}>{part}</Fragment>;
+    });
+}
 
 function smoothPath(pts: readonly [number, number][]): string {
     if (pts.length === 0) return "";
@@ -501,7 +526,7 @@ export function MonthlyReportClient() {
 
             {/* Hero Band */}
             <section className="border-b border-gray-200/80 bg-white dark:border-gray-800 dark:bg-gray-950">
-                <div className="mx-auto max-w-4xl px-6 pt-12 pb-20 sm:px-10 sm:pt-16 sm:pb-24">
+                <div className="mx-auto max-w-4xl px-6 pt-12 pb-16 sm:px-10 sm:pt-16 sm:pb-20">
                     <MarketBreadcrumbs items={[{ label: "Research", href: RESEARCH_HUB_PATH }, { label: "November Report" }]} />
 
                     <p className="mt-2 text-xs font-semibold tracking-[0.14em] text-blue-900 uppercase dark:text-blue-400">
@@ -537,22 +562,6 @@ export function MonthlyReportClient() {
                             Policy &amp; Zoning
                         </a>
                     </nav>
-
-                    {/* Clean 4-KPI Strip */}
-                    <div className="mt-14 grid grid-cols-2 gap-x-10 gap-y-8 border-t border-gray-200/80 pt-10 tabular-nums lg:grid-cols-4 dark:border-gray-800">
-                        {HERO_KPIS.map((kpi) => (
-                            <div key={kpi.label}>
-                                <p className="text-xs text-gray-500 dark:text-gray-400">{kpi.label}</p>
-                                <p
-                                    className={`mt-2 text-3xl font-semibold tracking-tight ${
-                                        kpi.accent ? "text-blue-900 dark:text-blue-400" : "text-gray-900 dark:text-gray-100"
-                                    }`}
-                                >
-                                    {kpi.value}
-                                </p>
-                            </div>
-                        ))}
-                    </div>
                 </div>
             </section>
 
@@ -571,7 +580,9 @@ export function MonthlyReportClient() {
                                 className="grid grid-cols-1 gap-1.5 py-6 first:pt-0 last:pb-0 sm:grid-cols-12 sm:items-baseline sm:gap-8"
                             >
                                 <h3 className="text-base font-semibold text-gray-900 sm:col-span-5 dark:text-gray-100">{item.title}</h3>
-                                <p className="text-[15px] leading-relaxed text-gray-700 sm:col-span-7 dark:text-gray-300">{item.body}</p>
+                                <p className="text-[15px] leading-relaxed text-gray-600 sm:col-span-7 dark:text-gray-400">
+                                    {renderFormattedText(item.body)}
+                                </p>
                             </div>
                         ))}
                     </div>
@@ -1085,7 +1096,7 @@ export function MonthlyReportClient() {
                                 </tbody>
                             </table>
                         </div>
-                        <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">{loanData.note}</p>
+                        <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">{renderFormattedText(loanData.note)}</p>
                     </div>
                 </section>
 
@@ -1115,7 +1126,7 @@ export function MonthlyReportClient() {
                                 </div>
                                 <div className="space-y-1.5 text-sm sm:col-span-6">
                                     <p className="font-semibold text-gray-900 dark:text-gray-100">{row.summary}</p>
-                                    <p className="leading-relaxed text-gray-600 dark:text-gray-400">{row.detail}</p>
+                                    <p className="leading-relaxed text-gray-600 dark:text-gray-400">{renderFormattedText(row.detail)}</p>
                                 </div>
                             </div>
                         ))}
@@ -1151,14 +1162,16 @@ export function MonthlyReportClient() {
                                 </div>
                                 <div className="space-y-2 sm:col-span-8">
                                     {item.summary && <p className="font-semibold text-gray-900 dark:text-gray-100">{item.summary}</p>}
-                                    {item.detail && <p className="leading-relaxed text-gray-600 dark:text-gray-400">{item.detail}</p>}
+                                    {item.detail && (
+                                        <p className="leading-relaxed text-gray-600 dark:text-gray-400">{renderFormattedText(item.detail)}</p>
+                                    )}
                                     {item.points && (
                                         <ul className={`space-y-4 text-gray-600 dark:text-gray-400 ${item.summary ? "pt-1" : ""}`}>
                                             {item.points.map((pt) => (
                                                 <li key={pt.label} className="space-y-1">
                                                     <p className="font-semibold text-gray-900 dark:text-gray-100">{pt.label}</p>
                                                     <p className={`text-xs font-semibold ${toneTextClass(item.tone)}`}>{pt.date}</p>
-                                                    <p className="leading-relaxed">{pt.text}</p>
+                                                    <p className="leading-relaxed">{renderFormattedText(pt.text)}</p>
                                                 </li>
                                             ))}
                                         </ul>
