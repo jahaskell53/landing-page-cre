@@ -24,7 +24,6 @@ import {
     RENT_SERIES,
     SALES_ACTIVE,
     SALES_CLOSED,
-    SALES_TAKEAWAYS,
     TOOLTIP_MONTHS,
     VISIBLE_MONTH_INDICES,
     ZONING_ITEMS,
@@ -416,7 +415,6 @@ export function MonthlyReportClient() {
     const [tier, setTier] = useState<AssetTier>("5-50");
     const [salesView, setSalesView] = useState<SalesView>("closed");
     const [capPeriod, setCapPeriod] = useState<CapPeriod>("ttm");
-    const [loanTier, setLoanTier] = useState<AssetTier>("5-50");
     const [policyTab, setPolicyTab] = useState<PolicyTab>("ballot");
     const [scrollPct, setScrollPct] = useState(0);
 
@@ -513,7 +511,7 @@ export function MonthlyReportClient() {
     const capPlotH = capH - capPad.t - capPad.b;
     const capX = (v: number) => capPad.l + ((v - capMin) / (capMax - capMin)) * capPlotW;
 
-    const loanData = LOAN_TERMS[loanTier];
+    const loanData = LOAN_TERMS[tier];
     const policyRows = policyTab === "ballot" ? BALLOT_ITEMS : ZONING_ITEMS;
     const is24 = tier === "2-4";
 
@@ -540,7 +538,7 @@ export function MonthlyReportClient() {
                     </h1>
 
                     <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-600 dark:text-gray-400">
-                        Multifamily across San Francisco, San Mateo, Santa Clara, and Alameda counties.
+                        San Francisco, San Mateo, Santa Clara, and Alameda counties.
                     </p>
 
                     {/* Clean Section Jump Links */}
@@ -628,7 +626,7 @@ export function MonthlyReportClient() {
                     <div className="space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                                {isRelativeRent ? `Rent Growth — ${bedLabel}` : `Median Asking Rent — ${bedLabel}`}
+                                {isRelativeRent ? "Rent Growth" : "Median Asking Rent"}
                             </h3>
                             <div className="flex flex-wrap gap-2">
                                 <SegmentedSwitch
@@ -680,15 +678,15 @@ export function MonthlyReportClient() {
                             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                                 {supplyMode === "inv"
                                     ? isRelativeSupply
-                                        ? `Available Units Change — ${bedLabel}`
-                                        : `Available Units per Week — ${bedLabel}`
+                                        ? "Available Units Change"
+                                        : "Available Units per Week"
                                     : supplyMode === "cuts"
                                       ? isRelativeSupply
-                                          ? "Price Cuts Change — 1–2BR"
-                                          : "Share of Listings Cutting Rent — 1–2BR"
+                                          ? "Price Cuts Change"
+                                          : "Share of Listings Cutting Rent"
                                       : isRelativeSupply
-                                        ? `Concessions Change — ${bedLabel}`
-                                        : `Listings Offering Concessions — ${bedLabel}`}
+                                        ? "Concessions Change"
+                                        : "Listings Offering Concessions"}
                             </h3>
                             <div className="flex flex-wrap gap-2">
                                 <SegmentedSwitch
@@ -751,13 +749,11 @@ export function MonthlyReportClient() {
                     <div>
                         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <div>
-                                <h3 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-gray-100">
-                                    City Movers ({bed}BR)
-                                </h3>
+                                <h3 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-gray-100">City Movers</h3>
                                 <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
                                     {moverWindow === "mom"
                                         ? "November vs. October median"
-                                        : "Adjusted for unit size, type & ZIP code (Feb–Nov ’26)"}
+                                        : "Adjusted for unit size, type & ZIP code"}
                                 </p>
                             </div>
                             <div className="shrink-0">
@@ -870,16 +866,7 @@ export function MonthlyReportClient() {
                     </div>
 
                     {/* Single-Value Sales Table */}
-                    <div>
-                        <div className="mb-4">
-                            <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                                {salesView === "closed"
-                                    ? `${tier} Units · Closed Sales (Past 12 Months)`
-                                    : `${tier} Units · Active Listings (Nov)`}
-                            </h3>
-                        </div>
-
-                        <div className="overflow-x-auto rounded-2xl border border-gray-200/80 bg-white dark:border-gray-800 dark:bg-gray-900/50">
+                    <div className="overflow-x-auto rounded-2xl border border-gray-200/80 bg-white dark:border-gray-800 dark:bg-gray-900/50">
                             {salesView === "closed" ? (
                                 <table className="w-full min-w-[620px] text-left text-sm tabular-nums">
                                     <thead className="border-b border-gray-200/80 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
@@ -957,7 +944,6 @@ export function MonthlyReportClient() {
                                     </tbody>
                                 </table>
                             )}
-                        </div>
                     </div>
 
                     {/* Clean Single-Bar Leverage Visual */}
@@ -1131,22 +1117,8 @@ export function MonthlyReportClient() {
 
                     {/* Commercial Loan Terms */}
                     <div>
-                        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                            <div>
-                                <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">Commercial Loan Terms (Nov 30, 2026)</h3>
-                                <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-                                    5-Yr Treasury 4.85% · 10-Yr Treasury 5.01% · SOFR 3.91%
-                                </p>
-                            </div>
-                            <SegmentedSwitch
-                                ariaLabel="Loan tier"
-                                value={loanTier}
-                                onChange={setLoanTier}
-                                options={[
-                                    { value: "5-50", label: "5–50 Units" },
-                                    { value: "2-4", label: "2–4 Units" },
-                                ]}
-                            />
+                        <div className="mb-4">
+                            <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">Commercial Loan Terms</h3>
                         </div>
 
                         <div className="overflow-x-auto rounded-2xl border border-gray-200/80 bg-white dark:border-gray-800 dark:bg-gray-900/50">
@@ -1173,17 +1145,6 @@ export function MonthlyReportClient() {
                         </div>
                         <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">{loanData.note}</p>
                     </div>
-
-                    {/* Three One-Line Takeaways */}
-                    <div className="grid grid-cols-1 gap-6 border-t border-gray-200/80 pt-6 text-sm text-gray-600 sm:grid-cols-3 dark:border-gray-800 dark:text-gray-400">
-                        {SALES_TAKEAWAYS.map((item) => (
-                            <p key={item.lead}>
-                                <strong className="mb-1 block font-semibold text-gray-900 dark:text-gray-100">{item.lead}</strong>
-                                {item.body}
-                            </p>
-                        ))}
-                    </div>
-
                 </section>
 
                 {/* 04 · LOCAL ECONOMY */}
@@ -1192,9 +1153,6 @@ export function MonthlyReportClient() {
                         <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
                             Jobs, major investments &amp; hiring
                         </h2>
-                        <p className="mt-2 max-w-2xl text-sm text-gray-500 dark:text-gray-400">
-                            Office leasing, net job growth (Oct ’25–Oct ’26), and unemployment (Oct ’26).
-                        </p>
                     </div>
 
                     <div className="divide-y divide-gray-200/80 border-y border-gray-200/80 dark:divide-gray-800 dark:border-gray-800">
