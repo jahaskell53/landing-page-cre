@@ -427,28 +427,28 @@ export type PolicyItem = {
 export const BALLOT_ITEMS: readonly PolicyItem[] = [
     {
         name: "Berkeley Measure W",
-        status: "Starts Jan 1, 2027",
+        status: "Jan 1, 2027",
         tone: "accent",
         summary: "Higher city transfer taxes hit $1.9M+ sales across the full price.",
         detail: "Raises the city transfer tax on the full sale price from 2.5% to 3.0% at $1.9M and 3.5% at $3.0M. Crossing $1.9M adds ~$9,500 in tax, and crossing $3.0M adds ~$15,000—hitting over 80% of Berkeley multifamily listings.",
     },
     {
         name: "Berkeley Measure X",
-        status: "Starts Jan 1, 2027",
+        status: "Jan 1, 2027",
         tone: "accent",
         summary: "Annual catch-up rent hikes cap at 10%, and 5+ unit buildings can unionize.",
         detail: "Stops landlords from stacking unused past rent hikes above 10% in any 12 months. Also lowers the size needed for tenants in self-managed buildings to form a union from 10 units to 5, and moves the Rent Board fee deadline to September 30.",
     },
     {
         name: "Oakland Measure FF",
-        status: "Starts Jan 1, 2027",
+        status: "Jan 1, 2027",
         tone: "accent",
         summary: "Lenders now owe city transfer tax on 5+ unit foreclosures.",
         detail: "Ends Oakland’s transfer-tax break when banks take back 5+ unit buildings in foreclosure. The city now taxes full market value—up to 2.5% above $5M—instead of the loan balance. Exempts 1–4 unit homes, community banks under $10B, and affordable-housing conversions.",
     },
     {
         name: "San Francisco Proposition J",
-        status: "Starts Mar 1, 2027",
+        status: "Mar 1, 2027",
         tone: "accent",
         summary: "Foreclosures on 5+ unit buildings face 2.25%–5.50% transfer taxes with no grace period.",
         detail: "Ends SF’s foreclosure tax break for 5+ unit and commercial buildings, with no exception for foreclosures already underway on March 1. Homes with 1–4 units stay exempt.",
@@ -466,22 +466,22 @@ export const BALLOT_ITEMS: readonly PolicyItem[] = [
         points: [
             {
                 label: "Eviction notices",
-                date: "Starts Jan 1, 2027",
+                date: "Jan 1, 2027",
                 text: "Process servers must try in-person delivery three times with GPS-timestamped photos before posting papers, using a new six-language form.",
             },
             {
                 label: "AI and edited photos",
-                date: "Starts Jan 1, 2027",
+                date: "Jan 1, 2027",
                 text: "Ads using AI or virtual staging must disclose it and link to the original. Basic lighting and cropping are fine.",
             },
             {
                 label: "Written pet policies",
-                date: "Starts Apr 1, 2027",
+                date: "Apr 1, 2027",
                 text: "Landlords must post a written pet policy in every ad and hand it out with applications. No-pet rules are still legal.",
             },
             {
                 label: "Disaster rent caps & balcony fines",
-                date: "Starts Jan 1, 2027",
+                date: "Jan 1, 2027",
                 text: "The 10% emergency rent-hike cap now covers leases of any length during declared disasters, and SB 721 balcony inspection fines stay active.",
             },
         ],
