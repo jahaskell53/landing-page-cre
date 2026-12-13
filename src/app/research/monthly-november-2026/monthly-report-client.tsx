@@ -1261,11 +1261,11 @@ export function MonthlyReportClient() {
                             04 · Local Economy &amp; Employment
                         </p>
                         <h2 className="mt-3 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                            Jobs, major investments &amp; layoffs
+                            Jobs, major investments &amp; hiring
                         </h2>
                         <p className="mt-2 max-w-2xl text-sm text-gray-500 dark:text-gray-400">
-                            How office leasing, company expansions, and mass-layoff rates (CA WARN notices as a share of each county’s
-                            workforce) are shaping renter demand.
+                            How office leasing, company expansions, and net payroll job growth (CA EDD, Oct ’25–Oct ’26) are shaping renter
+                            demand in each county.
                         </p>
                     </div>
 
@@ -1384,7 +1384,7 @@ export function MonthlyReportClient() {
                                 </p>
                                 <p>
                                     <strong className="text-gray-900 dark:text-gray-100">External:</strong> FRED (Nov 30 closes), Freddie Mac /
-                                    Fannie Mae / DSCR rate sheets, CA EDD WARN notices (YTD thru mid-Nov) vs. BLS/FRED county labor force, Cushman
+                                    Fannie Mae / DSCR rate sheets, CA EDD payroll employment &amp; county unemployment (Oct 2026 release), Cushman
                                     &amp; Wakefield, Kidder Mathews, Savills, SPUR, CA HCD, and certified county registrars.
                                 </p>
                             </div>
