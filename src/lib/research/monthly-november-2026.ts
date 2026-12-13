@@ -384,12 +384,12 @@ export const ECONOMY_SIGNALS = [
     },
     {
         county: "San Mateo",
-        metric1: "$111.2M",
-        label1: "Redwood City build loan",
+        metric1: "1.8M sq ft",
+        label1: "Q3 office leasing (7-yr high)",
         metric2: "1,553",
         label2: "Layoff notices YTD",
-        summary: "Fewest layoffs in the region, with new projects and defense-tech hiring along transit.",
-        detail: "Downtown Redwood City landed a $111.2M construction loan for a new office-and-apartment project near Caltrain, while defense manufacturer Hadrian is opening a 1M sq ft factory and engineering campus by San Bruno BART in South San Francisco. With few brand-new luxury apartments available, high earners are filling renovated older buildings along Caltrain.",
+        summary: "SF’s AI office boom is spilling down 101, and a $1,300/mo rent discount is pulling commuters onto Caltrain.",
+        detail: "San Mateo County hit a 29-quarter high in Q3 office leasing (1.8M sq ft), with AI and robotics firms like Replit (147K sq ft in Foster City), Skydio, and Sunday AI signing 1.1M+ sq ft of new leases—mostly in North and Central County alongside Hadrian’s 1M sq ft South SF campus. At ~$1,300/mo less than SF for a 1BR (and ~$2,000/mo less for a 2BR) along electric Caltrain, Mid-Peninsula supply dropped 28% and quality-adjusted San Mateo rents jumped ~14%–15% YTD.",
     },
     {
         county: "Santa Clara",
