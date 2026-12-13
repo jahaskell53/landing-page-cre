@@ -70,7 +70,7 @@ export const COUNTIES: readonly CountyMeta[] = [
 export const HERO_KPIS = [
     { label: "1BR Asking Rent", value: "$2,595", accent: false },
     { label: "2BR Asking Rent", value: "$3,200", accent: false },
-    { label: "Avg. Cap Rate (5–50u)", value: "5.51%", accent: true },
+    { label: "Cap Rate", value: "5.51%", accent: true },
     { label: "Active Units / wk", value: "2,359", accent: false },
 ] as const;
 
