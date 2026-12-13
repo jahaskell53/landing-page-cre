@@ -1255,10 +1255,10 @@ export function MonthlyReportClient() {
                                     <p className={`mt-1 text-xs font-semibold ${toneTextClass(item.tone)}`}>{item.status}</p>
                                 </div>
                                 <div className="space-y-2 sm:col-span-8">
-                                    <p className="font-semibold text-gray-900 dark:text-gray-100">{item.summary}</p>
+                                    {item.summary && <p className="font-semibold text-gray-900 dark:text-gray-100">{item.summary}</p>}
                                     {item.detail && <p className="leading-relaxed text-gray-600 dark:text-gray-400">{item.detail}</p>}
                                     {item.points && (
-                                        <ul className="space-y-2 pt-1 text-gray-600 dark:text-gray-400">
+                                        <ul className={`space-y-2 text-gray-600 dark:text-gray-400 ${item.summary ? "pt-1" : ""}`}>
                                             {item.points.map((pt) => (
                                                 <li key={pt.label} className="leading-relaxed">
                                                     <strong className="font-medium text-gray-900 dark:text-gray-100">{pt.label}</strong>{" "}

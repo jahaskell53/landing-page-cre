@@ -418,7 +418,7 @@ export type PolicyItem = {
     name: string;
     status: string;
     tone: "error" | "warning" | "success" | "accent";
-    summary: string;
+    summary?: string;
     detail?: string;
     points?: readonly PolicyPoint[];
 };
@@ -463,7 +463,6 @@ export const BALLOT_ITEMS: readonly PolicyItem[] = [
         name: "2027 California Landlord Laws",
         status: "Jan 1 & Apr 1, 2027",
         tone: "accent",
-        summary: "New state rules cover eviction notices, edited listing photos, pet policies, and disaster caps.",
         points: [
             {
                 label: "Eviction notices (Jan 1 · AB 747 / AB 2042):",
