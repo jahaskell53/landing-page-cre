@@ -791,8 +791,8 @@ export function MonthlyReportClient() {
                             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                                 {supplyMode === "inv"
                                     ? isRelativeSupply
-                                        ? "Available Units Change"
-                                        : "Available Units per Week"
+                                        ? "Weekly Inventory Change"
+                                        : "Weekly Inventory"
                                     : isRelativeSupply
                                       ? "Price Cuts Change"
                                       : "Share of Listings Cutting Rent"}
