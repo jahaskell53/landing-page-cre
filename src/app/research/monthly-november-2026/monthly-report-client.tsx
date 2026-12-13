@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { MarketBreadcrumbs } from "@/app/markets/market-page-shell";
 import { APP_ORIGIN } from "@/lib/app-origin";
 import { RESEARCH_HUB_PATH } from "@/lib/research/bay-area-report";
@@ -23,7 +22,6 @@ import {
     MONTHS,
     RENT_CUTS_SERIES,
     RENT_SERIES,
-    RENT_TAKEAWAYS,
     SALES_ACTIVE,
     SALES_CLOSED,
     SALES_TAKEAWAYS,
@@ -543,8 +541,7 @@ export function MonthlyReportClient() {
                     </h1>
 
                     <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-600 dark:text-gray-400">
-                        Built by owners and brokers, for owners and brokers. Tracking 2–4 and 5–50-unit assets across San Francisco, San Mateo,
-                        Santa Clara, and Alameda Counties.
+                        2–4 and 5–50 unit multifamily across San Francisco, San Mateo, Santa Clara, and Alameda counties.
                     </p>
 
                     {/* Clean Section Jump Links */}
@@ -756,12 +753,12 @@ export function MonthlyReportClient() {
                         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <div>
                                 <h3 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-gray-100">
-                                    City Spotlight: {moverWindow === "mom" ? "November Movers" : "Year-to-Date Movers"} ({bed}BR)
+                                    City Movers ({bed}BR)
                                 </h3>
                                 <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
                                     {moverWindow === "mom"
-                                        ? "Nov vs. Oct · Raw median · Zillow non-REIT (30+u)"
-                                        : "Feb → Nov ’26 · Quality-adjusted (same-ZIP, unfurnished) · Zillow non-REIT"}
+                                        ? "November vs. October median"
+                                        : "Quality-adjusted YTD (same-ZIP, unfurnished)"}
                                 </p>
                             </div>
                             <div className="shrink-0">
@@ -788,7 +785,7 @@ export function MonthlyReportClient() {
                                     },
                                 ] as const
                             ).map((group) => (
-                                <div key={group.title} className="space-y-5">
+                                <div key={group.title} className="space-y-4">
                                     <p
                                         className={`text-xs font-semibold tracking-[0.12em] uppercase ${
                                             group.kind === "rising"
@@ -800,7 +797,7 @@ export function MonthlyReportClient() {
                                     >
                                         {group.title}
                                     </p>
-                                    <div className="space-y-5">
+                                    <div className="space-y-4">
                                         {group.items.map((r) => {
                                             const pct = Math.max(10, Math.round((Math.abs(r.change) / maxMoverAbs) * 100));
                                             const valColor =
@@ -832,10 +829,6 @@ export function MonthlyReportClient() {
                                                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-200/80 dark:bg-gray-800">
                                                         <div className={`h-full rounded-full ${barColor}`} style={{ width: `${pct}%` }} />
                                                     </div>
-                                                    <div className="flex justify-between text-xs text-gray-500 tabular-nums dark:text-gray-400">
-                                                        <span>{r.secondaryLabel}</span>
-                                                        <span>{r.units} active</span>
-                                                    </div>
                                                 </div>
                                             );
                                         })}
@@ -843,30 +836,6 @@ export function MonthlyReportClient() {
                                 </div>
                             ))}
                         </div>
-                    </div>
-
-                    {/* Three One-Line Takeaways */}
-                    <div className="grid grid-cols-1 gap-6 border-t border-gray-200/80 pt-6 text-sm text-gray-600 sm:grid-cols-3 dark:border-gray-800 dark:text-gray-400">
-                        {RENT_TAKEAWAYS.map((item) => (
-                            <p key={item.lead}>
-                                <strong className="mb-1 block font-semibold text-gray-900 dark:text-gray-100">{item.lead}</strong>
-                                {item.body}
-                            </p>
-                        ))}
-                    </div>
-
-                    {/* Quiet Platform CTA #1 */}
-                    <div className="flex flex-col gap-3 border-y border-gray-200/80 py-5 text-sm sm:flex-row sm:items-center sm:justify-between dark:border-gray-800">
-                        <p className="text-gray-600 dark:text-gray-400">
-                            See 55+ Bay Area city rent charts and run a 3-mode rent comp on your property in{" "}
-                            <strong className="font-semibold text-gray-900 dark:text-gray-100">OpenMidmarket</strong>.
-                        </p>
-                        <a
-                            href={`${APP_ORIGIN}/rent`}
-                            className="shrink-0 text-xs font-semibold text-blue-900 transition-opacity hover:opacity-75 dark:text-blue-400"
-                        >
-                            Open Rent Comps →
-                        </a>
                     </div>
                 </section>
 
@@ -903,19 +872,12 @@ export function MonthlyReportClient() {
 
                     {/* Single-Value Sales Table */}
                     <div>
-                        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+                        <div className="mb-4">
                             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                                 {salesView === "closed"
-                                    ? `${tier} Units · Verified Closed Sales (TTM Dec 2025 – Nov 2026)`
-                                    : `${tier} Units · Live Active Inventory & Price Cuts (November 2026)`}
+                                    ? `${tier} Units · Closed Sales (TTM)`
+                                    : `${tier} Units · Active Listings (Nov)`}
                             </h3>
-                            <span className="text-xs text-gray-500 dark:text-gray-400">
-                                {salesView === "closed"
-                                    ? is24
-                                        ? "Focus on $/Unit and $/SqFt; 2–4u cap rates are owner-user skewed"
-                                        : "Excludes SF TICs & Nov 2 48-bldg portfolio; Alameda/San Mateo Nov partial"
-                                    : "0.0% of 5–50u listings raised price (1.7% in 2–4u)"}
-                            </span>
                         </div>
 
                         <div className="overflow-x-auto rounded-2xl border border-gray-200/80 bg-white dark:border-gray-800 dark:bg-gray-900/50">
@@ -1005,11 +967,10 @@ export function MonthlyReportClient() {
                             <div className="space-y-2">
                                 <div>
                                     <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                                        Building Yield (Cap Rate) vs. Loan Cost — 5–50 Units
+                                        Cap Rate vs. Loan Cost — 5–50 Units
                                     </h3>
                                     <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                                        Past 6.45% (green), building yield beats a standard agency loan. Below it, buyers rely on rent growth or
-                                        larger down payments.
+                                        Green clears the 6.45% agency loan rate; navy sits below it.
                                     </p>
                                 </div>
                                 <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
@@ -1020,14 +981,6 @@ export function MonthlyReportClient() {
                                     <span className="inline-flex items-center gap-1.5">
                                         <span className="inline-block w-4 border-t-2 border-dashed border-gray-800 dark:border-gray-100" />
                                         Agency loan 6.45%
-                                    </span>
-                                    <span className="inline-flex items-center gap-1.5">
-                                        <span className="inline-block size-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-                                        Above loan cost (positive leverage)
-                                    </span>
-                                    <span className="inline-flex items-center gap-1.5">
-                                        <span className="inline-block size-2 rounded-full bg-[#0f1f4b] dark:bg-blue-400" />
-                                        Below loan cost (negative leverage)
                                     </span>
                                 </div>
                             </div>
@@ -1230,19 +1183,6 @@ export function MonthlyReportClient() {
                         ))}
                     </div>
 
-                    {/* Quiet Platform CTA #2 */}
-                    <div className="flex flex-col gap-3 border-y border-gray-200/80 py-5 text-sm sm:flex-row sm:items-center sm:justify-between dark:border-gray-800">
-                        <p className="text-gray-600 dark:text-gray-400">
-                            Track off-market comps, active price drops, and live neighborhood cap spreads on{" "}
-                            <strong className="font-semibold text-gray-900 dark:text-gray-100">OpenMidmarket</strong>.
-                        </p>
-                        <Link
-                            href="/markets"
-                            className="shrink-0 text-xs font-semibold text-blue-900 transition-opacity hover:opacity-75 dark:text-blue-400"
-                        >
-                            Explore Sales Comps →
-                        </Link>
-                    </div>
                 </section>
 
                 {/* 04 · LOCAL ECONOMY */}
@@ -1252,8 +1192,7 @@ export function MonthlyReportClient() {
                             Jobs, major investments &amp; hiring
                         </h2>
                         <p className="mt-2 max-w-2xl text-sm text-gray-500 dark:text-gray-400">
-                            How office leasing, company expansions, and net payroll job growth (CA EDD, Oct ’25–Oct ’26) are shaping renter
-                            demand in each county.
+                            Office leasing, net job growth (Oct ’25–Oct ’26), and unemployment (Oct ’26).
                         </p>
                     </div>
 
