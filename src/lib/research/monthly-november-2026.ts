@@ -85,11 +85,11 @@ export const BRIEF_SHIFTS = [
         body: "San Francisco 1BR asking rents stalled near $4,200 in November, and 32% of listings on the market over a week cut price.",
     },
     {
-        title: "Outside SF, inventory drained fast",
+        title: "Fewer rentals on the market outside SF",
         body: "Weekly 1BR supply fell 26%–28% since February across San Mateo, Santa Clara, and Alameda counties.",
     },
     {
-        title: "Only Alameda clears above debt cost",
+        title: "Alameda is the only county above debt cost",
         body: "Alameda buildings closed at a 6.8% cap rate, beating the 6.45% agency loan rate. Buildings in San Francisco, San Mateo, and Santa Clara all sold below debt cost.",
     },
     {
