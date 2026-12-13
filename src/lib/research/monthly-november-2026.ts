@@ -82,23 +82,23 @@ export const CREXI_RENT_YOY: Record<1 | 2, string> = {
 export const BRIEF_SHIFTS = [
     {
         title: "SF rents hit a wall",
-        body: "San Francisco 1BR asking rents stalled near $4,200 in November, and 32% of listings on the market over a week cut price.",
+        body: "San Francisco 1-bedroom asking rents stalled near $4,200 in November, and 32% of listings on the market over a week cut price. After a big jump this year, renters are pushing back—asking too much now just leaves apartments sitting empty longer.",
     },
     {
         title: "Fewer rentals on the market outside SF",
-        body: "Weekly 1BR supply fell 26%–28% since February across San Mateo, Santa Clara, and Alameda counties.",
+        body: "Weekly 1-bedroom listings fell 26%–28% since February across San Mateo, Santa Clara, and Alameda as renters priced out of SF moved there and local hiring stayed steady. With fewer open units to choose from, landlords outside SF can hold their ground on renewal rents.",
     },
     {
         title: "Alameda is the only county above debt cost",
-        body: "Alameda buildings closed at a 6.8% cap rate, beating the 6.45% agency loan rate. Buildings in San Francisco, San Mateo, and Santa Clara all sold below debt cost.",
+        body: "Alameda buildings sold at a 6.8% cap rate, beating the 6.45% loan rate, while SF, San Mateo, and Santa Clara all sold below it. Outside Alameda, buyers have to put 40%–50% down and bet on future rent growth just to make the math work.",
     },
     {
         title: "East Bay transfer taxes rise January 1",
-        body: "Berkeley Measures W and X and Oakland Measure FF take effect January 1, raising transfer taxes and tightening rent rules.",
+        body: "Berkeley Measures W and X and Oakland Measure FF take effect January 1, raising transfer taxes and tightening rent rules. Higher selling costs and stricter rent limits mean East Bay sellers have a reason to close before year-end, and buyers will likely offer less in 2027.",
     },
     {
         title: "Peninsula rent control failed",
-        body: "Redwood City voters rejected Measure E with 53.7% voting No, keeping the Peninsula under California’s statewide rent cap.",
+        body: "Redwood City voters rejected Measure E with 53.7% voting No, keeping the Peninsula under California’s statewide rent cap. That avoids strict local rent limits and big tenant buyout rules, making the Peninsula more predictable for owners than the East Bay.",
     },
 ] as const;
 
