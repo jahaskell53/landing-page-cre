@@ -380,27 +380,111 @@ export const ECONOMY_SIGNALS = [
     },
 ] as const;
 
+export type PolicyPoint = {
+    label: string;
+    text: string;
+};
+
 export type PolicyItem = {
     name: string;
     status: string;
     tone: "error" | "warning" | "success" | "accent";
-    impact: string;
+    summary: string;
+    detail?: string;
+    points?: readonly PolicyPoint[];
 };
 
 export const BALLOT_ITEMS: readonly PolicyItem[] = [
-    { name: "Berkeley Measure W", status: "Eff. Jan 1, 2027", tone: "error", impact: "Adds 3.0% ($1.9M+) and 3.5% ($3.0M+) transfer-tax cliffs; hits >80% of listings." },
-    { name: "Berkeley Measure X", status: "Eff. Jan 1, 2027", tone: "error", impact: "Drops tenant-association threshold to 5+ units; caps banked rent hikes at 10%/yr." },
-    { name: "Oakland Measure FF", status: "Eff. Jan 1, 2027", tone: "error", impact: "Ends foreclosure transfer-tax exemption on 5+ units (1–4u remain exempt)." },
-    { name: "SF Proposition J", status: "Eff. Mar 1, 2027", tone: "warning", impact: "Taxes 5+u foreclosures at 2.25%–5.50% (Prop I failed 51.7%–48.3%)." },
-    { name: "Redwood City Measure E", status: "Defeated · 53.7% No", tone: "success", impact: "Local rent control rejected (certified Dec 3); Peninsula stays under AB 1482." },
-    { name: "2027 CA Landlord Laws", status: "Jan 1 & Apr 1, 2027", tone: "warning", impact: "Eviction-service rules (AB 747/2042), AI photo tags (AB 2025), pet rules (SB 1296), active SB 721 fines." },
+    {
+        name: "Berkeley Measure W",
+        status: "Starts Jan 1, 2027",
+        tone: "error",
+        summary: "Higher city sales taxes on $1.9M+ buildings — crossing a tier taxes the full price.",
+        detail: "Makes Berkeley’s higher real-estate transfer tax permanent and adds two steeper brackets: 3.0% at $1.9M+ and 3.5% at $3.0M+ (up from 2.5% above $1.6M). Because the higher rate hits the entire sale price—not just the dollars over the cutoff—crossing $1.9M adds about $9,500 in tax overnight and crossing $3.0M adds about $15,000. Typically split 50/50 between buyer and seller, this affects over 80% of Berkeley multifamily listings.",
+    },
+    {
+        name: "Berkeley Measure X",
+        status: "Starts Jan 1, 2027",
+        tone: "error",
+        summary: "Caps catch-up rent hikes at 10% a year and lets smaller buildings unionize.",
+        detail: "Landlords can no longer stack unused past annual increases to raise a rent-controlled tenant’s rent more than 10% in any 12-month period (unused hikes stay banked for later years). It also drops the size needed for tenants in self-managed buildings to form an official tenant union from 10+ units down to 5+ units, locks in rent control for sitting tenants, and moves the Rent Board fee deadline from July 1 to Sept. 30.",
+    },
+    {
+        name: "Oakland Measure FF",
+        status: "Starts Jan 1, 2027",
+        tone: "error",
+        summary: "Lenders must now pay city transfer tax when foreclosing on 5+ unit buildings.",
+        detail: "Ends Oakland’s tax break for banks taking back distressed apartments through foreclosure or deed-in-lieu. Transfer tax—up to 2.5% on buildings over $5M—will be charged on fair market value rather than the loan balance, raising workout costs. Exempt: 1–4 unit homes acquired by individuals or family trusts, community banks under $10B in assets, and qualifying affordable-housing conversions.",
+    },
+    {
+        name: "San Francisco Proposition J",
+        status: "Starts Mar 1, 2027",
+        tone: "warning",
+        summary: "Taxes 5+ unit foreclosures at 2.25%–5.50%, with no grace period for deals in progress.",
+        detail: "Like Oakland’s Measure FF, Prop J ends San Francisco’s transfer-tax exemption when lenders take back 5+ unit or commercial buildings via foreclosure or deed-in-lieu, taxing fair market value at SF’s standard tiered rates (1–4 unit homes stay exempt). There is no grandfathering for foreclosures already underway on March 1. Separately, voters narrowly rejected Prop I (51.7% No), which would have locked in the 5.5%–6.0% tax on $10M+ sales and blocked Supervisors from lowering it.",
+    },
+    {
+        name: "Redwood City Measure E",
+        status: "Defeated · 53.7% No",
+        tone: "success",
+        summary: "Voters rejected local rent control, keeping Redwood City under California’s state cap.",
+        detail: "Certified Dec 3 (53.7% No). Measure E would have capped annual rent hikes on pre-1995 apartments at 60% of inflation (5% max), extended eviction restrictions to single-family homes and ADUs, and required 4 months’ rent or $12,000+ in relocation payouts. Instead, the Peninsula stays under California’s statewide cap (AB 1482), which allows up to 8.8% increases in San Mateo County through July 2027.",
+    },
+    {
+        name: "2027 California Landlord Laws",
+        status: "Jan 1 & Apr 1, 2027",
+        tone: "warning",
+        summary: "New statewide rules for eviction notices, listing photos, pet policies, and disaster caps.",
+        points: [
+            {
+                label: "Stricter eviction delivery (Jan 1 · AB 747 / AB 2042):",
+                text: "Process servers must make 3 in-person attempts on different days and times—with timestamped GPS photos—before posting court papers, using a new 6-language summons form.",
+            },
+            {
+                label: "Label edited or AI photos (Jan 1 · AB 2025):",
+                text: "Rental ads using AI-generated or digitally altered images (like virtual staging) must disclose it and show or link to the unedited original; basic lighting and cropping are exempt.",
+            },
+            {
+                label: "Written pet policies (Apr 1 · SB 1296):",
+                text: "Every landlord must publish a written pet policy in ads and hand it out with every rental application (no-pet policies are still allowed).",
+            },
+            {
+                label: "Disaster rent caps & balcony fines (Jan 1 & ongoing):",
+                text: "SB 1365 extends the 10% emergency price-gouging rent cap to leases of any length during declared disasters, while SB 721 balcony inspection fines remain active.",
+            },
+        ],
+    },
 ];
 
 export const ZONING_ITEMS: readonly PolicyItem[] = [
-    { name: "California SB 79", status: "Active Jul 1, 2026", tone: "success", impact: "By-right 65–75 ft & 100–120 du/ac within 0.5 mi of BART/Caltrain (bars rent-controlled demos)." },
-    { name: "San Mateo Plan 2040", status: "Proposed Nov 30", tone: "accent", impact: "Six new high-density & mixed-use districts along Caltrain and El Camino Real (7,015 RHNA units)." },
-    { name: "Mountain View Upzoning", status: "Approved Nov 24", tone: "success", impact: "Council approved residential overhaul adding capacity for 10,000–16,000 new homes." },
-    { name: "San Jose & ADU Play", status: "Permanent Dec 2", tone: "success", impact: "San Jose made construction tax breaks permanent; ADU upside now pitched on >21% of listings." },
+    {
+        name: "California SB 79",
+        status: "Active Jul 1, 2026",
+        tone: "success",
+        summary: "Allows taller apartments near BART and Caltrain even where local rules are stricter.",
+        detail: "Sets statewide minimum zoning within half a mile of major rail stops—allowing 5+ unit buildings up to 65–75 feet tall (roughly 6–7 stories) and 100–120 units per acre without needing a local rezoning vote. Existing rent-controlled buildings cannot be demolished to use it.",
+    },
+    {
+        name: "San Mateo Plan 2040",
+        status: "Proposed Nov 30",
+        tone: "accent",
+        summary: "Six new higher-density apartment districts along Caltrain and El Camino Real.",
+        detail: "Updates local zoning to meet San Mateo’s state housing target of 7,015 new homes by concentrating taller multifamily and mixed-use buildings along transit corridors.",
+    },
+    {
+        name: "Mountain View Upzoning",
+        status: "Approved Nov 24",
+        tone: "success",
+        summary: "Citywide zoning overhaul adds room for 10,000–16,000 new homes.",
+        detail: "Council approved broad residential density increases across transit and commercial corridors, expanding long-term redevelopment options for older mid-market sites.",
+    },
+    {
+        name: "San Jose & ADU Play",
+        status: "Permanent Dec 2",
+        tone: "success",
+        summary: "Permanent construction tax breaks in San Jose and growing backyard-unit upside.",
+        detail: "San Jose made its multifamily construction tax discounts permanent to keep new projects pencil-able. Across the Bay Area, adding accessory dwelling units (ADUs) to existing lots is now pitched as value-add upside on over 21% of listings.",
+    },
 ];
 
 export function monthlyNov2026JsonLd(): Record<string, unknown> {

@@ -1281,10 +1281,25 @@ export function MonthlyReportClient() {
 
                     <div className="divide-y divide-gray-200/80 border-y border-gray-200/80 text-sm dark:divide-gray-800 dark:border-gray-800">
                         {policyRows.map((item) => (
-                            <div key={item.name} className="grid grid-cols-1 items-baseline gap-1.5 py-5 sm:grid-cols-12 sm:gap-6">
-                                <span className="font-semibold text-gray-900 sm:col-span-3 dark:text-gray-100">{item.name}</span>
-                                <span className={`text-xs font-semibold sm:col-span-3 ${toneTextClass(item.tone)}`}>{item.status}</span>
-                                <span className="text-gray-600 sm:col-span-6 dark:text-gray-400">{item.impact}</span>
+                            <div key={item.name} className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:gap-8">
+                                <div className="sm:col-span-4">
+                                    <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">{item.name}</h3>
+                                    <p className={`mt-1 text-xs font-semibold ${toneTextClass(item.tone)}`}>{item.status}</p>
+                                </div>
+                                <div className="space-y-2 sm:col-span-8">
+                                    <p className="font-semibold text-gray-900 dark:text-gray-100">{item.summary}</p>
+                                    {item.detail && <p className="leading-relaxed text-gray-600 dark:text-gray-400">{item.detail}</p>}
+                                    {item.points && (
+                                        <ul className="space-y-2 pt-1 text-gray-600 dark:text-gray-400">
+                                            {item.points.map((pt) => (
+                                                <li key={pt.label} className="leading-relaxed">
+                                                    <strong className="font-medium text-gray-900 dark:text-gray-100">{pt.label}</strong>{" "}
+                                                    {pt.text}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </div>
                             </div>
                         ))}
                     </div>
