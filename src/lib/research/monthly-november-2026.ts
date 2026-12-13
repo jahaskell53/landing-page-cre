@@ -369,7 +369,7 @@ export const ECONOMY_SIGNALS = [
         label1: "Net jobs added",
         metric2: "3.7%",
         label2: "Unemployment",
-        summary: "AI wealth lifts luxury rents, while everyday renters balk near $4,200.",
+        summary: "AI growth supports the top end, while mid-market renters push back above $4,200.",
         detail: "AI firms lease 13.6% of San Francisco’s occupied offices. Anthropic’s $81.3B IPO minted new local wealth, and SF–San Mateo added 13,200 jobs over the past year—yet non-AI renters push back on 1-bedrooms above $4,200.",
     },
     {
@@ -378,7 +378,7 @@ export const ECONOMY_SIGNALS = [
         label1: "Net jobs added",
         metric2: "3.6%",
         label2: "Unemployment",
-        summary: "AI leasing spills down Highway 101, and lower rents pull commuters onto Caltrain.",
+        summary: "AI office demand spreads south as SF commuters follow lower rents.",
         detail: "AI and robotics firms including Replit, Skydio, Sunday AI, and Hadrian signed over 1.1M sq ft of new Peninsula leases. With 1-bedrooms ~$1,300/month cheaper than San Francisco along electric Caltrain, local supply fell 28% and like-for-like rents jumped ~14%–15% this year.",
     },
     {
@@ -387,7 +387,7 @@ export const ECONOMY_SIGNALS = [
         label1: "Net jobs added",
         metric2: "3.9%",
         label2: "Unemployment",
-        summary: "Strong hiring lifts north county, while San Jose keeps overall rents moderate.",
+        summary: "Fastest job growth in the Bay Area, concentrated in north county.",
         detail: "Healthcare, hardware manufacturing, and professional services added 25,100 jobs—the Bay Area’s fastest pace—alongside Nvidia’s 690K sq ft HQ expansion. Like-for-like rents jumped 9%–11% this year in Mountain View and stayed firm in Palo Alto and Santa Clara, while San Jose grew just 2%–3%.",
     },
     {
@@ -396,7 +396,7 @@ export const ECONOMY_SIGNALS = [
         label1: "Net jobs added",
         metric2: "4.3%",
         label2: "Unemployment",
-        summary: "Local job growth lags, but SF’s rent gap keeps East Bay apartments full.",
+        summary: "Slow local hiring, offset by renters priced out of San Francisco.",
         detail: "East Bay employers added 5,700 jobs over the past year as government and healthcare offset manufacturing and construction cuts, and warehouse rents fell 3.6%. Still, a ~$2,000/month 1-bedroom discount vs. San Francisco keeps Oakland and Berkeley apartments near BART full.",
     },
 ] as const;
