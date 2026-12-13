@@ -541,7 +541,7 @@ export function MonthlyReportClient() {
                     </h1>
 
                     <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-600 dark:text-gray-400">
-                        2–4 and 5–50 unit multifamily across San Francisco, San Mateo, Santa Clara, and Alameda counties.
+                        Multifamily across San Francisco, San Mateo, Santa Clara, and Alameda counties.
                     </p>
 
                     {/* Clean Section Jump Links */}
