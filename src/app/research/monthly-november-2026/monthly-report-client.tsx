@@ -595,7 +595,7 @@ export function MonthlyReportClient() {
                         01 · The 60-Second Brief
                     </p>
                     <h2 className="mt-3 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                        Five shifts that matter this month
+                        Four shifts that matter this month
                     </h2>
 
                     <div className="mt-12 divide-y divide-gray-200/80 dark:divide-gray-800">

@@ -99,12 +99,6 @@ export const BRIEF_SHIFTS = [
         body: "Against 6.45% agency loans, SF, San Mateo, and Santa Clara all trade in negative leverage.",
     },
     {
-        stat: "0% raised",
-        tone: "accent" as const,
-        lead: "Sellers are cutting, not pushing.",
-        body: "22% of active 5–50u listings and 29% of 2–4u listings trimmed price by month-end.",
-    },
-    {
         stat: "Jan 1 cliff",
         tone: "accent" as const,
         lead: "East Bay taxes jump while Peninsula wins.",
