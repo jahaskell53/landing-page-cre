@@ -556,7 +556,7 @@ export function MonthlyReportClient() {
                             Sales &amp; Debt
                         </a>
                         <a href="#economy" className="transition-colors hover:text-gray-900 dark:hover:text-gray-100">
-                            Economy
+                            Employment
                         </a>
                         <a href="#policy" className="transition-colors hover:text-gray-900 dark:hover:text-gray-100">
                             Policy &amp; Zoning
@@ -586,7 +586,7 @@ export function MonthlyReportClient() {
                 {/* 01 · EXECUTIVE SUMMARY */}
                 <section id="brief" className="scroll-mt-20 border-b border-gray-200/80 py-20 sm:py-28 dark:border-gray-800">
                     <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                        Five shifts that matter this month
+                        Key shifts
                     </h2>
 
                     <div className="mt-12 divide-y divide-gray-200/80 dark:divide-gray-800">
@@ -607,7 +607,7 @@ export function MonthlyReportClient() {
                     <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                                County rents &amp; supply
+                                Rents &amp; supply
                             </h2>
                         </div>
 
@@ -634,8 +634,8 @@ export function MonthlyReportClient() {
                                     value={rentSource}
                                     onChange={setRentSource}
                                     options={[
-                                        { value: "crexi", label: "Crexi (12 mo)" },
-                                        { value: "zillow", label: "Zillow (YTD)" },
+                                        { value: "crexi", label: "Crexi" },
+                                        { value: "zillow", label: "Zillow" },
                                     ]}
                                 />
                                 <SegmentedSwitch
@@ -839,7 +839,7 @@ export function MonthlyReportClient() {
                     <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                                Sales, pricing &amp; loan terms
+                                Sales &amp; debt
                             </h2>
                         </div>
 
@@ -858,8 +858,8 @@ export function MonthlyReportClient() {
                                 value={salesView}
                                 onChange={setSalesView}
                                 options={[
-                                    { value: "closed", label: "Closed (12 mo)" },
-                                    { value: "active", label: "For Sale (Nov)" },
+                                    { value: "closed", label: "Closed" },
+                                    { value: "active", label: "For Sale" },
                                 ]}
                             />
                         </div>
@@ -952,7 +952,7 @@ export function MonthlyReportClient() {
                             <div className="space-y-2">
                                 <div>
                                     <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                                        Cap Rate vs. Loan Cost — 5–50 Units
+                                        5–50 Unit Cap Rate vs. Loan Cost
                                     </h3>
                                     <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
                                         Green means building income beats the 6.45% loan rate; navy means it falls short.
@@ -1118,7 +1118,7 @@ export function MonthlyReportClient() {
                     {/* Commercial Loan Terms */}
                     <div>
                         <div className="mb-4">
-                            <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">Commercial Loan Terms</h3>
+                            <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">Loan Terms</h3>
                         </div>
 
                         <div className="overflow-x-auto rounded-2xl border border-gray-200/80 bg-white dark:border-gray-800 dark:bg-gray-900/50">
@@ -1151,7 +1151,7 @@ export function MonthlyReportClient() {
                 <section id="economy" className="scroll-mt-20 space-y-12 border-b border-gray-200/80 py-20 sm:py-28 dark:border-gray-800">
                     <div>
                         <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                            Jobs, major investments &amp; hiring
+                            Employment
                         </h2>
                     </div>
 
@@ -1189,7 +1189,7 @@ export function MonthlyReportClient() {
                     <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                                Policy deadlines &amp; upzoning
+                                Policy &amp; zoning
                             </h2>
                         </div>
 
