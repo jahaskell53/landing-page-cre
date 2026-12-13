@@ -678,7 +678,7 @@ export function MonthlyReportClient() {
                     <div className="space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                                {isRelativeRent ? "Rent Growth (YoY)" : "Median Asking Rent"}
+                                {isRelativeRent ? "County Rent Trends (YoY)" : "Median Asking Rent"}
                             </h3>
                             <div className="flex flex-wrap gap-2">
                                 <SegmentedSwitch
