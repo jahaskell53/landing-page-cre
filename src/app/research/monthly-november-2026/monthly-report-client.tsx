@@ -645,6 +645,11 @@ export function MonthlyReportClient() {
                             }
                             ariaLabel={`Median asking rent by county for ${bedLabel} apartments`}
                         />
+                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                            {isCrexiRent
+                                ? "Median asking rent · all bath counts · 2–50 unit apartments · furnished not excluded."
+                                : "Median asking rent · all bath counts · non-REIT apartments · furnished not excluded."}
+                        </p>
                     </div>
 
                     {/* Visual 2: Supply / Cuts */}
@@ -721,7 +726,7 @@ export function MonthlyReportClient() {
                                 <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
                                     {moverWindow === "mom"
                                         ? "November vs. October median"
-                                        : "Adjusted for unit size, type & ZIP code"}
+                                        : "Unfurnished apartments · adjusted for unit size, type & ZIP code"}
                                 </p>
                             </div>
                             <div className="shrink-0">
@@ -1192,10 +1197,12 @@ export function MonthlyReportClient() {
                             </summary>
                             <div className="mt-4 max-w-2xl space-y-2.5 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
                                 <p>
-                                    <strong className="text-gray-900 dark:text-gray-100">Rents (Feb 16–Nov 30, 2026):</strong> OpenMidmarket weekly
-                                    Zillow non-REIT pure apartment index ($501–$29,999/mo; SFR/townhomes excluded). September had a collection gap;
-                                    Nov ’25–Nov ’26 YoY figures cross-check against Crexi 2–50u unit-rent history. City spotlight requires ≥30 active
-                                    Nov units.
+                                    <strong className="text-gray-900 dark:text-gray-100">Rents:</strong> Median asking rent (not average) across all
+                                    bath counts combined (e.g., 2/1 and 2/2 together). Crexi covers 2–50 unit apartment history (Nov ’25–Nov ’26);
+                                    Zillow covers OpenMidmarket’s weekly non-REIT apartment index (Feb 16–Nov 30, 2026; $501–$29,999/mo; single-family
+                                    homes and townhomes excluded; September had a collection gap). County curves do not exclude furnished listings.
+                                    City Movers requires ≥30 active Nov units, and the YTD view filters to unfurnished units adjusted for size, type,
+                                    and ZIP code.
                                 </p>
                                 <p>
                                     <strong className="text-gray-900 dark:text-gray-100">Sales &amp; Listings:</strong> Deduplicated county-recorder /
