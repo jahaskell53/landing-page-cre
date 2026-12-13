@@ -600,22 +600,10 @@ export function MonthlyReportClient() {
 
                 {/* 02 · RENTAL MARKET & SUPPLY */}
                 <section id="rents" className="scroll-mt-20 space-y-16 border-b border-gray-200/80 py-20 sm:py-28 dark:border-gray-800">
-                    <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-                        <div>
-                            <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                                Rents
-                            </h2>
-                        </div>
-
-                        <SegmentedSwitch
-                            ariaLabel="Bedroom filter"
-                            value={bed}
-                            onChange={setBed}
-                            options={[
-                                { value: 1, label: "1-Bedroom" },
-                                { value: 2, label: "2-Bedroom" },
-                            ]}
-                        />
+                    <div>
+                        <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
+                            Rents
+                        </h2>
                     </div>
 
                     {/* Visual 1: County Rent Curve */}
@@ -661,10 +649,22 @@ export function MonthlyReportClient() {
                     </div>
 
                     {/* Visual 2: Supply / Cuts */}
-                    <div
-                        id="supply"
-                        className="scroll-mt-20 space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50"
-                    >
+                    <div className="space-y-4">
+                        <div className="flex justify-end">
+                            <SegmentedSwitch
+                                ariaLabel="Bedroom filter"
+                                value={bed}
+                                onChange={setBed}
+                                options={[
+                                    { value: 1, label: "1-Bedroom" },
+                                    { value: 2, label: "2-Bedroom" },
+                                ]}
+                            />
+                        </div>
+                        <div
+                            id="supply"
+                            className="scroll-mt-20 space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50"
+                        >
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                                 {supplyMode === "inv"
@@ -727,6 +727,7 @@ export function MonthlyReportClient() {
                             }
                             ariaLabel="County rental supply and pricing stress"
                         />
+                        </div>
                     </div>
 
                     {/* Visual 3: City Spotlight */}
