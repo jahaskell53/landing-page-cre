@@ -384,10 +384,10 @@ window.renderFrame = function(frameIdx, fps) {
 
   // --- 1. Minimal Editorial Header ---
   ctx.fillStyle = "#f8fafc";
-  ctx.font = "500 38px Inter";
+  ctx.font = "500 36px Inter";
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
-  ctx.fillText("Multifamily Bay Area Rent Trends", 64, 90);
+  ctx.fillText("Multifamily Bay Area County Rent Trends", 64, 90);
 
   ctx.fillStyle = "#8b949e";
   ctx.font = "400 18px Inter";
