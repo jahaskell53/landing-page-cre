@@ -5,6 +5,8 @@ import { useSyncExternalStore } from "react";
 /** Recharts defaults used by the sales-trends preview line. */
 export const CHART_ANIMATION_DURATION = 1500;
 export const CHART_ANIMATION_EASING = "ease" as const;
+/** Cubic-bezier tuple matching CSS and Recharts `"ease"`, for motion/react transitions. */
+export const CHART_ANIMATION_BEZIER = [0.25, 0.1, 0.25, 1] as const;
 
 export type ChartAnimationProps = {
     isAnimationActive: boolean;

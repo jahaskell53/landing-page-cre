@@ -1,7 +1,12 @@
 "use client";
 
-import { Fragment, useEffect, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { motion, useInView } from "motion/react";
 import { MarketBreadcrumbs } from "@/app/markets/market-page-shell";
+import {
+  CHART_ANIMATION_BEZIER,
+  useChartAnimation,
+} from "@/components/analytics/charts/use-chart-animation";
 import { APP_ORIGIN } from "@/lib/app-origin";
 import { RESEARCH_HUB_PATH } from "@/lib/research/bay-area-report";
 import {
@@ -172,6 +177,7 @@ function SmoothCountyChart({
   formatTooltip,
   formatRaw = (raw) => `$${Math.round(raw).toLocaleString()}`,
   volumeLabel,
+  animationKey = "default",
   ariaLabel,
 }: {
   series: readonly LineSeries[];
@@ -189,12 +195,17 @@ function SmoothCountyChart({
   formatTooltip: (v: number, raw?: number | null) => string;
   formatRaw?: (raw: number) => string;
   volumeLabel?: string;
+  animationKey?: string;
   ariaLabel: string;
 }) {
   const [selectedKey, setSelectedKey] = useState<CountyKey | null>(null);
   const [hoverKey, setHoverKey] = useState<CountyKey | null>(null);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const [isDark, setIsDark] = useState(false);
+  const plotRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(plotRef, { once: true, amount: 0.25 });
+  const { isAnimationActive, animationDuration } = useChartAnimation();
+  const clipId = `county-chart-reveal-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
   useEffect(() => {
     const sync = () =>
@@ -327,13 +338,31 @@ function SmoothCountyChart({
       </div>
 
       {/* Full-width SVG Plot + Inline Hover Readout */}
-      <div className="relative">
+      <div ref={plotRef} className="relative">
         <svg
           viewBox={`0 0 ${W} ${H}`}
           className="h-auto w-full"
           role="img"
           aria-label={ariaLabel}
         >
+          {isAnimationActive ? (
+            <defs>
+              <clipPath id={clipId}>
+                <motion.rect
+                  key={animationKey}
+                  x={pad.l - 8}
+                  y={0}
+                  height={H}
+                  initial={{ width: 0 }}
+                  animate={{ width: isInView ? pW + 16 : 0 }}
+                  transition={{
+                    duration: animationDuration / 1000,
+                    ease: CHART_ANIMATION_BEZIER,
+                  }}
+                />
+              </clipPath>
+            </defs>
+          ) : null}
           {activeVolValues
             ? activeVolValues.map((vol, i) => {
                 if (vol === null || vol === undefined || vol <= 0) return null;
@@ -442,84 +471,87 @@ function SmoothCountyChart({
             />
           ) : null}
 
-          {series.map((s) => {
-            const color = isDark ? s.darkColor : s.lightColor;
-            const pre: [number, number][] = [];
-            const post: [number, number][] = [];
-            s.values.forEach((v, i) => {
-              if (v === null) return;
-              if (gapIndex === null || i < gapIndex) pre.push([xp(i), yp(v)]);
-              else post.push([xp(i), yp(v)]);
-            });
-            const lastVal = s.values[s.values.length - 1];
-            const dimmed = isolatedKey !== null && isolatedKey !== s.key;
-            return (
-              <g
-                key={s.key}
-                style={{
-                  opacity: dimmed ? 0.14 : 1,
-                  transition: "opacity 180ms ease",
-                }}
-              >
-                {pre.length > 1 ? (
-                  <path
-                    d={smoothPath(pre)}
-                    fill="none"
-                    stroke={color}
-                    strokeWidth={2.5}
-                    strokeLinecap="round"
-                  />
-                ) : null}
-                {post.length > 1 ? (
-                  <path
-                    d={smoothPath(post)}
-                    fill="none"
-                    stroke={color}
-                    strokeWidth={2.5}
-                    strokeLinecap="round"
-                  />
-                ) : null}
-                {gapIndex !== null &&
-                gapIndex > 0 &&
-                gapIndex < s.values.length - 1 &&
-                s.values[gapIndex - 1] !== null &&
-                s.values[gapIndex + 1] !== null ? (
-                  <line
-                    x1={xp(gapIndex - 1)}
-                    y1={yp(s.values[gapIndex - 1] as number)}
-                    x2={xp(gapIndex + 1)}
-                    y2={yp(s.values[gapIndex + 1] as number)}
-                    stroke={color}
-                    strokeWidth={2}
-                    strokeDasharray="4,4"
-                    opacity={0.85}
-                  />
-                ) : null}
-                {lastVal !== null ? (
-                  <circle
-                    cx={xp(s.values.length - 1)}
-                    cy={yp(lastVal)}
-                    r={4}
-                    fill={color}
-                    className="stroke-white dark:stroke-gray-950"
-                    strokeWidth={2}
-                  />
-                ) : null}
-                {safeHoverIdx !== null &&
-                s.values[safeHoverIdx] !== null &&
-                s.values[safeHoverIdx] !== undefined ? (
-                  <circle
-                    cx={xp(safeHoverIdx)}
-                    cy={yp(s.values[safeHoverIdx] as number)}
-                    r={4.5}
-                    fill={color}
-                    className="stroke-white dark:stroke-gray-950"
-                    strokeWidth={2}
-                  />
-                ) : null}
-              </g>
-            );
-          })}
+          <g clipPath={isAnimationActive ? `url(#${clipId})` : undefined}>
+            {series.map((s) => {
+              const color = isDark ? s.darkColor : s.lightColor;
+              const pre: [number, number][] = [];
+              const post: [number, number][] = [];
+              s.values.forEach((v, i) => {
+                if (v === null) return;
+                if (gapIndex === null || i < gapIndex)
+                  pre.push([xp(i), yp(v)]);
+                else post.push([xp(i), yp(v)]);
+              });
+              const lastVal = s.values[s.values.length - 1];
+              const dimmed = isolatedKey !== null && isolatedKey !== s.key;
+              return (
+                <g
+                  key={s.key}
+                  style={{
+                    opacity: dimmed ? 0.14 : 1,
+                    transition: "opacity 180ms ease",
+                  }}
+                >
+                  {pre.length > 1 ? (
+                    <path
+                      d={smoothPath(pre)}
+                      fill="none"
+                      stroke={color}
+                      strokeWidth={2.5}
+                      strokeLinecap="round"
+                    />
+                  ) : null}
+                  {post.length > 1 ? (
+                    <path
+                      d={smoothPath(post)}
+                      fill="none"
+                      stroke={color}
+                      strokeWidth={2.5}
+                      strokeLinecap="round"
+                    />
+                  ) : null}
+                  {gapIndex !== null &&
+                  gapIndex > 0 &&
+                  gapIndex < s.values.length - 1 &&
+                  s.values[gapIndex - 1] !== null &&
+                  s.values[gapIndex + 1] !== null ? (
+                    <line
+                      x1={xp(gapIndex - 1)}
+                      y1={yp(s.values[gapIndex - 1] as number)}
+                      x2={xp(gapIndex + 1)}
+                      y2={yp(s.values[gapIndex + 1] as number)}
+                      stroke={color}
+                      strokeWidth={2}
+                      strokeDasharray="4,4"
+                      opacity={0.85}
+                    />
+                  ) : null}
+                  {lastVal !== null ? (
+                    <circle
+                      cx={xp(s.values.length - 1)}
+                      cy={yp(lastVal)}
+                      r={4}
+                      fill={color}
+                      className="stroke-white dark:stroke-gray-950"
+                      strokeWidth={2}
+                    />
+                  ) : null}
+                  {safeHoverIdx !== null &&
+                  s.values[safeHoverIdx] !== null &&
+                  s.values[safeHoverIdx] !== undefined ? (
+                    <circle
+                      cx={xp(safeHoverIdx)}
+                      cy={yp(s.values[safeHoverIdx] as number)}
+                      r={4.5}
+                      fill={color}
+                      className="stroke-white dark:stroke-gray-950"
+                      strokeWidth={2}
+                    />
+                  ) : null}
+                </g>
+              );
+            })}
+          </g>
 
           {labels.map((m, i) => {
             if (
@@ -597,6 +629,105 @@ function SmoothCountyChart({
           </div>
         ) : null}
       </div>
+    </div>
+  );
+}
+
+type MoverEntry = {
+  city: string;
+  rent: string;
+  change: number;
+};
+
+function CityMoversGrid({
+  groups,
+  maxMoverAbs,
+  animationKey,
+}: {
+  groups: readonly {
+    title: string;
+    items: readonly MoverEntry[];
+    kind: "rising" | "softening" | "slowest";
+  }[];
+  maxMoverAbs: number;
+  animationKey: string;
+}) {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(gridRef, { once: true, amount: 0.25 });
+  const { isAnimationActive, animationDuration } = useChartAnimation();
+
+  return (
+    <div ref={gridRef} className="grid grid-cols-1 gap-10 md:grid-cols-2">
+      {groups.map((group) => (
+        <div key={group.title} className="space-y-4">
+          <p
+            className={`text-xs font-semibold tracking-[0.12em] uppercase ${
+              group.kind === "rising"
+                ? "text-emerald-700 dark:text-emerald-400"
+                : group.kind === "softening"
+                  ? "text-red-600 dark:text-red-400"
+                  : "text-gray-500 dark:text-gray-400"
+            }`}
+          >
+            {group.title}
+          </p>
+          <div className="space-y-4">
+            {group.items.map((r) => {
+              const pct = Math.max(
+                10,
+                Math.round((Math.abs(r.change) / maxMoverAbs) * 100),
+              );
+              const valColor =
+                group.kind === "rising"
+                  ? "text-emerald-700 dark:text-emerald-400"
+                  : r.change < 0
+                    ? "text-red-600 dark:text-red-400"
+                    : "text-gray-600 dark:text-gray-300";
+              const barColor =
+                group.kind === "rising"
+                  ? "bg-emerald-600 dark:bg-emerald-400"
+                  : r.change < 0
+                    ? "bg-red-500 dark:bg-red-400"
+                    : "bg-gray-400 dark:bg-gray-500";
+              return (
+                <div key={r.city} className="space-y-1.5">
+                  <div className="flex items-baseline justify-between text-sm tabular-nums">
+                    <span className="font-medium text-gray-900 dark:text-gray-100">
+                      {r.city}{" "}
+                      <span className="ml-1.5 text-xs font-normal text-gray-500 dark:text-gray-400">
+                        {r.rent}
+                      </span>
+                    </span>
+                    <span className={`font-semibold ${valColor}`}>
+                      {r.change > 0 ? "+" : ""}
+                      {r.change.toFixed(1)}%
+                    </span>
+                  </div>
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-200/80 dark:bg-gray-800">
+                    {isAnimationActive ? (
+                      <motion.div
+                        key={`${animationKey}-${r.city}`}
+                        className={`h-full rounded-full ${barColor}`}
+                        initial={{ width: 0 }}
+                        animate={{ width: isInView ? `${pct}%` : 0 }}
+                        transition={{
+                          duration: animationDuration / 1000,
+                          ease: CHART_ANIMATION_BEZIER,
+                        }}
+                      />
+                    ) : (
+                      <div
+                        className={`h-full rounded-full ${barColor}`}
+                        style={{ width: `${pct}%` }}
+                      />
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
@@ -953,6 +1084,7 @@ export function MonthlyReportClient() {
                   : fmtRent
               }
               volumeLabel="listings"
+              animationKey={`${rentTier}-${bed}-${rentScale}`}
               ariaLabel={`Median asking rent by county for ${bedLabel} apartments`}
             />
             <p className="text-xs text-gray-500 dark:text-gray-400">
@@ -1094,6 +1226,7 @@ export function MonthlyReportClient() {
                         ? `${Math.round(v).toLocaleString()}/wk`
                         : `${v.toFixed(1)}%`
               }
+              animationKey={`${supplyMode}-${supplyScale}-${supplyMode === "inv" ? bed : "all"}`}
               ariaLabel="County rental supply and pricing stress"
             />
             <p className="text-xs text-gray-500 dark:text-gray-400">
@@ -1163,79 +1296,22 @@ export function MonthlyReportClient() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
-              {(
-                [
-                  {
-                    title: "Fastest Rising",
-                    items: movers.rising,
-                    kind: "rising",
-                  },
-                  {
-                    title:
-                      moverWindow === "mom" ? "Softening" : "Slowest Growth",
-                    items: movers.lagging,
-                    kind: moverWindow === "mom" ? "softening" : "slowest",
-                  },
-                ] as const
-              ).map((group) => (
-                <div key={group.title} className="space-y-4">
-                  <p
-                    className={`text-xs font-semibold tracking-[0.12em] uppercase ${
-                      group.kind === "rising"
-                        ? "text-emerald-700 dark:text-emerald-400"
-                        : group.kind === "softening"
-                          ? "text-red-600 dark:text-red-400"
-                          : "text-gray-500 dark:text-gray-400"
-                    }`}
-                  >
-                    {group.title}
-                  </p>
-                  <div className="space-y-4">
-                    {group.items.map((r) => {
-                      const pct = Math.max(
-                        10,
-                        Math.round((Math.abs(r.change) / maxMoverAbs) * 100),
-                      );
-                      const valColor =
-                        group.kind === "rising"
-                          ? "text-emerald-700 dark:text-emerald-400"
-                          : r.change < 0
-                            ? "text-red-600 dark:text-red-400"
-                            : "text-gray-600 dark:text-gray-300";
-                      const barColor =
-                        group.kind === "rising"
-                          ? "bg-emerald-600 dark:bg-emerald-400"
-                          : r.change < 0
-                            ? "bg-red-500 dark:bg-red-400"
-                            : "bg-gray-400 dark:bg-gray-500";
-                      return (
-                        <div key={r.city} className="space-y-1.5">
-                          <div className="flex items-baseline justify-between text-sm tabular-nums">
-                            <span className="font-medium text-gray-900 dark:text-gray-100">
-                              {r.city}{" "}
-                              <span className="ml-1.5 text-xs font-normal text-gray-500 dark:text-gray-400">
-                                {r.rent}
-                              </span>
-                            </span>
-                            <span className={`font-semibold ${valColor}`}>
-                              {r.change > 0 ? "+" : ""}
-                              {r.change.toFixed(1)}%
-                            </span>
-                          </div>
-                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-200/80 dark:bg-gray-800">
-                            <div
-                              className={`h-full rounded-full ${barColor}`}
-                              style={{ width: `${pct}%` }}
-                            />
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <CityMoversGrid
+              groups={[
+                {
+                  title: "Fastest Rising",
+                  items: movers.rising,
+                  kind: "rising",
+                },
+                {
+                  title: moverWindow === "mom" ? "Softening" : "Slowest Growth",
+                  items: movers.lagging,
+                  kind: moverWindow === "mom" ? "softening" : "slowest",
+                },
+              ]}
+              maxMoverAbs={maxMoverAbs}
+              animationKey={`${moverWindow}-${bed}`}
+            />
           </div>
         </section>
 
@@ -1403,6 +1479,7 @@ export function MonthlyReportClient() {
                       ? `${fmtJobPct(v)} (${fmtJobCount(raw)})`
                       : fmtJobPct(v)
               }
+              animationKey={`${empView}-${isUnempView ? unempAdj : empScale}`}
               ariaLabel={
                 isUnempView
                   ? isUnempSa
