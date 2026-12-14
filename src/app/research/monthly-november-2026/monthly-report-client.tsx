@@ -38,7 +38,7 @@ import {
   type CountyKey,
   type EmployerLogoId,
   type MoverWindow,
-  type RentTierChoice,
+  type RentUnitTier,
 } from "@/lib/research/monthly-november-2026";
 
 type RentScale = "abs" | "rel";
@@ -641,7 +641,7 @@ function EmployerLogo({ id }: { id: EmployerLogoId }) {
 
 export function MonthlyReportClient() {
   const [bed, setBed] = useState<1 | 2>(1);
-  const [rentTier, setRentTier] = useState<RentTierChoice>("all");
+  const [rentTier, setRentTier] = useState<RentUnitTier>("5_50");
   const [rentScale, setRentScale] = useState<RentScale>("rel");
   const [supplyMode, setSupplyMode] = useState<SupplyMode>("inv");
   const [supplyScale, setSupplyScale] = useState<RentScale>("abs");
@@ -906,7 +906,6 @@ export function MonthlyReportClient() {
                   value={rentTier}
                   onChange={setRentTier}
                   options={[
-                    { value: "all", label: "All" },
                     { value: "2_4", label: "2–4u" },
                     { value: "5_50", label: "5–50u" },
                     { value: "50_plus", label: "50+ REIT" },
@@ -960,13 +959,11 @@ export function MonthlyReportClient() {
               ariaLabel={`Median asking rent by county for ${bedLabel} apartments`}
             />
             <p className="text-xs text-gray-500 dark:text-gray-400">
-              {rentTier === "all"
-                ? "Median asking rent · all bath counts · all apartments (REIT & non-REIT) · unfurnished · deduplicated Crexi + Zillow pool (Mar–Nov ’26; Nov ’25–Feb ’26 & Sep ’26 Crexi-chained) · select a county to view volume."
-                : rentTier === "2_4"
-                  ? "Median asking rent · all bath counts · 2–4 unit apartments · unfurnished · deduplicated Crexi + Zillow pool (Feb–Nov ’26; Nov ’25–Jan ’26 & Sep ’26 Crexi-chained) · select a county to view volume."
-                  : rentTier === "5_50"
-                    ? "Median asking rent · all bath counts · 5–50 unit apartments · unfurnished · deduplicated Crexi + Zillow pool (Feb–Nov ’26; Nov ’25–Jan ’26 & Sep ’26 Crexi-chained) · select a county to view volume."
-                    : "Median asking rent · all bath counts · 50+ unit (REIT) apartments · unfurnished · deduplicated Crexi + Zillow pool (Mar–Nov ’26; Nov ’25–Feb ’26 & Sep ’26 Crexi-chained) · select a county to view volume."}
+              {rentTier === "2_4"
+                ? "Median asking rent · all bath counts · 2–4 unit apartments · unfurnished · deduplicated Crexi + Zillow pool (Feb–Nov ’26; Nov ’25–Jan ’26 & Sep ’26 Crexi-chained) · select a county to view volume."
+                : rentTier === "5_50"
+                  ? "Median asking rent · all bath counts · 5–50 unit apartments · unfurnished · deduplicated Crexi + Zillow pool (Feb–Nov ’26; Nov ’25–Jan ’26 & Sep ’26 Crexi-chained) · select a county to view volume."
+                  : "Median asking rent · all bath counts · 50+ unit (REIT) apartments · unfurnished · deduplicated Crexi + Zillow pool (Mar–Nov ’26; Nov ’25–Feb ’26 & Sep ’26 Crexi-chained) · select a county to view volume."}
             </p>
             <div className="border-t border-gray-200/70 pt-5 dark:border-gray-800">
               <p className="text-xs font-semibold tracking-[0.12em] text-gray-500 uppercase dark:text-gray-400">
@@ -1645,7 +1642,7 @@ export function MonthlyReportClient() {
                   Median asking rent (not average) across all bath counts
                   combined (e.g., 2/1 and 2/2 together). County Rent Trends
                   merges unfurnished Crexi and Zillow apartment listings (Nov
-                  ’25–Nov ’26) into a single deduplicated pool across All, 2–4u,
+                  ’25–Nov ’26) into a single deduplicated pool across 2–4u,
                   5–50u, and 50+ REIT tiers (building unit counts matched via
                   Crexi property records and Zillow building data; pre-Zillow
                   months and the September Zillow collection gap are

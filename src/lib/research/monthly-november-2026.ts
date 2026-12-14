@@ -452,57 +452,17 @@ export const ZILLOW_VOLUME_SERIES: Record<
   },
 };
 
-export type RentTierChoice = "all" | RentUnitTier;
-
 /**
  * Unified Crexi + Zillow deduplicated monthly median asking rents (Nov '25 - Nov '26).
- * Pooled months: Feb-Aug & Oct-Nov '26 for 2_4/5_50; Mar-Aug & Oct-Nov '26 for all/50_plus.
+ * Pooled months: Feb-Aug & Oct-Nov '26 for 2_4/5_50; Mar-Aug & Oct-Nov '26 for 50_plus.
  * Pre-Zillow months and Sep '26 (Zillow collection gap) are Crexi-chained using each
  * county/bed/tier's median overlap ratio (pool / Crexi across all pooled months) so
  * single-month low-n spikes cannot distort the baseline.
  */
 export const MERGED_RENT_SERIES: Record<
-  RentTierChoice,
+  RentUnitTier,
   Record<1 | 2, Record<CountyKey, readonly number[]>>
 > = {
-  all: {
-    1: {
-      sf: [
-        3468, 3468, 3570, 3468, 3795, 3995, 4050, 4200, 4478, 4638, 4409, 4595,
-        4534,
-      ],
-      sm: [
-        2964, 3128, 3240, 3187, 3279, 3246, 3286, 3344, 3419, 3547, 3486, 3540,
-        3643,
-      ],
-      sc: [
-        2915, 2880, 3164, 3475, 3125, 3180, 3219, 3344, 3422, 3428, 3354, 3343,
-        3345,
-      ],
-      al: [
-        2252, 2173, 2354, 2318, 2325, 2366, 2383, 2398, 2405, 2420, 2355, 2522,
-        2630,
-      ],
-    },
-    2: {
-      sf: [
-        4456, 4664, 4909, 5016, 5102, 5376, 5518, 5721, 6172, 6648, 6131, 6298,
-        6026,
-      ],
-      sm: [
-        3718, 3732, 4088, 3972, 3917, 3883, 3990, 4033, 4247, 4528, 4420, 4538,
-        4659,
-      ],
-      sc: [
-        3517, 3617, 3802, 3880, 3697, 3836, 3895, 4005, 4055, 4108, 3980, 4030,
-        3955,
-      ],
-      al: [
-        2797, 2733, 2768, 2817, 2864, 2895, 2874, 2900, 2950, 2975, 2922, 3095,
-        3118,
-      ],
-    },
-  },
   "2_4": {
     1: {
       sf: [
@@ -620,33 +580,9 @@ export const MERGED_RENT_SERIES: Record<
 };
 
 export const MERGED_VOLUME_SERIES: Record<
-  RentTierChoice,
+  RentUnitTier,
   Record<1 | 2, Record<CountyKey, readonly number[]>>
 > = {
-  all: {
-    1: {
-      sf: [
-        145, 153, 122, 94, 1004, 1061, 1044, 1301, 1179, 987, 155, 1007, 998,
-      ],
-      sm: [155, 121, 159, 129, 1091, 1166, 1179, 1317, 962, 744, 117, 777, 757],
-      sc: [
-        282, 215, 365, 289, 3622, 3882, 3551, 3628, 2939, 2131, 276, 2368, 2352,
-      ],
-      al: [
-        426, 267, 301, 278, 3223, 3366, 3205, 3696, 3081, 2248, 259, 2066, 1920,
-      ],
-    },
-    2: {
-      sf: [99, 63, 69, 56, 681, 709, 730, 916, 800, 747, 78, 743, 776],
-      sm: [146, 76, 110, 87, 811, 809, 858, 976, 775, 591, 68, 699, 595],
-      sc: [
-        267, 166, 310, 229, 3113, 3447, 3264, 3429, 2962, 2243, 218, 2461, 2438,
-      ],
-      al: [
-        315, 225, 279, 199, 3025, 3251, 3278, 3812, 3076, 2274, 180, 2066, 2011,
-      ],
-    },
-  },
   "2_4": {
     1: {
       sf: [9, 11, 8, 29, 37, 46, 40, 62, 57, 49, 12, 58, 39],
