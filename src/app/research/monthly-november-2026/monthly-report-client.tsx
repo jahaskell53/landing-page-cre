@@ -23,7 +23,6 @@ import {
   JOB_GROWTH_COUNT_SERIES,
   JOB_GROWTH_SERIES,
   MONTHS,
-  NON_REIT_INVENTORY_SERIES,
   RENT_CUTS_SERIES,
   RENT_SERIES,
   TOOLTIP_MONTHS,
@@ -697,7 +696,7 @@ export function MonthlyReportClient() {
     const volumeValues = isCrexiRent
       ? CREXI_VOLUME_SERIES[effectiveCrexiTier][bed][c.key]
       : rentTier === "all"
-        ? NON_REIT_INVENTORY_SERIES[bed][c.key]
+        ? INVENTORY_SERIES[bed][c.key]
         : ZILLOW_VOLUME_SERIES[rentTier][bed][c.key];
     if (!isRelativeRent) {
       return { ...c, values: raw, volumeValues };
@@ -1020,7 +1019,7 @@ export function MonthlyReportClient() {
                     ? "Median asking rent · all bath counts · 5–50 unit apartments · furnished excluded · select a county to view volume."
                     : "Median asking rent · all bath counts · 50+ unit (REIT) apartments · furnished excluded · select a county to view volume."
                 : rentTier === "all"
-                  ? "Median asking rent · all bath counts · non-REIT apartments · furnished not excluded · select a county to view volume."
+                  ? "Median asking rent · all bath counts · all Zillow apartments (REIT & non-REIT) · Mar–Nov ’26 · select a county to view volume."
                   : rentTier === "2_4"
                     ? "Median asking rent · all bath counts · 2–4 unit Zillow apartments (matched via Crexi + building unit counts) · select a county to view volume."
                     : rentTier === "5_50"
@@ -1107,7 +1106,7 @@ export function MonthlyReportClient() {
                 isRelativeSupply
                   ? relSupplyMax
                   : supplyMode === "cuts"
-                    ? 36
+                    ? 50
                     : undefined
               }
               step={
@@ -1163,8 +1162,8 @@ export function MonthlyReportClient() {
             />
             <p className="text-xs text-gray-500 dark:text-gray-400">
               {supplyMode === "inv"
-                ? "All Zillow apartment listings (REIT & non-REIT) · REIT tracking starts Mar ’26 (complete weekly runs only)."
-                : "Share of non-REIT apartment listings active 7+ days that reduced asking rent during the month."}
+                ? "All Zillow apartment listings (REIT & non-REIT) · Mar–Nov ’26 (complete weekly runs only)."
+                : "Share of all Zillow apartment listings (REIT & non-REIT) active 7+ days that cut asking rent by ≥2% during the month (excludes <2% algorithmic tweaks; Aug & Oct reflect non-REIT 7+ day re-scrapes only)."}
             </p>
             <div className="border-t border-gray-200/70 pt-5 dark:border-gray-800">
               <p className="text-xs font-semibold tracking-[0.12em] text-gray-500 uppercase dark:text-gray-400">
@@ -1182,23 +1181,21 @@ export function MonthlyReportClient() {
                 </li>
                 <li>
                   <span className="font-medium text-gray-900 dark:text-gray-100">
-                    Seasonality explains the ~15% cut baseline; SF over-pricing
-                    explains the 31.8% spike.
+                    Seasonality lifted cuts Bay-wide; SF over-pricing pushed
+                    cuts to 45.4%.
                   </span>{" "}
-                  Winter leasing slowdown lifted price cuts into the mid-teens
-                  across the East Bay, Peninsula, and South Bay—and near 20% on
-                  SF units under $4k—while $4k+ SF listings cut at roughly
-                  double that rate.
+                  Winter leasing slowdown lifted ≥2% price cuts to 25.8%–33.7%
+                  across the East Bay, Peninsula, and South Bay—while SF reached
+                  45.4% across all apartments (32% non-REIT, led by $4k+ units).
                 </li>
                 <li>
                   <span className="font-medium text-gray-900 dark:text-gray-100">
                     Outer counties drained inventory via spillover without
                     matching SF concessions.
                   </span>{" "}
-                  With non-REIT face rents well below SF’s rent-to-income
-                  ceiling, priced-out SF commuters and steady local absorption
-                  kept available stock tight and preserved renewal pricing
-                  power.
+                  With face rents well below SF’s rent-to-income ceiling,
+                  priced-out SF commuters and steady local absorption kept
+                  available stock tight and preserved renewal pricing power.
                 </li>
               </ul>
             </div>
@@ -1213,8 +1210,8 @@ export function MonthlyReportClient() {
                 </h3>
                 <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
                   {moverWindow === "mom"
-                    ? "November vs. October median"
-                    : "Unfurnished apartments · adjusted for unit size, type & ZIP code"}
+                    ? "All unfurnished apartments (REIT & non-REIT) · same-building change, Oct–Nov ’26"
+                    : "All unfurnished apartments (REIT & non-REIT) · same-building median change, Mar–Nov ’26"}
                 </p>
               </div>
               <div className="shrink-0">
@@ -1706,16 +1703,16 @@ export function MonthlyReportClient() {
                   Median asking rent (not average) across all bath counts
                   combined (e.g., 2/1 and 2/2 together). Crexi covers
                   unfurnished 2–4u, 5–50u, and 50+ unit (REIT) apartment history
-                  (Nov ’25–Nov ’26); Zillow rents and price cuts cover
-                  OpenMidmarket’s weekly apartment index (Feb 16–Nov 30, 2026;
-                  $501–$29,999/mo; single-family homes and townhomes excluded;
-                  September had a collection gap), with Zillow building-size
-                  tiers (2–4u, 5–50u, and 50+ REIT from Mar ’26) resolved via
-                  Crexi property records and Zillow building unit counts. Weekly
-                  Inventory includes all Zillow apartments (REIT &amp; non-REIT)
-                  from Mar ’26 using complete weekly runs. City Movers requires
-                  ≥30 active Nov units, and the YTD view filters to unfurnished
-                  units adjusted for size, type, and ZIP code.
+                  (Nov ’25–Nov ’26); Zillow rents (All, 2–4u, 5–50u, and 50+
+                  REIT tiers resolved via Crexi property records and Zillow
+                  building unit counts), weekly inventory, price cuts (≥2%
+                  reductions across listings active 7+ days), and City Movers
+                  all cover REIT &amp; non-REIT apartments (Mar–Nov ’26 for
+                  combined/REIT series; Feb–Nov ’26 for 2–4u and 5–50u;
+                  $500–$25,000/mo; single-family homes and townhomes excluded;
+                  September had a collection gap). City Movers requires ≥50
+                  active Nov units and ≥10 matched buildings (≥12 for Oct–Nov),
+                  comparing unfurnished units within the same building.
                 </p>
                 <p>
                   <strong className="text-gray-900 dark:text-gray-100">

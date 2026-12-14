@@ -2,9 +2,10 @@
  * Verified November 2026 dataset and SEO metadata for the OpenMidmarket Monthly
  * Bay Area Mid-Market Multifamily Intelligence report (`/research/monthly-november-2026`).
  *
- * Rental figures come from OpenMidmarket's weekly non-REIT pure-apartment index
- * (Feb 16 – Nov 30, 2026), cross-checked against Crexi 2–50u unit-rent history
- * for Nov '25–Nov '26 YoY shifts. Employment and unemployment data come from CA EDD / BLS.
+ * Rental figures come from OpenMidmarket's weekly Zillow apartment index
+ * (REIT & non-REIT combined, Mar 10 – Nov 30, 2026), cross-checked against
+ * Crexi 2–4u, 5–50u, and 50+ REIT unit-rent history for Nov '25–Nov '26 YoY shifts.
+ * Employment and unemployment data come from CA EDD / BLS.
  */
 import { ORGANIZATION_ID, SITE_ORIGIN, WEBSITE_ID } from "@/lib/organization";
 import { RESEARCH_HUB_PATH } from "@/lib/research/bay-area-report";
@@ -16,7 +17,7 @@ export const MONTHLY_NOV_2026_TITLE =
 export const MONTHLY_NOV_2026_SHORT_TITLE =
   "Bay Area Mid-Market Multifamily Intelligence — November 2026";
 export const MONTHLY_NOV_2026_DESCRIPTION =
-  "November 2026 Bay Area mid-market multifamily report covering rents, supply, active price cuts, job growth, and 2027 ballot/zoning deadlines across San Francisco, San Mateo, Santa Clara, and Alameda counties.";
+  "November 2026 Bay Area multifamily report covering rents, supply, active price cuts, job growth, and 2027 ballot/zoning deadlines across San Francisco, San Mateo, Santa Clara, and Alameda counties.";
 
 export type CountyKey = "sf" | "sm" | "sc" | "al";
 
@@ -117,7 +118,7 @@ export const CREXI_RENT_YOY: Record<1 | 2, string> = {
 export const BRIEF_SHIFTS = [
   {
     title: "SF rents hit a wall",
-    body: "San Francisco 1-bedroom asking rents stalled near $4,200 in November, and 32% of listings on the market over a week cut price. After a big jump this year, renters are pushing back—asking too much now just leaves apartments sitting empty longer.",
+    body: "San Francisco 1-bedroom asking rents cooled from $4,700 to $4,550 across all apartments (and stalled near $4,200 for non-REIT buildings), while 45% of listings active over a week cut rent by 2% or more. After a big jump this year, renters are pushing back—asking too much now just leaves apartments sitting empty longer.",
     href: "#rents",
     linkLabel: "See rent trends →",
   },
@@ -141,21 +142,22 @@ export const BRIEF_SHIFTS = [
   },
 ] as const;
 
+/** All Zillow apartments (REIT & non-REIT), Mar–Nov 2026 (Feb = null since REIT tracking starts Mar '26; Sep = null gap). */
 export const RENT_SERIES: Record<
   1 | 2,
   Record<CountyKey, readonly (number | null)[]>
 > = {
   1: {
-    sf: [3295, 3350, 3500, 3650, 3795, 3995, 4100, null, 4200, 4195],
-    sm: [2550, 2595, 2650, 2650, 2695, 2750, 2775, null, 2795, 2800],
-    sc: [2375, 2395, 2395, 2400, 2425, 2500, 2500, null, 2595, 2525],
-    al: [1995, 2000, 2000, 2050, 2095, 2095, 2118, null, 2150, 2150],
+    sf: [null, 3815, 4056, 4158, 4366, 4533, 4692, null, 4694, 4550],
+    sm: [null, 3303, 3375, 3407, 3477, 3533, 3660, null, 3616, 3749],
+    sc: [null, 3160, 3214, 3242, 3379, 3454, 3475, null, 3390, 3376],
+    al: [null, 2375, 2363, 2386, 2399, 2420, 2493, null, 2562, 2650],
   },
   2: {
-    sf: [4900, 4950, 4995, 5000, 5369, 5500, 6100, null, 6000, 5995],
-    sm: [3500, 3500, 3500, 3545, 3650, 3682, 3850, null, 3850, 3800],
-    sc: [2950, 2995, 2999, 3075, 3000, 3100, 3200, null, 3200, 3205],
-    al: [2500, 2550, 2550, 2595, 2595, 2600, 2600, null, 2600, 2650],
+    sf: [null, 5172, 5448, 5700, 5831, 6332, 6720, null, 6420, 6066],
+    sm: [null, 3967, 3974, 4072, 4166, 4398, 4687, null, 4618, 4695],
+    sc: [null, 3695, 3851, 3876, 4025, 4163, 4239, null, 4075, 3980],
+    al: [null, 2865, 2858, 2865, 2886, 2922, 2995, null, 3095, 3150],
   },
 };
 
@@ -468,11 +470,12 @@ export const INVENTORY_SERIES: Record<
   },
 };
 
+/** All Zillow apartments (REIT & non-REIT) active 7+ days cutting rent by >=2%, Mar–Nov 2026 (Feb = null). */
 export const RENT_CUTS_SERIES: Record<CountyKey, readonly (number | null)[]> = {
-  sf: [null, 12.0, 10.2, 11.3, 13.3, 14.7, 9.7, null, 23.3, 31.8],
-  sm: [null, 9.6, 11.1, 12.1, 11.4, 10.7, 8.4, null, 10.8, 16.4],
-  sc: [null, 11.4, 10.5, 11.8, 15.5, 11.6, 12.2, null, 10.1, 15.2],
-  al: [null, 11.2, 11.7, 9.2, 13.3, 7.3, 7.0, null, 7.0, 14.0],
+  sf: [null, 14.6, 12.3, 11.5, 13.9, 21.0, 7.5, null, 20.4, 45.4],
+  sm: [null, 14.9, 13.2, 11.2, 14.7, 16.4, 7.5, null, 8.0, 27.7],
+  sc: [null, 18.9, 12.8, 10.2, 14.3, 17.1, 10.3, null, 9.0, 33.7],
+  al: [null, 14.1, 13.6, 10.3, 16.0, 13.3, 6.4, null, 5.8, 25.8],
 };
 
 export const CONCESSIONS_SERIES: Record<
@@ -503,6 +506,11 @@ export type CityMover = {
   units: number;
 };
 
+/**
+ * All unfurnished Zillow apartments (REIT & non-REIT), same-building comparisons.
+ * - `ytd`: Mar–Nov 2026 same-building median change (>=10 matched buildings, >=50 Nov units).
+ * - `mom`: Oct–Nov 2026 same-building mean change (>=12 matched buildings, >=50 Nov units).
+ */
 export const CITY_MOVERS: Record<
   MoverWindow,
   Record<1 | 2, { rising: readonly CityMover[]; lagging: readonly CityMover[] }>
@@ -511,96 +519,96 @@ export const CITY_MOVERS: Record<
     1: {
       rising: [
         {
-          city: "Palo Alto",
-          rent: "$3,400",
-          change: 6.1,
-          secondaryLabel: "YTD +8%",
-          units: 52,
+          city: "Livermore",
+          rent: "$2,800",
+          change: 2.0,
+          secondaryLabel: "Mar–Nov +6%",
+          units: 53,
         },
         {
-          city: "Burlingame",
-          rent: "$2,900",
-          change: 3.6,
-          secondaryLabel: "YTD +6%",
-          units: 31,
-        },
-        {
-          city: "Berkeley",
+          city: "Hayward",
           rent: "$2,400",
-          change: 2.2,
-          secondaryLabel: "YTD +4%",
-          units: 134,
+          change: 1.7,
+          secondaryLabel: "Mar–Nov +4%",
+          units: 94,
+        },
+        {
+          city: "Cupertino",
+          rent: "$3,675",
+          change: 1.3,
+          secondaryLabel: "Mar–Nov +10%",
+          units: 55,
         },
       ],
       lagging: [
         {
-          city: "Alameda",
-          rent: "$2,200",
-          change: -5.2,
-          secondaryLabel: "YTD +4%",
-          units: 45,
+          city: "Emeryville",
+          rent: "$2,825",
+          change: -2.9,
+          secondaryLabel: "Mar–Nov +17%",
+          units: 63,
         },
         {
           city: "Sunnyvale",
-          rent: "$2,500",
-          change: -4.7,
-          secondaryLabel: "YTD +7%",
-          units: 65,
+          rent: "$3,550",
+          change: -2.8,
+          secondaryLabel: "Mar–Nov +7%",
+          units: 281,
         },
         {
-          city: "Emeryville",
-          rent: "$2,400",
-          change: -4.0,
-          secondaryLabel: "YTD +14%",
-          units: 42,
+          city: "San Francisco",
+          rent: "$4,550",
+          change: -2.3,
+          secondaryLabel: "Mar–Nov +13%",
+          units: 859,
         },
       ],
     },
     2: {
       rising: [
         {
-          city: "Palo Alto",
-          rent: "$4,600",
-          change: 4.5,
-          secondaryLabel: "YTD +17%",
-          units: 53,
+          city: "Livermore",
+          rent: "$3,100",
+          change: 1.5,
+          secondaryLabel: "Mar–Nov +3%",
+          units: 51,
         },
         {
-          city: "Santa Clara",
-          rent: "$3,500",
-          change: 4.5,
-          secondaryLabel: "YTD +17%",
-          units: 54,
+          city: "Hayward",
+          rent: "$2,750",
+          change: 1.0,
+          secondaryLabel: "Mar–Nov +4%",
+          units: 155,
         },
         {
-          city: "Fremont",
-          rent: "$3,000",
-          change: 2.7,
-          secondaryLabel: "YTD +11%",
-          units: 57,
+          city: "San Leandro",
+          rent: "$2,550",
+          change: 0.7,
+          secondaryLabel: "Mar–Nov +3%",
+          units: 102,
         },
       ],
       lagging: [
         {
-          city: "Daly City",
-          rent: "$3,400",
-          change: -6.9,
-          secondaryLabel: "YTD +6%",
-          units: 30,
+          city: "San Francisco",
+          rent: "$6,030",
+          change: -4.4,
+          secondaryLabel: "Mar–Nov +17%",
+          units: 701,
         },
         {
-          city: "Campbell",
-          rent: "$3,000",
-          change: -6.4,
-          secondaryLabel: "YTD +5%",
-          units: 36,
+          city: "Berkeley",
+          rent: "$3,200",
+          change: -3.2,
+          secondaryLabel: "Mar–Nov 0%",
+          units: 307,
         },
         {
           city: "Redwood City",
-          rent: "$4,000",
-          change: -2.4,
-          secondaryLabel: "YTD +8%",
-          units: 47,
+          rent: "$5,675",
+          change: -2.0,
+          secondaryLabel: "Mar–Nov +8%",
+          units: 118,
         },
       ],
     },
@@ -609,48 +617,48 @@ export const CITY_MOVERS: Record<
     1: {
       rising: [
         {
-          city: "San Francisco",
-          rent: "$4,200",
-          change: 22.0,
-          secondaryLabel: "Raw +27% · ±2%",
-          units: 539,
+          city: "Emeryville",
+          rent: "$2,825",
+          change: 16.6,
+          secondaryLabel: "13 buildings",
+          units: 63,
         },
         {
-          city: "San Mateo",
-          rent: "$2,800",
-          change: 14.8,
-          secondaryLabel: "Raw +13% · ±3%",
-          units: 56,
+          city: "San Francisco",
+          rent: "$4,550",
+          change: 13.4,
+          secondaryLabel: "95 buildings",
+          units: 859,
         },
         {
           city: "Mountain View",
-          rent: "$2,800",
-          change: 10.8,
-          secondaryLabel: "Raw +21% · ±3%",
-          units: 41,
+          rent: "$4,220",
+          change: 11.3,
+          secondaryLabel: "29 buildings",
+          units: 226,
         },
       ],
       lagging: [
         {
-          city: "San Jose",
-          rent: "$2,300",
-          change: 1.9,
-          secondaryLabel: "Raw +4% · ±2%",
-          units: 191,
+          city: "Berkeley",
+          rent: "$2,500",
+          change: 0.9,
+          secondaryLabel: "57 buildings",
+          units: 209,
         },
         {
-          city: "Hayward",
-          rent: "$2,000",
-          change: 2.5,
-          secondaryLabel: "Raw +3% · ±6%",
-          units: 42,
+          city: "Dublin",
+          rent: "$2,715",
+          change: 1.7,
+          secondaryLabel: "16 buildings",
+          units: 126,
         },
         {
-          city: "San Leandro",
-          rent: "$2,000",
-          change: 5.7,
-          secondaryLabel: "Raw +5% · ±3%",
-          units: 46,
+          city: "Pleasanton",
+          rent: "$2,700",
+          change: 2.0,
+          secondaryLabel: "11 buildings",
+          units: 59,
         },
       ],
     },
@@ -658,47 +666,47 @@ export const CITY_MOVERS: Record<
       rising: [
         {
           city: "San Francisco",
-          rent: "$6,000",
-          change: 17.7,
-          secondaryLabel: "Raw +22% · ±2%",
-          units: 487,
+          rent: "$6,030",
+          change: 16.8,
+          secondaryLabel: "68 buildings",
+          units: 701,
         },
         {
-          city: "San Mateo",
-          rent: "$3,900",
-          change: 14.4,
-          secondaryLabel: "Raw +7% · ±3%",
-          units: 36,
+          city: "Emeryville",
+          rent: "$4,120",
+          change: 11.2,
+          secondaryLabel: "10 buildings",
+          units: 56,
         },
         {
-          city: "Mountain View",
-          rent: "$3,500",
-          change: 9.1,
-          secondaryLabel: "Raw +9% · ±4%",
-          units: 45,
+          city: "Oakland",
+          rent: "$3,300",
+          change: 9.4,
+          secondaryLabel: "51 buildings",
+          units: 435,
         },
       ],
       lagging: [
         {
           city: "Berkeley",
-          rent: "$3,000",
-          change: -0.5,
-          secondaryLabel: "Raw +2% · ±2%",
-          units: 104,
+          rent: "$3,200",
+          change: 0.0,
+          secondaryLabel: "68 buildings",
+          units: 307,
         },
         {
-          city: "San Leandro",
-          rent: "$2,500",
-          change: 0.3,
-          secondaryLabel: "Raw +2% · ±2%",
-          units: 57,
+          city: "Dublin",
+          rent: "$3,300",
+          change: 2.5,
+          secondaryLabel: "11 buildings",
+          units: 116,
         },
         {
-          city: "San Jose",
-          rent: "$3,000",
-          change: 2.9,
-          secondaryLabel: "Raw +7% · ±1%",
-          units: 231,
+          city: "Pleasanton",
+          rent: "$3,275",
+          change: 2.7,
+          secondaryLabel: "12 buildings",
+          units: 90,
         },
       ],
     },
