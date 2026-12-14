@@ -9,9 +9,6 @@ import {
   BRIEF_SHIFTS,
   CITY_MOVERS,
   COUNTIES,
-  CREXI_MONTHS,
-  CREXI_TOOLTIP_MONTHS,
-  CREXI_VISIBLE_MONTH_INDICES,
   ECONOMY_SIGNALS,
   EMPLOYMENT_MONTHS,
   EMPLOYMENT_TAKEAWAYS,
@@ -897,7 +894,7 @@ export function MonthlyReportClient() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                 {isRelativeRent
-                  ? "County Rent Trends (YoY)"
+                  ? "County Rent Trends (YTD)"
                   : "Median Asking Rent"}
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -933,10 +930,10 @@ export function MonthlyReportClient() {
             </div>
             <SmoothCountyChart
               series={rentSeries}
-              labels={CREXI_MONTHS}
-              tooltipLabels={CREXI_TOOLTIP_MONTHS}
-              visibleIndices={CREXI_VISIBLE_MONTH_INDICES}
-              gapIndex={null}
+              labels={MONTHS}
+              tooltipLabels={TOOLTIP_MONTHS}
+              visibleIndices={VISIBLE_MONTH_INDICES}
+              gapIndex={7}
               height={245}
               yMinOverride={isRelativeRent ? relYMin : undefined}
               yMaxOverride={isRelativeRent ? relYMax : undefined}
@@ -960,10 +957,10 @@ export function MonthlyReportClient() {
             />
             <p className="text-xs text-gray-500 dark:text-gray-400">
               {rentTier === "2_4"
-                ? "Median asking rent · all bath counts · 2–4 unit apartments · unfurnished · deduplicated Crexi + Zillow pool (Feb–Nov ’26; Nov ’25–Jan ’26 & Sep ’26 Crexi-chained) · select a county to view volume."
+                ? "Median asking rent · all bath counts · 2–4 unit apartments · unfurnished · deduplicated Crexi + Zillow pool · Feb–Nov ’26 · select a county to view volume."
                 : rentTier === "5_50"
-                  ? "Median asking rent · all bath counts · 5–50 unit apartments · unfurnished · deduplicated Crexi + Zillow pool (Feb–Nov ’26; Nov ’25–Jan ’26 & Sep ’26 Crexi-chained) · select a county to view volume."
-                  : "Median asking rent · all bath counts · 50+ unit (REIT) apartments · unfurnished · deduplicated Crexi + Zillow pool (Mar–Nov ’26; Nov ’25–Feb ’26 & Sep ’26 Crexi-chained) · select a county to view volume."}
+                  ? "Median asking rent · all bath counts · 5–50 unit apartments · unfurnished · deduplicated Crexi + Zillow pool · Feb–Nov ’26 · select a county to view volume."
+                  : "Median asking rent · all bath counts · 50+ unit (REIT) apartments · unfurnished · deduplicated Crexi + Zillow pool · Mar–Nov ’26 · select a county to view volume."}
             </p>
             <div className="border-t border-gray-200/70 pt-5 dark:border-gray-800">
               <p className="text-xs font-semibold tracking-[0.12em] text-gray-500 uppercase dark:text-gray-400">
@@ -1641,12 +1638,11 @@ export function MonthlyReportClient() {
                   </strong>{" "}
                   Median asking rent (not average) across all bath counts
                   combined (e.g., 2/1 and 2/2 together). County Rent Trends
-                  merges unfurnished Crexi and Zillow apartment listings (Nov
-                  ’25–Nov ’26) into a single deduplicated pool across 2–4u,
-                  5–50u, and 50+ REIT tiers (building unit counts matched via
-                  Crexi property records and Zillow building data; pre-Zillow
-                  months and the September Zillow collection gap are
-                  Crexi-chained for continuous 12-month YoY trends). Weekly
+                  merges unfurnished Crexi and Zillow apartment listings into a
+                  single deduplicated pool across 2–4u, 5–50u (Feb–Nov ’26), and
+                  50+ REIT (Mar–Nov ’26) tiers with no chaining (building unit
+                  counts matched via Crexi property records and Zillow building
+                  data; September had a Zillow collection gap). Weekly
                   inventory, price cuts (≥2% reductions across listings active
                   7+ days), and City Movers cover Zillow REIT &amp; non-REIT
                   apartments (Mar–Nov ’26 for combined/REIT series; Feb–Nov ’26
