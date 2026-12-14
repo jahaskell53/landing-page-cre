@@ -9,8 +9,13 @@ const LANDING_ROOT = path.resolve(__dirname, "../..");
 const require = createRequire(path.resolve(LANDING_ROOT, "../app/package.json"));
 const { chromium } = require("playwright");
 
+const args = process.argv.slice(2);
+const smoothArg = args.find((a) => a.startsWith("--smooth="));
+const SMOOTH_PASSES = smoothArg ? Math.max(0, parseInt(smoothArg.split("=")[1], 10) || 0) : 0;
+const outArg = args.find((a) => !a.startsWith("--"));
+
 const OUT_MP4 =
-  process.argv[2] ||
+  outArg ||
   path.resolve(__dirname, "openmidmarket-bay-area-rents-yoy-1x1.mp4");
 
 // Find OpenMidmarket's bundled InterVariable woff2 in landing/.next
@@ -103,13 +108,28 @@ const RAW_RENT_SERIES = [
   },
 ];
 
-const SERIES_DATA = RAW_RENT_SERIES.map((s) => ({
-  key: s.key,
-  name: s.name,
-  color: s.color,
-  strokeWidth: s.strokeWidth,
-  pcts: s.rents.map((r) => ((r - s.rents[0]) / s.rents[0]) * 100),
-}));
+function smoothInterior(arr, passes) {
+  let cur = [...arr];
+  for (let p = 0; p < passes; p++) {
+    const next = [...cur];
+    for (let i = 1; i < cur.length - 1; i++) {
+      next[i] = 0.25 * cur[i - 1] + 0.5 * cur[i] + 0.25 * cur[i + 1];
+    }
+    cur = next;
+  }
+  return cur;
+}
+
+const SERIES_DATA = RAW_RENT_SERIES.map((s) => {
+  const rawPcts = s.rents.map((r) => ((r - s.rents[0]) / s.rents[0]) * 100);
+  return {
+    key: s.key,
+    name: s.name,
+    color: s.color,
+    strokeWidth: s.strokeWidth,
+    pcts: smoothInterior(rawPcts, SMOOTH_PASSES),
+  };
+});
 
 const HTML = `<!DOCTYPE html>
 <html>
