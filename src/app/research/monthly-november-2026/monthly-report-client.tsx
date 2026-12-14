@@ -32,6 +32,8 @@ import {
   UNEMPLOYMENT_SA_SERIES,
   UNEMPLOYMENT_SERIES,
   VISIBLE_MONTH_INDICES,
+  ZILLOW_RENT_SERIES,
+  ZILLOW_VOLUME_SERIES,
   ZONING_ITEMS,
   type CountyKey,
   type EmployerLogoId,
@@ -40,6 +42,7 @@ import {
 } from "@/lib/research/monthly-november-2026";
 
 type RentSource = "crexi" | "zillow";
+type RentTierChoice = "all" | RentUnitTier;
 type RentScale = "abs" | "rel";
 type SupplyMode = "inv" | "cuts";
 type EmploymentView = "unemp" | "jobs";
@@ -641,7 +644,7 @@ function EmployerLogo({ id }: { id: EmployerLogoId }) {
 export function MonthlyReportClient() {
   const [bed, setBed] = useState<1 | 2>(1);
   const [rentSource, setRentSource] = useState<RentSource>("crexi");
-  const [rentTier, setRentTier] = useState<RentUnitTier>("5_50");
+  const [rentTier, setRentTier] = useState<RentTierChoice>("5_50");
   const [rentScale, setRentScale] = useState<RentScale>("rel");
   const [supplyMode, setSupplyMode] = useState<SupplyMode>("inv");
   const [supplyScale, setSupplyScale] = useState<RentScale>("abs");
@@ -651,6 +654,13 @@ export function MonthlyReportClient() {
   const [empScale, setEmpScale] = useState<EmploymentScale>("pct");
   const [policyTab, setPolicyTab] = useState<PolicyTab>("ballot");
   const [scrollPct, setScrollPct] = useState(0);
+
+  const handleRentSourceChange = (next: RentSource) => {
+    setRentSource(next);
+    if (next === "crexi" && rentTier === "all") {
+      setRentTier("5_50");
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -664,6 +674,8 @@ export function MonthlyReportClient() {
 
   const bedLabel = bed === 1 ? "1-Bedroom" : "2-Bedroom";
   const isCrexiRent = rentSource === "crexi";
+  const effectiveCrexiTier: RentUnitTier =
+    rentTier === "all" ? "5_50" : rentTier;
   const isRelativeRent = rentScale === "rel";
   const fmtRel = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
   const fmtRelAxis = (v: number) => `${v > 0 ? "+" : ""}${Math.round(v)}%`;
@@ -674,11 +686,15 @@ export function MonthlyReportClient() {
 
   const rentSeries: LineSeries[] = COUNTIES.map((c) => {
     const raw = isCrexiRent
-      ? CREXI_RENT_SERIES[rentTier][bed][c.key]
-      : RENT_SERIES[bed][c.key];
+      ? CREXI_RENT_SERIES[effectiveCrexiTier][bed][c.key]
+      : rentTier === "all"
+        ? RENT_SERIES[bed][c.key]
+        : ZILLOW_RENT_SERIES[rentTier][bed][c.key];
     const volumeValues = isCrexiRent
-      ? CREXI_VOLUME_SERIES[rentTier][bed][c.key]
-      : NON_REIT_INVENTORY_SERIES[bed][c.key];
+      ? CREXI_VOLUME_SERIES[effectiveCrexiTier][bed][c.key]
+      : rentTier === "all"
+        ? NON_REIT_INVENTORY_SERIES[bed][c.key]
+        : ZILLOW_VOLUME_SERIES[rentTier][bed][c.key];
     if (!isRelativeRent) {
       return { ...c, values: raw, volumeValues };
     }
@@ -909,7 +925,7 @@ export function MonthlyReportClient() {
                 <SegmentedSwitch
                   ariaLabel="Rent data source"
                   value={rentSource}
-                  onChange={setRentSource}
+                  onChange={handleRentSourceChange}
                   options={[
                     { value: "crexi", label: "Crexi" },
                     { value: "zillow", label: "Zillow" },
@@ -918,7 +934,7 @@ export function MonthlyReportClient() {
                 {isCrexiRent ? (
                   <SegmentedSwitch
                     ariaLabel="Building size"
-                    value={rentTier}
+                    value={effectiveCrexiTier}
                     onChange={setRentTier}
                     options={[
                       { value: "2_4", label: "2–4u" },
@@ -926,7 +942,19 @@ export function MonthlyReportClient() {
                       { value: "50_plus", label: "50+ REIT" },
                     ]}
                   />
-                ) : null}
+                ) : (
+                  <SegmentedSwitch
+                    ariaLabel="Building size"
+                    value={rentTier}
+                    onChange={setRentTier}
+                    options={[
+                      { value: "all", label: "All" },
+                      { value: "2_4", label: "2–4u" },
+                      { value: "5_50", label: "5–50u" },
+                      { value: "50_plus", label: "50+ REIT" },
+                    ]}
+                  />
+                )}
                 <SegmentedSwitch
                   ariaLabel="Bedroom filter"
                   value={bed}
@@ -982,12 +1010,18 @@ export function MonthlyReportClient() {
             />
             <p className="text-xs text-gray-500 dark:text-gray-400">
               {isCrexiRent
-                ? rentTier === "2_4"
+                ? effectiveCrexiTier === "2_4"
                   ? "Median asking rent · all bath counts · 2–4 unit apartments · furnished excluded · select a county to view volume."
-                  : rentTier === "5_50"
+                  : effectiveCrexiTier === "5_50"
                     ? "Median asking rent · all bath counts · 5–50 unit apartments · furnished excluded · select a county to view volume."
                     : "Median asking rent · all bath counts · 50+ unit (REIT) apartments · furnished excluded · select a county to view volume."
-                : "Median asking rent · all bath counts · non-REIT apartments · furnished not excluded · select a county to view volume."}
+                : rentTier === "all"
+                  ? "Median asking rent · all bath counts · non-REIT apartments · furnished not excluded · select a county to view volume."
+                  : rentTier === "2_4"
+                    ? "Median asking rent · all bath counts · 2–4 unit Zillow apartments (matched via Crexi + building unit counts) · select a county to view volume."
+                    : rentTier === "5_50"
+                      ? "Median asking rent · all bath counts · 5–50 unit Zillow apartments (matched via Crexi + building unit counts) · select a county to view volume."
+                      : "Median asking rent · all bath counts · 50+ unit (REIT) Zillow apartments · REIT tracking starts Mar ’26 · select a county to view volume."}
             </p>
             <div className="border-t border-gray-200/70 pt-5 dark:border-gray-800">
               <p className="text-xs font-semibold tracking-[0.12em] text-gray-500 uppercase dark:text-gray-400">
@@ -1661,12 +1695,14 @@ export function MonthlyReportClient() {
                   combined (e.g., 2/1 and 2/2 together). Crexi covers
                   unfurnished 2–4u, 5–50u, and 50+ unit (REIT) apartment history
                   (Nov ’25–Nov ’26); Zillow rents and price cuts cover
-                  OpenMidmarket’s weekly non-REIT apartment index (Feb 16–Nov
-                  30, 2026; $501–$29,999/mo; single-family homes and townhomes
-                  excluded; September had a collection gap). Weekly Inventory
-                  includes all Zillow apartments (REIT &amp; non-REIT) from Mar
-                  ’26 using complete weekly runs. City Movers requires ≥30
-                  active Nov units, and the YTD view filters to unfurnished
+                  OpenMidmarket’s weekly apartment index (Feb 16–Nov 30, 2026;
+                  $501–$29,999/mo; single-family homes and townhomes excluded;
+                  September had a collection gap), with Zillow building-size
+                  tiers (2–4u, 5–50u, and 50+ REIT from Mar ’26) resolved via
+                  Crexi property records and Zillow building unit counts. Weekly
+                  Inventory includes all Zillow apartments (REIT &amp; non-REIT)
+                  from Mar ’26 using complete weekly runs. City Movers requires
+                  ≥30 active Nov units, and the YTD view filters to unfurnished
                   units adjusted for size, type, and ZIP code.
                 </p>
                 <p>
