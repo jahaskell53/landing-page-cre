@@ -1595,6 +1595,14 @@ export function MonthlyReportClient() {
                         ))}
                       </ul>
                     )}
+                    {item.impact && (
+                      <p className="mt-2 border-l-2 border-gray-200 pl-3 text-sm leading-relaxed text-gray-700 dark:border-gray-700 dark:text-gray-300">
+                        <span className="font-semibold text-gray-900 dark:text-gray-100">
+                          Why it matters:{" "}
+                        </span>
+                        {renderFormattedText(item.impact)}
+                      </p>
+                    )}
                   </div>
                 </div>
               );

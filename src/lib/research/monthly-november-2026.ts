@@ -1395,6 +1395,7 @@ export type PolicyItem = {
   tone: "error" | "warning" | "success" | "accent";
   summary?: string;
   detail?: string;
+  impact?: string;
   points?: readonly PolicyPoint[];
 };
 
@@ -1407,6 +1408,8 @@ export const BALLOT_ITEMS: readonly PolicyItem[] = [
       "Higher city transfer taxes hit $1.9M+ sales across the full price.",
     detail:
       "Raises the city transfer tax on the full sale price from 2.5% to 3.0% at $1.9M and 3.5% at $3.0M. Crossing $1.9M adds ~$9,500 in tax, and crossing $3.0M adds ~$15,000—hitting over 80% of Berkeley multifamily listings.",
+    impact:
+      "Higher closing costs eat straight into seller proceeds and push buyers to lower their offers on almost every multifamily deal in Berkeley. Expect a rush of deals trying to close before January 1, followed by tighter pricing and fewer listings in early 2027.",
   },
   {
     name: "Berkeley Measure X",
@@ -1416,6 +1419,8 @@ export const BALLOT_ITEMS: readonly PolicyItem[] = [
       "Annual catch-up rent hikes cap at 10%, and 5+ unit buildings can unionize.",
     detail:
       "Stops landlords from stacking unused past rent hikes above 10% in any 12 months. Also lowers the size needed for tenants in self-managed buildings to form a union from 10 units to 5, and moves the Rent Board fee deadline to September 30.",
+    impact:
+      "Owners who held rents below market for years can no longer catch up quickly, which permanently trims upside on older buildings. Letting 5-unit buildings unionize also brings rent-strike risk and legal headaches down to small mom-and-pop owners for the first time.",
   },
   {
     name: "Oakland Measure FF",
@@ -1424,6 +1429,8 @@ export const BALLOT_ITEMS: readonly PolicyItem[] = [
     summary: "Lenders now owe city transfer tax on 5+ unit foreclosures.",
     detail:
       "Ends Oakland’s transfer-tax break when banks take back 5+ unit buildings in foreclosure. The city now taxes full market value—up to 2.5% above $5M—instead of the loan balance. Exempts 1–4 unit homes, community banks under $10B, and affordable-housing conversions.",
+    impact:
+      "Taking back a distressed Oakland apartment building just got tens of thousands of dollars more expensive for banks. Lenders will likely push harder for loan workouts or short sales instead of foreclosing—and price tighter terms into new Oakland loans.",
   },
   {
     name: "San Francisco Proposition J",
@@ -1433,6 +1440,8 @@ export const BALLOT_ITEMS: readonly PolicyItem[] = [
       "Foreclosures on 5+ unit buildings face 2.25%–5.50% transfer taxes with no grace period.",
     detail:
       "Ends SF’s foreclosure tax break for 5+ unit and commercial buildings, with no exception for foreclosures already underway on March 1. Homes with 1–4 units stay exempt.",
+    impact:
+      "With no grace period for foreclosures already underway, lenders facing a 5%+ tax bill will scramble to settle, sell notes at a discount, or close workouts before March 1. Longer term, it adds another cost layer that makes lenders more cautious on larger SF apartment loans.",
   },
   {
     name: "Redwood City Measure E",
@@ -1442,6 +1451,8 @@ export const BALLOT_ITEMS: readonly PolicyItem[] = [
       "Voters rejected local rent control, keeping Redwood City under California’s state cap.",
     detail:
       "Measure E would have capped rent hikes at 60% of inflation—up to 5% max—and required four months’ rent or $12,000+ to displace a tenant. Instead, the Peninsula stays under California’s AB 1482 cap of up to 8.8% through July 2027.",
+    impact:
+      "A major relief for Peninsula owners—keeping the state rent cap preserves predictable rent growth and avoids costly tenant-buyout rules. Expect buyers priced out of stricter East Bay cities to look even more favorably at San Mateo County.",
   },
   {
     name: "2027 California Landlord Laws",
@@ -1468,6 +1479,8 @@ export const BALLOT_ITEMS: readonly PolicyItem[] = [
         text: "The 10% emergency rent-hike cap now covers leases of any length during declared disasters, and SB 721 balcony inspection fines stay active.",
       },
     ],
+    impact:
+      "Small slip-ups in leasing ads, pet disclosures, or eviction paperwork will now delay turnovers and trigger easy legal challenges. Owners and property managers need to update ad templates, application packets, and process-server checklists before January 1—and keep balcony repairs on schedule to avoid fines.",
   },
 ];
 
@@ -1480,6 +1493,8 @@ export const ZONING_ITEMS: readonly PolicyItem[] = [
       "State law allows taller apartments near BART and Caltrain despite stricter local zoning.",
     detail:
       "Lets developers build 5+ unit apartments up to 6–7 stories within half a mile of BART and Caltrain without a local rezoning vote. Existing rent-controlled buildings cannot be torn down to use it.",
+    impact:
+      "Non-rent-controlled older buildings and underused lots near BART and Caltrain just gained real land value because developers can build taller without fighting a city rezoning vote. Existing rent-controlled apartments stay protected from teardown, keeping older neighborhood supply intact.",
   },
   {
     name: "San Mateo Plan 2040",
@@ -1489,6 +1504,8 @@ export const ZONING_ITEMS: readonly PolicyItem[] = [
       "Six new high-density districts along Caltrain and El Camino Real.",
     detail:
       "Rezones six corridors for taller apartments and mixed-use buildings to meet San Mateo’s state target of 7,015 new homes.",
+    impact:
+      "Owners of older low-rise apartments or retail strips along El Camino Real and Caltrain could see higher land values as redevelopment sites. Over the next several years, more new Class A apartments in these corridors will also add competition for nearby luxury rentals.",
   },
   {
     name: "Mountain View Upzoning",
@@ -1498,6 +1515,8 @@ export const ZONING_ITEMS: readonly PolicyItem[] = [
       "A citywide zoning overhaul adds capacity for 10,000–16,000 homes.",
     detail:
       "Raises building density along transit and commercial corridors, giving owners of older mid-market buildings more long-term redevelopment upside.",
+    impact:
+      "Already approved, this raises the ceiling on what can be built on aging corridor properties—giving current owners a stronger future exit to developers. New supply will still take years to deliver, so near-term rents stay driven by North County tech hiring.",
   },
   {
     name: "San Jose & Backyard Units",
@@ -1507,6 +1526,8 @@ export const ZONING_ITEMS: readonly PolicyItem[] = [
       "San Jose locked in construction tax breaks as backyard-unit upside spreads.",
     detail:
       "San Jose made construction tax breaks permanent for new apartments. Across the Bay Area, over 21% of listings now pitch adding backyard units to boost income.",
+    impact:
+      "Permanent tax breaks make new San Jose apartment projects pencil more easily, which should bring steadier new supply there than in neighboring cities. For smaller 2–4 unit owners across the Bay Area, adding a backyard unit is increasingly the clearest way to boost cash flow without buying another building.",
   },
 ];
 
