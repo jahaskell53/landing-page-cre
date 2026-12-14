@@ -656,7 +656,17 @@ async function main() {
   });
 
   await page.setContent(HTML, { waitUntil: "load" });
-  await page.evaluate(() => document.fonts.ready);
+  // Explicitly force-load InterVariable across all weights before frame 0
+  // (canvas-only pages do not trigger lazy @font-face decoding until first fillText)
+  await page.evaluate(async () => {
+    await Promise.all([
+      document.fonts.load("400 18px Inter"),
+      document.fonts.load("500 38px Inter"),
+      document.fonts.load("600 18px Inter"),
+      document.fonts.load("700 10px Inter"),
+    ]);
+    await document.fonts.ready;
+  });
 
   const ff = spawn("ffmpeg", [
     "-y",
