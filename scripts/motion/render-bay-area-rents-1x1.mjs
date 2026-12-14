@@ -12,6 +12,7 @@ const { chromium } = require("playwright");
 const args = process.argv.slice(2);
 const smoothArg = args.find((a) => a.startsWith("--smooth="));
 const SMOOTH_PASSES = smoothArg ? Math.max(0, parseInt(smoothArg.split("=")[1], 10) || 0) : 0;
+const SHOW_Q3_PEAK = !args.includes("--no-peak") && SMOOTH_PASSES < 2;
 const outArg = args.find((a) => !a.startsWith("--"));
 
 const OUT_MP4 =
@@ -165,6 +166,7 @@ const HTML = `<!DOCTYPE html>
 const MONTHS = ${JSON.stringify(MONTHS)};
 const HEADER_MONTHS = ${JSON.stringify(HEADER_MONTHS)};
 const SERIES_DATA = ${JSON.stringify(SERIES_DATA)};
+const SHOW_Q3_PEAK = ${JSON.stringify(SHOW_Q3_PEAK)};
 const MAX_M = MONTHS.length - 1; // 12 (Nov '25 = 0 -> Nov '26 = 12)
 
 // Fritsch-Carlson monotone cubic Hermite spline (matches D3 curveMonotoneX / Recharts monotone)
@@ -425,37 +427,39 @@ window.renderFrame = function(frameIdx, fps) {
     ctx.restore();
   }
 
-  // --- 3b. Subtle vertical dashed Q3 peak marker anchored to SF's Q3 crest ---
-  const sfSeries = SERIES.find(item => item.key === "SF");
-  let peakM = 9; // Aug '26 default (m=9 in Nov '25..Nov '26)
-  let peakVal = -Infinity;
-  for (let m = 7; m <= 10; m += 0.05) {
-    const v = sfSeries.sample(m);
-    if (v > peakVal) {
-      peakVal = v;
-      peakM = m;
+  // --- 3b. Subtle vertical dashed Q3 peak marker (only when curve has a real Q3 local peak) ---
+  if (SHOW_Q3_PEAK) {
+    const sfSeries = SERIES.find(item => item.key === "SF");
+    let peakM = 9; // Aug '26 default (m=9 in Nov '25..Nov '26)
+    let peakVal = -Infinity;
+    for (let m = 7; m <= 10; m += 0.05) {
+      const v = sfSeries.sample(m);
+      if (v > peakVal) {
+        peakVal = v;
+        peakM = m;
+      }
     }
-  }
-  if (currentM > peakM + 0.12) {
-    const peakX = Math.round(PLOT_LEFT + (peakM / currentM) * PLOT_W) + 0.5;
-    const markerAlpha = Math.min(1, (currentM - (peakM + 0.12)) / 0.45);
-    ctx.save();
-    ctx.globalAlpha = masterAlpha * markerAlpha;
-    ctx.beginPath();
-    ctx.setLineDash([4, 5]);
-    ctx.moveTo(peakX, PLOT_TOP);
-    ctx.lineTo(peakX, PLOT_BOTTOM);
-    ctx.strokeStyle = "#2b3444";
-    ctx.lineWidth = 1;
-    ctx.stroke();
+    if (currentM > peakM + 0.12) {
+      const peakX = Math.round(PLOT_LEFT + (peakM / currentM) * PLOT_W) + 0.5;
+      const markerAlpha = Math.min(1, (currentM - (peakM + 0.12)) / 0.45);
+      ctx.save();
+      ctx.globalAlpha = masterAlpha * markerAlpha;
+      ctx.beginPath();
+      ctx.setLineDash([4, 5]);
+      ctx.moveTo(peakX, PLOT_TOP);
+      ctx.lineTo(peakX, PLOT_BOTTOM);
+      ctx.strokeStyle = "#2b3444";
+      ctx.lineWidth = 1;
+      ctx.stroke();
 
-    ctx.setLineDash([]);
-    ctx.fillStyle = "#64748b";
-    ctx.font = "500 13px Inter";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "bottom";
-    ctx.fillText("Q3 peak", peakX, PLOT_TOP - 8);
-    ctx.restore();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#64748b";
+      ctx.font = "500 13px Inter";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      ctx.fillText("Q3 peak", peakX, PLOT_TOP - 8);
+      ctx.restore();
+    }
   }
 
   // --- 4. Draw All 4 Unbroken Continuous Curves (AL/SM/SC first, SF on top) ---
