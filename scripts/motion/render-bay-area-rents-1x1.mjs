@@ -327,11 +327,11 @@ window.renderFrame = function(frameIdx, fps) {
   ctx.font = "500 40px Inter";
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
-  ctx.fillText("Bay Area Rent Growth (YoY)", 64, 90);
+  ctx.fillText("Bay Area Rent Trends", 64, 90);
 
   ctx.fillStyle = "#8b949e";
   ctx.font = "400 18px Inter";
-  ctx.fillText("1-bedroom median asking rent, % change since Nov 2025 (5–50u apartments)", 64, 122);
+  ctx.fillText("1-bedroom median asking rent, YoY % change (5–50 unit apartments)", 64, 122);
 
   // Top-right quiet current month indicator
   const monthIdx = Math.min(MAX_M, Math.floor(currentM + 0.001));
@@ -485,7 +485,7 @@ window.renderFrame = function(frameIdx, fps) {
   ctx.font = "400 13.5px Inter";
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  ctx.fillText("Source: OpenMidmarket · Combined Crexi + Zillow pool (Nov 2025 – Nov 2026)", 64, footY);
+  ctx.fillText("Source: OpenMidmarket (Nov 2026)", 64, footY);
 
   ctx.textAlign = "right";
   ctx.fillStyle = "#94a3b8";
