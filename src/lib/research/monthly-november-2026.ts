@@ -701,6 +701,19 @@ export const UNEMPLOYMENT_SERIES: Record<CountyKey, readonly number[]> = {
 };
 
 /**
+ * LAUS monthly metro unemployment rate (%, seasonally adjusted, Jan–Oct 2026; CA EDD / BLS).
+ * CA EDD / BLS publish seasonally adjusted LAUS by metro division / MSA:
+ * SF & San Mateo share SF–San Mateo–Redwood City MD; Santa Clara tracks San Jose–Sunnyvale–Santa Clara MSA;
+ * Alameda tracks Oakland–Fremont–Berkeley MD.
+ */
+export const UNEMPLOYMENT_SA_SERIES: Record<CountyKey, readonly number[]> = {
+  sf: [4.0, 3.9, 3.8, 3.8, 3.7, 3.6, 3.6, 3.7, 3.8, 3.8],
+  sm: [4.0, 3.9, 3.8, 3.8, 3.7, 3.6, 3.6, 3.7, 3.8, 3.8],
+  sc: [4.3, 4.3, 4.1, 4.1, 4.0, 3.9, 3.9, 3.9, 4.0, 4.0],
+  al: [4.7, 4.7, 4.6, 4.5, 4.5, 4.4, 4.4, 4.4, 4.5, 4.5],
+};
+
+/**
  * CES Total Nonfarm payroll YoY % change (not seasonally adjusted, Jan–Oct 2026; CA EDD / BLS Dec 2026 release).
  * SF & San Mateo share SF–San Mateo–Redwood City MD; Santa Clara tracks San Jose–Sunnyvale–Santa Clara MSA;
  * Alameda tracks Oakland–Fremont–Berkeley MD.

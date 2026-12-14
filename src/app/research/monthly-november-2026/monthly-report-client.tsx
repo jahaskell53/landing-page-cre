@@ -29,6 +29,7 @@ import {
   TOOLTIP_MONTHS,
   TOP_HIRING_EMPLOYERS,
   TOP_WARN_LAYOFFS,
+  UNEMPLOYMENT_SA_SERIES,
   UNEMPLOYMENT_SERIES,
   VISIBLE_MONTH_INDICES,
   ZONING_ITEMS,
@@ -42,6 +43,7 @@ type RentSource = "crexi" | "zillow";
 type RentScale = "abs" | "rel";
 type SupplyMode = "inv" | "cuts";
 type EmploymentView = "unemp" | "jobs";
+type UnemploymentAdj = "sa" | "nsa";
 type EmploymentScale = "pct" | "abs";
 type PolicyTab = "ballot" | "zoning";
 
@@ -645,6 +647,7 @@ export function MonthlyReportClient() {
   const [supplyScale, setSupplyScale] = useState<RentScale>("abs");
   const [moverWindow, setMoverWindow] = useState<MoverWindow>("ytd");
   const [empView, setEmpView] = useState<EmploymentView>("unemp");
+  const [unempAdj, setUnempAdj] = useState<UnemploymentAdj>("sa");
   const [empScale, setEmpScale] = useState<EmploymentScale>("pct");
   const [policyTab, setPolicyTab] = useState<PolicyTab>("ballot");
   const [scrollPct, setScrollPct] = useState(0);
@@ -742,6 +745,7 @@ export function MonthlyReportClient() {
       : 10;
 
   const isUnempView = empView === "unemp";
+  const isUnempSa = isUnempView && unempAdj === "sa";
   const isJobCountView = empView === "jobs" && empScale === "abs";
   const fmtJobPct = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
   const fmtJobCount = (v: number) =>
@@ -751,7 +755,9 @@ export function MonthlyReportClient() {
   const employmentSeries: LineSeries[] = COUNTIES.map((c) => ({
     ...c,
     values: isUnempView
-      ? UNEMPLOYMENT_SERIES[c.key]
+      ? isUnempSa
+        ? UNEMPLOYMENT_SA_SERIES[c.key]
+        : UNEMPLOYMENT_SERIES[c.key]
       : isJobCountView
         ? JOB_GROWTH_COUNT_SERIES[c.key]
         : JOB_GROWTH_SERIES[c.key],
@@ -1318,7 +1324,9 @@ export function MonthlyReportClient() {
             <div className="flex flex-col gap-5 pb-6 sm:flex-row sm:items-center sm:justify-between">
               <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
                 {isUnempView
-                  ? "County Unemployment Rate"
+                  ? isUnempSa
+                    ? "Metro Unemployment Rate (Seasonally Adjusted)"
+                    : "County Unemployment Rate (Unadjusted)"
                   : isJobCountView
                     ? "Nonfarm Payroll Net Jobs Added (YoY)"
                     : "Nonfarm Payroll Growth (YoY)"}
@@ -1333,7 +1341,17 @@ export function MonthlyReportClient() {
                     { value: "jobs", label: "Net Jobs (YoY)" },
                   ]}
                 />
-                {!isUnempView ? (
+                {isUnempView ? (
+                  <SegmentedSwitch
+                    ariaLabel="Unemployment seasonal adjustment"
+                    value={unempAdj}
+                    onChange={setUnempAdj}
+                    options={[
+                      { value: "sa", label: "Seasonally Adj." },
+                      { value: "nsa", label: "Unadjusted" },
+                    ]}
+                  />
+                ) : (
                   <SegmentedSwitch
                     ariaLabel="Net jobs scale"
                     value={empScale}
@@ -1343,7 +1361,7 @@ export function MonthlyReportClient() {
                       { value: "abs", label: "Jobs" },
                     ]}
                   />
-                ) : null}
+                )}
               </div>
             </div>
 
@@ -1354,8 +1372,24 @@ export function MonthlyReportClient() {
               visibleIndices={EMPLOYMENT_VISIBLE_MONTH_INDICES}
               gapIndex={null}
               height={235}
-              yMinOverride={isUnempView ? 2.5 : isJobCountView ? -5000 : -0.5}
-              yMaxOverride={isUnempView ? 5.5 : isJobCountView ? 25000 : 2.5}
+              yMinOverride={
+                isUnempView
+                  ? isUnempSa
+                    ? 3.0
+                    : 2.5
+                  : isJobCountView
+                    ? -5000
+                    : -0.5
+              }
+              yMaxOverride={
+                isUnempView
+                  ? isUnempSa
+                    ? 5.0
+                    : 5.5
+                  : isJobCountView
+                    ? 25000
+                    : 2.5
+              }
               step={isJobCountView ? 5000 : 0.5}
               formatY={(v) =>
                 isUnempView
@@ -1384,7 +1418,9 @@ export function MonthlyReportClient() {
               }
               ariaLabel={
                 isUnempView
-                  ? "Monthly county unemployment rate chart across four Bay Area counties, January to October 2026"
+                  ? isUnempSa
+                    ? "Monthly seasonally adjusted metro unemployment rate chart across Bay Area areas, January to October 2026"
+                    : "Monthly unadjusted county unemployment rate chart across four Bay Area counties, January to October 2026"
                   : isJobCountView
                     ? "Monthly nonfarm payroll year-over-year net jobs added chart across Bay Area metro areas, January to October 2026"
                     : "Monthly nonfarm payroll year-over-year growth chart across Bay Area metro areas, January to October 2026"
@@ -1393,7 +1429,9 @@ export function MonthlyReportClient() {
 
             <p className="mt-5 text-xs text-gray-400 dark:text-gray-500">
               {isUnempView
-                ? "LAUS monthly unemployment rate (not seasonally adjusted, Jan–Oct 2026 · Nov county print releases Dec 18). Source: CA EDD / BLS."
+                ? isUnempSa
+                  ? "LAUS monthly unemployment rate (seasonally adjusted, Jan–Oct 2026). CA EDD / BLS publish seasonally adjusted LAUS by metro area: SF & San Mateo share SF–San Mateo–Redwood City MD; Santa Clara tracks San Jose–Sunnyvale–Santa Clara MSA; Alameda tracks Oakland–Fremont–Berkeley MD."
+                  : "LAUS monthly county unemployment rate (not seasonally adjusted, Jan–Oct 2026 · Nov county print releases Dec 18). Source: CA EDD / BLS."
                 : "CES Total Nonfarm payroll YoY change (not seasonally adjusted, Jan–Oct 2026). SF & San Mateo share SF–San Mateo–Redwood City MD; Alameda tracks Oakland–Fremont–Berkeley MD; Santa Clara tracks San Jose–Sunnyvale–Santa Clara MSA. Source: CA EDD / BLS."}
             </p>
             <div className="mt-5 border-t border-gray-200/70 pt-5 dark:border-gray-800">
