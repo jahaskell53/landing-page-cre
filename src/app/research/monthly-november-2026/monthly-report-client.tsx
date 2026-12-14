@@ -17,6 +17,7 @@ import {
   CREXI_VOLUME_SERIES,
   ECONOMY_SIGNALS,
   EMPLOYMENT_MONTHS,
+  EMPLOYMENT_TAKEAWAYS,
   EMPLOYMENT_TOOLTIP_MONTHS,
   EMPLOYMENT_VISIBLE_MONTH_INDICES,
   INVENTORY_SERIES,
@@ -2059,6 +2060,21 @@ export function MonthlyReportClient() {
                 ? "LAUS monthly unemployment rate (not seasonally adjusted, Jan–Oct 2026 · Nov county print releases Dec 18). Source: CA EDD / BLS."
                 : "CES Total Nonfarm payroll YoY change (not seasonally adjusted, Jan–Oct 2026). SF & San Mateo share SF–San Mateo–Redwood City MD; Alameda tracks Oakland–Fremont–Berkeley MD; Santa Clara tracks San Jose–Sunnyvale–Santa Clara MSA. Source: CA EDD / BLS."}
             </p>
+            <div className="mt-5 border-t border-gray-200/70 pt-5 dark:border-gray-800">
+              <p className="text-xs font-semibold tracking-[0.12em] text-gray-500 uppercase dark:text-gray-400">
+                Key takeaways
+              </p>
+              <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                {EMPLOYMENT_TAKEAWAYS.map((item) => (
+                  <li key={item.lead}>
+                    <span className="font-medium text-gray-900 dark:text-gray-100">
+                      {item.lead}
+                    </span>{" "}
+                    {item.body}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

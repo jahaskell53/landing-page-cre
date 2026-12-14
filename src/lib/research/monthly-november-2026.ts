@@ -1036,6 +1036,21 @@ export const JOB_GROWTH_COUNT_SERIES: Record<CountyKey, readonly number[]> = {
   al: [3600, 4000, 3700, 300, 700, 900, -3100, 800, 700, 5500],
 };
 
+export const EMPLOYMENT_TAKEAWAYS = [
+  {
+    lead: "AI and South Bay hiring carry Bay Area job growth.",
+    body: "Santa Clara (+23,700, +2.0% YoY) and SF–San Mateo (+13,200, +1.2%) accelerated through October on major AI, hardware, and robotics office expansions.",
+  },
+  {
+    lead: "Narrow hiring drives a split rental market.",
+    body: "Growth is concentrated in specialized AI and healthcare roles while legacy firms trim headcount via WARN notices—lifting high-end demand without expanding the renter pool for $4,000+ SF 1BRs.",
+  },
+  {
+    lead: "Alameda relies on commuter spillover rather than local hiring.",
+    body: "After near-flat summer payrolls, East Bay net job growth remains modest at +0.5% (+5,500), keeping Oakland and Berkeley absorption tied to renters priced out of SF and the Peninsula.",
+  },
+] as const;
+
 export type EmployerLogoId =
   | "nvidia"
   | "anthropic"
