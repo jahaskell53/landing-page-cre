@@ -11,13 +11,20 @@ const { chromium } = require("playwright");
 
 const args = process.argv.slice(2);
 const smoothArg = args.find((a) => a.startsWith("--smooth="));
-const SMOOTH_PASSES = smoothArg ? Math.max(0, parseInt(smoothArg.split("=")[1], 10) || 0) : 0;
+const SMOOTH_PASSES = smoothArg ? Math.max(0, parseInt(smoothArg.split("=")[1], 10) || 0) : 2;
 const SHOW_Q3_PEAK = !args.includes("--no-peak") && SMOOTH_PASSES < 2;
+const IS_4K = args.includes("--4k");
+const OUT_SIZE = IS_4K ? 2160 : 1080;
+const CRF = IS_4K ? "10" : "15";
+const PRESET = IS_4K ? "slow" : "medium";
 const outArg = args.find((a) => !a.startsWith("--"));
 
 const OUT_MP4 =
   outArg ||
-  path.resolve(__dirname, "openmidmarket-bay-area-rents-yoy-1x1.mp4");
+  path.resolve(
+    __dirname,
+    IS_4K ? "openmidmarket-bay-area-rents-yoy-4k-1x1.mp4" : "openmidmarket-bay-area-rents-yoy-1x1.mp4"
+  );
 
 // Find OpenMidmarket's bundled InterVariable woff2 in landing/.next
 function findInterFont() {
@@ -565,16 +572,20 @@ window.renderFrame = function(frameIdx, fps) {
   ctx.restore();
 };
 
+const OUT_SIZE = ${OUT_SIZE};
 const outCanvas = document.createElement("canvas");
-outCanvas.width = 1080;
-outCanvas.height = 1080;
+outCanvas.width = OUT_SIZE;
+outCanvas.height = OUT_SIZE;
 const outCtx = outCanvas.getContext("2d");
 outCtx.imageSmoothingEnabled = true;
 outCtx.imageSmoothingQuality = "high";
 
 window.renderFramePngBase64 = function(frameIdx, fps) {
   window.renderFrame(frameIdx, fps);
-  outCtx.drawImage(canvas, 0, 0, 1080, 1080);
+  if (OUT_SIZE === 2160) {
+    return canvas.toDataURL("image/png").slice(22);
+  }
+  outCtx.drawImage(canvas, 0, 0, OUT_SIZE, OUT_SIZE);
   return outCanvas.toDataURL("image/png").slice(22);
 };
 </script>
@@ -614,12 +625,14 @@ async function main() {
     "-",
     "-c:v",
     "libx264",
+    "-profile:v",
+    "high",
     "-pix_fmt",
     "yuv420p",
     "-crf",
-    "15",
+    CRF,
     "-preset",
-    "medium",
+    PRESET,
     "-movflags",
     "+faststart",
     OUT_MP4,
