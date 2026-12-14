@@ -325,10 +325,10 @@ function resolveLabelPositions(currentM, snap = false) {
   return out;
 }
 
-// Faster, snappier pacing: 8.6s active unfold (~0.72s/mo) + 3.6s hold + 0.8s fade = 13.0s total
-const TOTAL_SEC = 13.0;
-const UNFOLD_END = 8.6;
-const FADE_START = 12.2;
+// Balanced editorial pacing: 11.0s active unfold (~0.92s/mo) + 4.0s hold + 1.0s fade = 16.0s total
+const TOTAL_SEC = 16.0;
+const UNFOLD_END = 11.0;
+const FADE_START = 15.0;
 
 function timeToMonth(t) {
   if (t >= UNFOLD_END) return MAX_M;
@@ -641,7 +641,7 @@ window.renderFramePngBase64 = function(frameIdx, fps) {
 
 async function main() {
   const fps = 60;
-  const totalFrames = Math.round(13.0 * fps); // 780 frames
+  const totalFrames = Math.round(16.0 * fps); // 960 frames
 
   const browser = await chromium.launch({
     executablePath:
