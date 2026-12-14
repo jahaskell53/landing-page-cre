@@ -13,780 +13,1335 @@ import { RESEARCH_HUB_PATH } from "@/lib/research/bay-area-report";
 import { canonicalUrl, ORGANIZATION_NAME } from "@/lib/seo";
 
 export const MONTHLY_NOV_2026_PATH = "/research/monthly-november-2026";
-export const MONTHLY_NOV_2026_TITLE = "OpenMidmarket Monthly: Bay Area Mid-Market Multifamily Intelligence — November 2026";
-export const MONTHLY_NOV_2026_SHORT_TITLE = "Bay Area Mid-Market Multifamily Intelligence — November 2026";
+export const MONTHLY_NOV_2026_TITLE =
+  "OpenMidmarket Monthly: Bay Area Mid-Market Multifamily Intelligence — November 2026";
+export const MONTHLY_NOV_2026_SHORT_TITLE =
+  "Bay Area Mid-Market Multifamily Intelligence — November 2026";
 export const MONTHLY_NOV_2026_DESCRIPTION =
-    "November 2026 Bay Area mid-market multifamily report covering rents, supply, cap rates, GRM, active price cuts, commercial loan terms, job growth, and 2027 ballot/zoning deadlines across San Francisco, San Mateo, Santa Clara, and Alameda counties.";
+  "November 2026 Bay Area mid-market multifamily report covering rents, supply, cap rates, GRM, active price cuts, commercial loan terms, job growth, and 2027 ballot/zoning deadlines across San Francisco, San Mateo, Santa Clara, and Alameda counties.";
 
 export type CountyKey = "sf" | "sm" | "sc" | "al";
 
 export type CountyMeta = {
-    key: CountyKey;
-    name: string;
-    lightColor: string;
-    darkColor: string;
+  key: CountyKey;
+  name: string;
+  lightColor: string;
+  darkColor: string;
 };
 
-export const MONTHS = ["Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"] as const;
+export const MONTHS = [
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+] as const;
 export const TOOLTIP_MONTHS = [
-    "Feb 2026",
-    "Mar 2026",
-    "Apr 2026",
-    "May 2026",
-    "Jun 2026",
-    "Jul 2026",
-    "Aug 2026",
-    "Sep 2026",
-    "Oct 2026",
-    "Nov 2026",
+  "Feb 2026",
+  "Mar 2026",
+  "Apr 2026",
+  "May 2026",
+  "Jun 2026",
+  "Jul 2026",
+  "Aug 2026",
+  "Sep 2026",
+  "Oct 2026",
+  "Nov 2026",
 ] as const;
 export const VISIBLE_MONTH_INDICES = new Set([0, 2, 4, 6, 8, 9]);
 
-export const CREXI_MONTHS = ["Nov ’25", "Dec", "Jan ’26", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"] as const;
+export const CREXI_MONTHS = [
+  "Nov ’25",
+  "Dec",
+  "Jan ’26",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+] as const;
 export const CREXI_TOOLTIP_MONTHS = [
-    "Nov 2025",
-    "Dec 2025",
-    "Jan 2026",
-    "Feb 2026",
-    "Mar 2026",
-    "Apr 2026",
-    "May 2026",
-    "Jun 2026",
-    "Jul 2026",
-    "Aug 2026",
-    "Sep 2026",
-    "Oct 2026",
-    "Nov 2026",
+  "Nov 2025",
+  "Dec 2025",
+  "Jan 2026",
+  "Feb 2026",
+  "Mar 2026",
+  "Apr 2026",
+  "May 2026",
+  "Jun 2026",
+  "Jul 2026",
+  "Aug 2026",
+  "Sep 2026",
+  "Oct 2026",
+  "Nov 2026",
 ] as const;
 export const CREXI_VISIBLE_MONTH_INDICES = new Set([0, 2, 4, 6, 8, 10, 12]);
 
 export const COUNTIES: readonly CountyMeta[] = [
-    { key: "sf", name: "San Francisco", lightColor: "#0f1f4b", darkColor: "#60a5fa" },
-    { key: "sm", name: "San Mateo", lightColor: "#0284c7", darkColor: "#38bdf8" },
-    { key: "sc", name: "Santa Clara", lightColor: "#0d9488", darkColor: "#2dd4bf" },
-    { key: "al", name: "Alameda", lightColor: "#d97706", darkColor: "#fbbf24" },
+  {
+    key: "sf",
+    name: "San Francisco",
+    lightColor: "#0f1f4b",
+    darkColor: "#60a5fa",
+  },
+  { key: "sm", name: "San Mateo", lightColor: "#0284c7", darkColor: "#38bdf8" },
+  {
+    key: "sc",
+    name: "Santa Clara",
+    lightColor: "#0d9488",
+    darkColor: "#2dd4bf",
+  },
+  { key: "al", name: "Alameda", lightColor: "#d97706", darkColor: "#fbbf24" },
 ];
 
 export const HERO_KPIS = [
-    { label: "1BR Asking Rent", value: "$2,600", accent: false },
-    { label: "2BR Asking Rent", value: "$3,200", accent: false },
-    { label: "Cap Rate", value: "5.5%", accent: true },
-    { label: "Net Jobs Added", value: "+44,000", accent: false },
+  { label: "1BR Asking Rent", value: "$2,600", accent: false },
+  { label: "2BR Asking Rent", value: "$3,200", accent: false },
+  { label: "Cap Rate", value: "5.5%", accent: true },
+  { label: "Net Jobs Added", value: "+44,000", accent: false },
 ] as const;
 
 export const CREXI_RENT_YOY: Record<1 | 2, string> = {
-    1: "Crexi 2–50u YoY (Nov ’25–Nov ’26): SF +26.9% · San Mateo +8.1% · Santa Clara +7.0% · Alameda +5.3%",
-    2: "Crexi 2–50u YoY (Nov ’25–Nov ’26): SF +29.4% · San Mateo +14.6% · Santa Clara +1.6% · Alameda +4.3%",
+  1: "Crexi 2–50u YoY (Nov ’25–Nov ’26): SF +26.9% · San Mateo +8.1% · Santa Clara +7.0% · Alameda +5.3%",
+  2: "Crexi 2–50u YoY (Nov ’25–Nov ’26): SF +29.4% · San Mateo +14.6% · Santa Clara +1.6% · Alameda +4.3%",
 };
 
 export const BRIEF_SHIFTS = [
-    {
-        title: "SF rents hit a wall",
-        body: "San Francisco 1-bedroom asking rents stalled near $4,200 in November, and 32% of listings on the market over a week cut price. After a big jump this year, renters are pushing back—asking too much now just leaves apartments sitting empty longer.",
-        href: "#rents",
-        linkLabel: "See rent trends →",
-    },
-    {
-        title: "Fewer rentals on the market outside SF",
-        body: "Weekly 1-bedroom apartment listings fell 13%–24% since March across San Mateo, Santa Clara, and Alameda as renters priced out of SF moved there and local hiring stayed steady. With fewer open units to choose from, landlords outside SF can hold their ground on renewal rents.",
-        href: "#supply",
-        linkLabel: "See available units →",
-    },
-    {
-        title: "Alameda is the only county above debt cost",
-        body: "Alameda buildings sold at a 6.8% cap rate, beating the 6.45% loan rate, while SF, San Mateo, and Santa Clara all sold below it. Outside Alameda, buyers have to put 40%–50% down and bet on future rent growth just to make the math work.",
-        href: "#cap-rates",
-        linkLabel: "See cap rates →",
-    },
-    {
-        title: "East Bay transfer taxes rise January 1",
-        body: "Berkeley Measures W and X and Oakland Measure FF take effect January 1, raising transfer taxes and tightening rent rules. Higher selling costs and stricter rent limits mean East Bay sellers have a reason to close before year-end, and buyers will likely offer less in 2027.",
-        href: "#policy",
-        linkLabel: "See East Bay rules →",
-    },
-    {
-        title: "Peninsula rent control failed",
-        body: "Redwood City voters rejected Measure E with 53.7% voting No, keeping the Peninsula under California’s statewide rent cap. That avoids strict local rent limits and big tenant buyout rules, making the Peninsula more predictable for owners than the East Bay.",
-        href: "#redwood-city-measure-e",
-        linkLabel: "See Measure E →",
-    },
+  {
+    title: "SF rents hit a wall",
+    body: "San Francisco 1-bedroom asking rents stalled near $4,200 in November, and 32% of listings on the market over a week cut price. After a big jump this year, renters are pushing back—asking too much now just leaves apartments sitting empty longer.",
+    href: "#rents",
+    linkLabel: "See rent trends →",
+  },
+  {
+    title: "Fewer rentals on the market outside SF",
+    body: "Weekly 1-bedroom apartment listings fell 13%–24% since March across San Mateo, Santa Clara, and Alameda as renters priced out of SF moved there and local hiring stayed steady. With fewer open units to choose from, landlords outside SF can hold their ground on renewal rents.",
+    href: "#supply",
+    linkLabel: "See available units →",
+  },
+  {
+    title: "Alameda is the only county above debt cost",
+    body: "Alameda buildings sold at a 6.8% cap rate, beating the 6.45% loan rate, while SF, San Mateo, and Santa Clara all sold below it. Outside Alameda, buyers have to put 40%–50% down and bet on future rent growth just to make the math work.",
+    href: "#cap-rates",
+    linkLabel: "See cap rates →",
+  },
+  {
+    title: "East Bay transfer taxes rise January 1",
+    body: "Berkeley Measures W and X and Oakland Measure FF take effect January 1, raising transfer taxes and tightening rent rules. Higher selling costs and stricter rent limits mean East Bay sellers have a reason to close before year-end, and buyers will likely offer less in 2027.",
+    href: "#policy",
+    linkLabel: "See East Bay rules →",
+  },
+  {
+    title: "Peninsula rent control failed",
+    body: "Redwood City voters rejected Measure E with 53.7% voting No, keeping the Peninsula under California’s statewide rent cap. That avoids strict local rent limits and big tenant buyout rules, making the Peninsula more predictable for owners than the East Bay.",
+    href: "#redwood-city-measure-e",
+    linkLabel: "See Measure E →",
+  },
 ] as const;
 
-export const RENT_SERIES: Record<1 | 2, Record<CountyKey, readonly (number | null)[]>> = {
-    1: {
-        sf: [3295, 3350, 3500, 3650, 3795, 3995, 4100, null, 4200, 4195],
-        sm: [2550, 2595, 2650, 2650, 2695, 2750, 2775, null, 2795, 2800],
-        sc: [2375, 2395, 2395, 2400, 2425, 2500, 2500, null, 2595, 2525],
-        al: [1995, 2000, 2000, 2050, 2095, 2095, 2118, null, 2150, 2150],
-    },
-    2: {
-        sf: [4900, 4950, 4995, 5000, 5369, 5500, 6100, null, 6000, 5995],
-        sm: [3500, 3500, 3500, 3545, 3650, 3682, 3850, null, 3850, 3800],
-        sc: [2950, 2995, 2999, 3075, 3000, 3100, 3200, null, 3200, 3205],
-        al: [2500, 2550, 2550, 2595, 2595, 2600, 2600, null, 2600, 2650],
-    },
+export const RENT_SERIES: Record<
+  1 | 2,
+  Record<CountyKey, readonly (number | null)[]>
+> = {
+  1: {
+    sf: [3295, 3350, 3500, 3650, 3795, 3995, 4100, null, 4200, 4195],
+    sm: [2550, 2595, 2650, 2650, 2695, 2750, 2775, null, 2795, 2800],
+    sc: [2375, 2395, 2395, 2400, 2425, 2500, 2500, null, 2595, 2525],
+    al: [1995, 2000, 2000, 2050, 2095, 2095, 2118, null, 2150, 2150],
+  },
+  2: {
+    sf: [4900, 4950, 4995, 5000, 5369, 5500, 6100, null, 6000, 5995],
+    sm: [3500, 3500, 3500, 3545, 3650, 3682, 3850, null, 3850, 3800],
+    sc: [2950, 2995, 2999, 3075, 3000, 3100, 3200, null, 3200, 3205],
+    al: [2500, 2550, 2550, 2595, 2595, 2600, 2600, null, 2600, 2650],
+  },
 };
 
 export type RentUnitTier = "2_4" | "5_50" | "50_plus";
 
-export const CREXI_RENT_SERIES: Record<RentUnitTier, Record<1 | 2, Record<CountyKey, readonly (number | null)[]>>> = {
-    "2_4": {
-        1: {
-            sf: [2995, 3495, 3595, 3195, 3100, 3498, 4050, 3280, 3598, 4150, 4072, 3575, 4150],
-            sm: [2990, 2395, 2250, 2675, 3180, 2195, 2700, 2495, 2700, 2950, 3475, 2950, 3100],
-            sc: [2400, 2298, 2435, 2350, 2595, 2598, 2350, 2345, 2498, 2572, 2098, 2390, 2260],
-            al: [1946, 1895, 2030, 2250, 1900, 2000, 2025, 2295, 2150, 1950, 2000, 1875, 2349],
-        },
-        2: {
-            sf: [3712, 4150, 4150, 4500, 4000, 4295, 4545, 4075, 5345, 5750, 4472, 5495, 5500],
-            sm: [3150, 3522, 3200, 3599, 3595, 3175, 3100, 3800, 3572, 3595, 3475, 3674, 3200],
-            sc: [2810, 2550, 2695, 2750, 2872, 2650, 2695, 2690, 2780, 2895, 2850, 2695, 2698],
-            al: [2288, 2495, 2300, 2450, 2475, 2450, 2700, 2600, 2495, 2398, 2495, 2395, 2495],
-        },
-    },
-    "5_50": {
-        1: {
-            sf: [3192, 3095, 3248, 3095, 3495, 3625, 3595, 3595, 3995, 4100, 4172, 4095, 4000],
-            sm: [2495, 2450, 2395, 2422, 2498, 2525, 2495, 2625, 2695, 2750, 2665, 2700, 2695],
-            sc: [2150, 2250, 2172, 2192, 2200, 2275, 2185, 2295, 2300, 2350, 2300, 2295, 2335],
-            al: [1895, 1895, 1995, 1925, 1950, 1900, 1995, 1995, 1995, 1995, 1950, 1999, 1995],
-        },
-        2: {
-            sf: [4250, 4200, 4222, 4295, 4298, 4597, 4600, 4695, 5272, 5395, 5822, 5695, 5498],
-            sm: [3025, 3200, 3198, 3225, 3250, 3072, 3372, 3395, 3400, 3448, 3872, 3298, 3468],
-            sc: [2712, 2795, 2850, 2750, 2889, 2872, 2895, 2795, 2872, 2995, 3075, 2995, 3250],
-            al: [2450, 2475, 2400, 2495, 2650, 2498, 2495, 2750, 2595, 2600, 2595, 2600, 2500],
-        },
-    },
-    "50_plus": {
-        1: {
-            sf: [4481, 4396, 4558, 4383, 4615, 4730, 4541, 4597, 5055, 5230, 4997, 4978, 5006],
-            sm: [2990, 3119, 3220, 3270, 3337, 3339, 3384, 3433, 3452, 3474, 3499, 3504, 3446],
-            sc: [2850, 2830, 3199, 3596, 3065, 3102, 3136, 3330, 3425, 3299, 3268, 3236, 3288],
-            al: [2342, 2254, 2274, 2289, 2290, 2404, 2414, 2562, 2550, 2457, 2589, 2534, 2574],
-        },
-        2: {
-            sf: [4564, 5610, 5804, 6032, 6598, 5900, 6495, 6588, 7205, 7256, 7117, 6591, 6831],
-            sm: [3698, 3885, 4254, 3994, 4060, 3850, 4224, 4114, 4500, 4500, 5105, 4320, 4584],
-            sc: [3362, 3394, 3706, 3858, 3674, 3736, 3800, 4093, 3934, 3906, 3929, 3826, 3879],
-            al: [2923, 2977, 2766, 2822, 3033, 2970, 3199, 3090, 3183, 3082, 3200, 3251, 3136],
-        },
-    },
-};
-
-export const CREXI_VOLUME_SERIES: Record<RentUnitTier, Record<1 | 2, Record<CountyKey, readonly number[]>>> = {
-    "2_4": {
-        1: {
-            sf: [9, 11, 8, 10, 11, 6, 9, 15, 10, 9, 12, 14, 6],
-            sm: [1, 3, 3, 2, 1, 3, 5, 3, 4, 3, 2, 3, 4],
-            sc: [7, 7, 10, 6, 5, 4, 4, 8, 10, 12, 4, 10, 6],
-            al: [22, 11, 18, 10, 17, 11, 12, 22, 16, 13, 17, 11, 9],
-        },
-        2: {
-            sf: [12, 6, 5, 7, 11, 7, 14, 4, 8, 9, 8, 13, 3],
-            sm: [8, 6, 9, 5, 3, 2, 6, 3, 4, 9, 4, 4, 3],
-            sc: [42, 23, 38, 20, 24, 17, 29, 34, 36, 25, 27, 27, 18],
-            al: [26, 23, 35, 25, 24, 16, 19, 33, 17, 18, 14, 19, 25],
-        },
-    },
-    "5_50": {
-        1: {
-            sf: [98, 105, 88, 57, 77, 84, 60, 85, 100, 77, 94, 115, 78],
-            sm: [53, 34, 41, 34, 42, 40, 49, 58, 46, 43, 44, 39, 43],
-            sc: [81, 49, 68, 44, 54, 57, 52, 91, 68, 79, 67, 74, 46],
-            al: [186, 135, 127, 127, 137, 105, 110, 182, 178, 156, 133, 133, 92],
-        },
-        2: {
-            sf: [49, 29, 38, 31, 32, 32, 35, 33, 36, 30, 38, 47, 42],
-            sm: [41, 19, 22, 20, 18, 24, 26, 27, 41, 26, 20, 22, 16],
-            sc: [52, 27, 49, 37, 39, 32, 43, 65, 66, 51, 38, 39, 28],
-            al: [114, 99, 97, 89, 108, 76, 113, 167, 134, 100, 81, 83, 73],
-        },
-    },
-    "50_plus": {
-        1: {
-            sf: [36, 36, 24, 29, 43, 34, 48, 48, 59, 72, 47, 74, 56],
-            sm: [95, 81, 111, 86, 68, 85, 87, 71, 85, 90, 74, 83, 90],
-            sc: [176, 148, 259, 226, 191, 170, 172, 195, 220, 173, 194, 216, 228],
-            al: [214, 121, 155, 137, 149, 146, 125, 133, 155, 128, 108, 152, 140],
-        },
-        2: {
-            sf: [38, 28, 25, 17, 16, 25, 35, 26, 34, 38, 31, 29, 31],
-            sm: [79, 47, 66, 63, 60, 67, 80, 76, 45, 55, 43, 63, 63],
-            sc: [152, 105, 204, 167, 108, 147, 134, 185, 151, 139, 140, 191, 189],
-            al: [175, 105, 142, 86, 91, 106, 87, 110, 125, 107, 86, 114, 118],
-        },
-    },
-};
-
-export const NON_REIT_INVENTORY_SERIES: Record<1 | 2, Record<CountyKey, readonly (number | null)[]>> = {
+export const CREXI_RENT_SERIES: Record<
+  RentUnitTier,
+  Record<1 | 2, Record<CountyKey, readonly (number | null)[]>>
+> = {
+  "2_4": {
     1: {
-        sf: [250, 250, 227, 193, 219, 231, 238, null, 271, 278],
-        sm: [189, 171, 149, 154, 142, 138, 135, null, 121, 137],
-        sc: [365, 334, 333, 335, 295, 270, 249, null, 258, 267],
-        al: [576, 589, 566, 545, 518, 526, 525, null, 418, 426],
+      sf: [
+        2995, 3495, 3595, 3195, 3100, 3498, 4050, 3280, 3598, 4150, 4072, 3575,
+        4150,
+      ],
+      sm: [
+        2990, 2395, 2250, 2675, 3180, 2195, 2700, 2495, 2700, 2950, 3475, 2950,
+        3100,
+      ],
+      sc: [
+        2400, 2298, 2435, 2350, 2595, 2598, 2350, 2345, 2498, 2572, 2098, 2390,
+        2260,
+      ],
+      al: [
+        1946, 1895, 2030, 2250, 1900, 2000, 2025, 2295, 2150, 1950, 2000, 1875,
+        2349,
+      ],
     },
     2: {
-        sf: [183, 182, 169, 163, 162, 162, 169, null, 239, 245],
-        sm: [145, 159, 131, 115, 111, 128, 125, null, 160, 161],
-        sc: [402, 389, 370, 402, 399, 369, 340, null, 321, 326],
-        al: [709, 654, 648, 660, 671, 648, 582, null, 505, 519],
+      sf: [
+        3712, 4150, 4150, 4500, 4000, 4295, 4545, 4075, 5345, 5750, 4472, 5495,
+        5500,
+      ],
+      sm: [
+        3150, 3522, 3200, 3599, 3595, 3175, 3100, 3800, 3572, 3595, 3475, 3674,
+        3200,
+      ],
+      sc: [
+        2810, 2550, 2695, 2750, 2872, 2650, 2695, 2690, 2780, 2895, 2850, 2695,
+        2698,
+      ],
+      al: [
+        2288, 2495, 2300, 2450, 2475, 2450, 2700, 2600, 2495, 2398, 2495, 2395,
+        2495,
+      ],
     },
-};
-
-export const INVENTORY_SERIES: Record<1 | 2, Record<CountyKey, readonly (number | null)[]>> = {
+  },
+  "5_50": {
     1: {
-        sf: [null, 659, 637, 587, 601, 646, 698, null, 858, 899],
-        sm: [null, 729, 669, 679, 598, 523, 556, null, 652, 636],
-        sc: [null, 2485, 2392, 2224, 1740, 1707, 1851, null, 2054, 2076],
-        al: [null, 2256, 2135, 1985, 1814, 1829, 1790, null, 1765, 1708],
+      sf: [
+        3192, 3095, 3248, 3095, 3495, 3625, 3595, 3595, 3995, 4100, 4172, 4095,
+        4000,
+      ],
+      sm: [
+        2495, 2450, 2395, 2422, 2498, 2525, 2495, 2625, 2695, 2750, 2665, 2700,
+        2695,
+      ],
+      sc: [
+        2150, 2250, 2172, 2192, 2200, 2275, 2185, 2295, 2300, 2350, 2300, 2295,
+        2335,
+      ],
+      al: [
+        1895, 1895, 1995, 1925, 1950, 1900, 1995, 1995, 1995, 1995, 1950, 1999,
+        1995,
+      ],
     },
     2: {
-        sf: [null, 427, 409, 394, 396, 426, 542, null, 692, 724],
-        sm: [null, 513, 445, 439, 414, 413, 458, null, 601, 539],
-        sc: [null, 2190, 2076, 1937, 1687, 1796, 2000, null, 2220, 2150],
-        al: [null, 2144, 2068, 2079, 1988, 1920, 1873, null, 1865, 1852],
+      sf: [
+        4250, 4200, 4222, 4295, 4298, 4597, 4600, 4695, 5272, 5395, 5822, 5695,
+        5498,
+      ],
+      sm: [
+        3025, 3200, 3198, 3225, 3250, 3072, 3372, 3395, 3400, 3448, 3872, 3298,
+        3468,
+      ],
+      sc: [
+        2712, 2795, 2850, 2750, 2889, 2872, 2895, 2795, 2872, 2995, 3075, 2995,
+        3250,
+      ],
+      al: [
+        2450, 2475, 2400, 2495, 2650, 2498, 2495, 2750, 2595, 2600, 2595, 2600,
+        2500,
+      ],
     },
+  },
+  "50_plus": {
+    1: {
+      sf: [
+        4481, 4396, 4558, 4383, 4615, 4730, 4541, 4597, 5055, 5230, 4997, 4978,
+        5006,
+      ],
+      sm: [
+        2990, 3119, 3220, 3270, 3337, 3339, 3384, 3433, 3452, 3474, 3499, 3504,
+        3446,
+      ],
+      sc: [
+        2850, 2830, 3199, 3596, 3065, 3102, 3136, 3330, 3425, 3299, 3268, 3236,
+        3288,
+      ],
+      al: [
+        2342, 2254, 2274, 2289, 2290, 2404, 2414, 2562, 2550, 2457, 2589, 2534,
+        2574,
+      ],
+    },
+    2: {
+      sf: [
+        4564, 5610, 5804, 6032, 6598, 5900, 6495, 6588, 7205, 7256, 7117, 6591,
+        6831,
+      ],
+      sm: [
+        3698, 3885, 4254, 3994, 4060, 3850, 4224, 4114, 4500, 4500, 5105, 4320,
+        4584,
+      ],
+      sc: [
+        3362, 3394, 3706, 3858, 3674, 3736, 3800, 4093, 3934, 3906, 3929, 3826,
+        3879,
+      ],
+      al: [
+        2923, 2977, 2766, 2822, 3033, 2970, 3199, 3090, 3183, 3082, 3200, 3251,
+        3136,
+      ],
+    },
+  },
+};
+
+export const CREXI_VOLUME_SERIES: Record<
+  RentUnitTier,
+  Record<1 | 2, Record<CountyKey, readonly number[]>>
+> = {
+  "2_4": {
+    1: {
+      sf: [9, 11, 8, 10, 11, 6, 9, 15, 10, 9, 12, 14, 6],
+      sm: [1, 3, 3, 2, 1, 3, 5, 3, 4, 3, 2, 3, 4],
+      sc: [7, 7, 10, 6, 5, 4, 4, 8, 10, 12, 4, 10, 6],
+      al: [22, 11, 18, 10, 17, 11, 12, 22, 16, 13, 17, 11, 9],
+    },
+    2: {
+      sf: [12, 6, 5, 7, 11, 7, 14, 4, 8, 9, 8, 13, 3],
+      sm: [8, 6, 9, 5, 3, 2, 6, 3, 4, 9, 4, 4, 3],
+      sc: [42, 23, 38, 20, 24, 17, 29, 34, 36, 25, 27, 27, 18],
+      al: [26, 23, 35, 25, 24, 16, 19, 33, 17, 18, 14, 19, 25],
+    },
+  },
+  "5_50": {
+    1: {
+      sf: [98, 105, 88, 57, 77, 84, 60, 85, 100, 77, 94, 115, 78],
+      sm: [53, 34, 41, 34, 42, 40, 49, 58, 46, 43, 44, 39, 43],
+      sc: [81, 49, 68, 44, 54, 57, 52, 91, 68, 79, 67, 74, 46],
+      al: [186, 135, 127, 127, 137, 105, 110, 182, 178, 156, 133, 133, 92],
+    },
+    2: {
+      sf: [49, 29, 38, 31, 32, 32, 35, 33, 36, 30, 38, 47, 42],
+      sm: [41, 19, 22, 20, 18, 24, 26, 27, 41, 26, 20, 22, 16],
+      sc: [52, 27, 49, 37, 39, 32, 43, 65, 66, 51, 38, 39, 28],
+      al: [114, 99, 97, 89, 108, 76, 113, 167, 134, 100, 81, 83, 73],
+    },
+  },
+  "50_plus": {
+    1: {
+      sf: [36, 36, 24, 29, 43, 34, 48, 48, 59, 72, 47, 74, 56],
+      sm: [95, 81, 111, 86, 68, 85, 87, 71, 85, 90, 74, 83, 90],
+      sc: [176, 148, 259, 226, 191, 170, 172, 195, 220, 173, 194, 216, 228],
+      al: [214, 121, 155, 137, 149, 146, 125, 133, 155, 128, 108, 152, 140],
+    },
+    2: {
+      sf: [38, 28, 25, 17, 16, 25, 35, 26, 34, 38, 31, 29, 31],
+      sm: [79, 47, 66, 63, 60, 67, 80, 76, 45, 55, 43, 63, 63],
+      sc: [152, 105, 204, 167, 108, 147, 134, 185, 151, 139, 140, 191, 189],
+      al: [175, 105, 142, 86, 91, 106, 87, 110, 125, 107, 86, 114, 118],
+    },
+  },
+};
+
+export const NON_REIT_INVENTORY_SERIES: Record<
+  1 | 2,
+  Record<CountyKey, readonly (number | null)[]>
+> = {
+  1: {
+    sf: [250, 250, 227, 193, 219, 231, 238, null, 271, 278],
+    sm: [189, 171, 149, 154, 142, 138, 135, null, 121, 137],
+    sc: [365, 334, 333, 335, 295, 270, 249, null, 258, 267],
+    al: [576, 589, 566, 545, 518, 526, 525, null, 418, 426],
+  },
+  2: {
+    sf: [183, 182, 169, 163, 162, 162, 169, null, 239, 245],
+    sm: [145, 159, 131, 115, 111, 128, 125, null, 160, 161],
+    sc: [402, 389, 370, 402, 399, 369, 340, null, 321, 326],
+    al: [709, 654, 648, 660, 671, 648, 582, null, 505, 519],
+  },
+};
+
+export const INVENTORY_SERIES: Record<
+  1 | 2,
+  Record<CountyKey, readonly (number | null)[]>
+> = {
+  1: {
+    sf: [null, 659, 637, 587, 601, 646, 698, null, 858, 899],
+    sm: [null, 729, 669, 679, 598, 523, 556, null, 652, 636],
+    sc: [null, 2485, 2392, 2224, 1740, 1707, 1851, null, 2054, 2076],
+    al: [null, 2256, 2135, 1985, 1814, 1829, 1790, null, 1765, 1708],
+  },
+  2: {
+    sf: [null, 427, 409, 394, 396, 426, 542, null, 692, 724],
+    sm: [null, 513, 445, 439, 414, 413, 458, null, 601, 539],
+    sc: [null, 2190, 2076, 1937, 1687, 1796, 2000, null, 2220, 2150],
+    al: [null, 2144, 2068, 2079, 1988, 1920, 1873, null, 1865, 1852],
+  },
 };
 
 export const RENT_CUTS_SERIES: Record<CountyKey, readonly (number | null)[]> = {
-    sf: [null, 12.0, 10.2, 11.3, 13.3, 14.7, 9.7, null, 23.3, 31.8],
-    sm: [null, 9.6, 11.1, 12.1, 11.4, 10.7, 8.4, null, 10.8, 16.4],
-    sc: [null, 11.4, 10.5, 11.8, 15.5, 11.6, 12.2, null, 10.1, 15.2],
-    al: [null, 11.2, 11.7, 9.2, 13.3, 7.3, 7.0, null, 7.0, 14.0],
+  sf: [null, 12.0, 10.2, 11.3, 13.3, 14.7, 9.7, null, 23.3, 31.8],
+  sm: [null, 9.6, 11.1, 12.1, 11.4, 10.7, 8.4, null, 10.8, 16.4],
+  sc: [null, 11.4, 10.5, 11.8, 15.5, 11.6, 12.2, null, 10.1, 15.2],
+  al: [null, 11.2, 11.7, 9.2, 13.3, 7.3, 7.0, null, 7.0, 14.0],
 };
 
-export const CONCESSIONS_SERIES: Record<1 | 2, Record<CountyKey, readonly (number | null)[]>> = {
-    1: {
-        sf: [1.1, 0.6, 1.0, 0.6, 0.6, 1.1, 1.3, null, 0.9, 1.4],
-        sm: [3.1, 2.7, 4.2, 4.5, 3.6, 2.7, 1.4, null, 1.3, 1.0],
-        sc: [7.0, 6.0, 4.8, 5.5, 3.9, 2.9, 1.7, null, 2.9, 3.7],
-        al: [6.6, 6.1, 3.9, 4.1, 4.4, 4.6, 5.6, null, 5.1, 3.5],
-    },
-    2: {
-        sf: [0.5, 0.5, 1.1, 1.2, 0.7, 1.3, 1.7, null, 1.0, 0.1],
-        sm: [2.0, 3.3, 4.1, 2.7, 3.6, 1.7, 0.7, null, 2.5, 2.6],
-        sc: [4.4, 4.4, 3.3, 4.3, 3.7, 3.6, 3.2, null, 2.9, 3.0],
-        al: [7.1, 6.9, 5.6, 5.1, 4.3, 3.5, 3.0, null, 5.7, 4.7],
-    },
+export const CONCESSIONS_SERIES: Record<
+  1 | 2,
+  Record<CountyKey, readonly (number | null)[]>
+> = {
+  1: {
+    sf: [1.1, 0.6, 1.0, 0.6, 0.6, 1.1, 1.3, null, 0.9, 1.4],
+    sm: [3.1, 2.7, 4.2, 4.5, 3.6, 2.7, 1.4, null, 1.3, 1.0],
+    sc: [7.0, 6.0, 4.8, 5.5, 3.9, 2.9, 1.7, null, 2.9, 3.7],
+    al: [6.6, 6.1, 3.9, 4.1, 4.4, 4.6, 5.6, null, 5.1, 3.5],
+  },
+  2: {
+    sf: [0.5, 0.5, 1.1, 1.2, 0.7, 1.3, 1.7, null, 1.0, 0.1],
+    sm: [2.0, 3.3, 4.1, 2.7, 3.6, 1.7, 0.7, null, 2.5, 2.6],
+    sc: [4.4, 4.4, 3.3, 4.3, 3.7, 3.6, 3.2, null, 2.9, 3.0],
+    al: [7.1, 6.9, 5.6, 5.1, 4.3, 3.5, 3.0, null, 5.7, 4.7],
+  },
 };
 
 export type MoverWindow = "mom" | "ytd";
 
 export type CityMover = {
-    city: string;
-    rent: string;
-    change: number;
-    secondaryLabel: string;
-    units: number;
+  city: string;
+  rent: string;
+  change: number;
+  secondaryLabel: string;
+  units: number;
 };
 
-export const CITY_MOVERS: Record<MoverWindow, Record<1 | 2, { rising: readonly CityMover[]; lagging: readonly CityMover[] }>> = {
-    mom: {
-        1: {
-            rising: [
-                { city: "Palo Alto", rent: "$3,400", change: 6.1, secondaryLabel: "YTD +8%", units: 52 },
-                { city: "Burlingame", rent: "$2,900", change: 3.6, secondaryLabel: "YTD +6%", units: 31 },
-                { city: "Berkeley", rent: "$2,400", change: 2.2, secondaryLabel: "YTD +4%", units: 134 },
-            ],
-            lagging: [
-                { city: "Alameda", rent: "$2,200", change: -5.2, secondaryLabel: "YTD +4%", units: 45 },
-                { city: "Sunnyvale", rent: "$2,500", change: -4.7, secondaryLabel: "YTD +7%", units: 65 },
-                { city: "Emeryville", rent: "$2,400", change: -4.0, secondaryLabel: "YTD +14%", units: 42 },
-            ],
+export const CITY_MOVERS: Record<
+  MoverWindow,
+  Record<1 | 2, { rising: readonly CityMover[]; lagging: readonly CityMover[] }>
+> = {
+  mom: {
+    1: {
+      rising: [
+        {
+          city: "Palo Alto",
+          rent: "$3,400",
+          change: 6.1,
+          secondaryLabel: "YTD +8%",
+          units: 52,
         },
-        2: {
-            rising: [
-                { city: "Palo Alto", rent: "$4,600", change: 4.5, secondaryLabel: "YTD +17%", units: 53 },
-                { city: "Santa Clara", rent: "$3,500", change: 4.5, secondaryLabel: "YTD +17%", units: 54 },
-                { city: "Fremont", rent: "$3,000", change: 2.7, secondaryLabel: "YTD +11%", units: 57 },
-            ],
-            lagging: [
-                { city: "Daly City", rent: "$3,400", change: -6.9, secondaryLabel: "YTD +6%", units: 30 },
-                { city: "Campbell", rent: "$3,000", change: -6.4, secondaryLabel: "YTD +5%", units: 36 },
-                { city: "Redwood City", rent: "$4,000", change: -2.4, secondaryLabel: "YTD +8%", units: 47 },
-            ],
+        {
+          city: "Burlingame",
+          rent: "$2,900",
+          change: 3.6,
+          secondaryLabel: "YTD +6%",
+          units: 31,
         },
+        {
+          city: "Berkeley",
+          rent: "$2,400",
+          change: 2.2,
+          secondaryLabel: "YTD +4%",
+          units: 134,
+        },
+      ],
+      lagging: [
+        {
+          city: "Alameda",
+          rent: "$2,200",
+          change: -5.2,
+          secondaryLabel: "YTD +4%",
+          units: 45,
+        },
+        {
+          city: "Sunnyvale",
+          rent: "$2,500",
+          change: -4.7,
+          secondaryLabel: "YTD +7%",
+          units: 65,
+        },
+        {
+          city: "Emeryville",
+          rent: "$2,400",
+          change: -4.0,
+          secondaryLabel: "YTD +14%",
+          units: 42,
+        },
+      ],
     },
-    ytd: {
-        1: {
-            rising: [
-                { city: "San Francisco", rent: "$4,200", change: 22.0, secondaryLabel: "Raw +27% · ±2%", units: 539 },
-                { city: "San Mateo", rent: "$2,800", change: 14.8, secondaryLabel: "Raw +13% · ±3%", units: 56 },
-                { city: "Mountain View", rent: "$2,800", change: 10.8, secondaryLabel: "Raw +21% · ±3%", units: 41 },
-            ],
-            lagging: [
-                { city: "San Jose", rent: "$2,300", change: 1.9, secondaryLabel: "Raw +4% · ±2%", units: 191 },
-                { city: "Hayward", rent: "$2,000", change: 2.5, secondaryLabel: "Raw +3% · ±6%", units: 42 },
-                { city: "San Leandro", rent: "$2,000", change: 5.7, secondaryLabel: "Raw +5% · ±3%", units: 46 },
-            ],
+    2: {
+      rising: [
+        {
+          city: "Palo Alto",
+          rent: "$4,600",
+          change: 4.5,
+          secondaryLabel: "YTD +17%",
+          units: 53,
         },
-        2: {
-            rising: [
-                { city: "San Francisco", rent: "$6,000", change: 17.7, secondaryLabel: "Raw +22% · ±2%", units: 487 },
-                { city: "San Mateo", rent: "$3,900", change: 14.4, secondaryLabel: "Raw +7% · ±3%", units: 36 },
-                { city: "Mountain View", rent: "$3,500", change: 9.1, secondaryLabel: "Raw +9% · ±4%", units: 45 },
-            ],
-            lagging: [
-                { city: "Berkeley", rent: "$3,000", change: -0.5, secondaryLabel: "Raw +2% · ±2%", units: 104 },
-                { city: "San Leandro", rent: "$2,500", change: 0.3, secondaryLabel: "Raw +2% · ±2%", units: 57 },
-                { city: "San Jose", rent: "$3,000", change: 2.9, secondaryLabel: "Raw +7% · ±1%", units: 231 },
-            ],
+        {
+          city: "Santa Clara",
+          rent: "$3,500",
+          change: 4.5,
+          secondaryLabel: "YTD +17%",
+          units: 54,
         },
+        {
+          city: "Fremont",
+          rent: "$3,000",
+          change: 2.7,
+          secondaryLabel: "YTD +11%",
+          units: 57,
+        },
+      ],
+      lagging: [
+        {
+          city: "Daly City",
+          rent: "$3,400",
+          change: -6.9,
+          secondaryLabel: "YTD +6%",
+          units: 30,
+        },
+        {
+          city: "Campbell",
+          rent: "$3,000",
+          change: -6.4,
+          secondaryLabel: "YTD +5%",
+          units: 36,
+        },
+        {
+          city: "Redwood City",
+          rent: "$4,000",
+          change: -2.4,
+          secondaryLabel: "YTD +8%",
+          units: 47,
+        },
+      ],
     },
+  },
+  ytd: {
+    1: {
+      rising: [
+        {
+          city: "San Francisco",
+          rent: "$4,200",
+          change: 22.0,
+          secondaryLabel: "Raw +27% · ±2%",
+          units: 539,
+        },
+        {
+          city: "San Mateo",
+          rent: "$2,800",
+          change: 14.8,
+          secondaryLabel: "Raw +13% · ±3%",
+          units: 56,
+        },
+        {
+          city: "Mountain View",
+          rent: "$2,800",
+          change: 10.8,
+          secondaryLabel: "Raw +21% · ±3%",
+          units: 41,
+        },
+      ],
+      lagging: [
+        {
+          city: "San Jose",
+          rent: "$2,300",
+          change: 1.9,
+          secondaryLabel: "Raw +4% · ±2%",
+          units: 191,
+        },
+        {
+          city: "Hayward",
+          rent: "$2,000",
+          change: 2.5,
+          secondaryLabel: "Raw +3% · ±6%",
+          units: 42,
+        },
+        {
+          city: "San Leandro",
+          rent: "$2,000",
+          change: 5.7,
+          secondaryLabel: "Raw +5% · ±3%",
+          units: 46,
+        },
+      ],
+    },
+    2: {
+      rising: [
+        {
+          city: "San Francisco",
+          rent: "$6,000",
+          change: 17.7,
+          secondaryLabel: "Raw +22% · ±2%",
+          units: 487,
+        },
+        {
+          city: "San Mateo",
+          rent: "$3,900",
+          change: 14.4,
+          secondaryLabel: "Raw +7% · ±3%",
+          units: 36,
+        },
+        {
+          city: "Mountain View",
+          rent: "$3,500",
+          change: 9.1,
+          secondaryLabel: "Raw +9% · ±4%",
+          units: 45,
+        },
+      ],
+      lagging: [
+        {
+          city: "Berkeley",
+          rent: "$3,000",
+          change: -0.5,
+          secondaryLabel: "Raw +2% · ±2%",
+          units: 104,
+        },
+        {
+          city: "San Leandro",
+          rent: "$2,500",
+          change: 0.3,
+          secondaryLabel: "Raw +2% · ±2%",
+          units: 57,
+        },
+        {
+          city: "San Jose",
+          rent: "$3,000",
+          change: 2.9,
+          secondaryLabel: "Raw +7% · ±1%",
+          units: 231,
+        },
+      ],
+    },
+  },
 };
 
 export const RENT_TAKEAWAYS = [
-    {
-        lead: "Price SF vacancies sharply.",
-        body: "San Francisco 1BR rents stalled near $4,200 in November. Asking above that level in winter adds weeks of vacancy.",
-    },
-    {
-        lead: "Watch price cuts, not free months.",
-        body: "Only 1.4% of SF listings advertise free months, while 32% cut asking rent directly.",
-    },
-    {
-        lead: "Hold firm on East Bay and Peninsula renewals.",
-        body: "Weekly 1BR supply outside SF fell 26%–28% since February, giving landlords leverage to hold renewal rents.",
-    },
+  {
+    lead: "Price SF vacancies sharply.",
+    body: "San Francisco 1BR rents stalled near $4,200 in November. Asking above that level in winter adds weeks of vacancy.",
+  },
+  {
+    lead: "Watch price cuts, not free months.",
+    body: "Only 1.4% of SF listings advertise free months, while 32% cut asking rent directly.",
+  },
+  {
+    lead: "Hold firm on East Bay and Peninsula renewals.",
+    body: "Weekly 1BR supply outside SF fell 26%–28% since February, giving landlords leverage to hold renewal rents.",
+  },
 ] as const;
 
 export type AssetTier = "5-50" | "2-4";
 
 export type ClosedSalesRow = {
-    county: string;
-    cap: string;
-    q3cap: string;
-    ppu: string;
-    ppsf: string;
-    vol: string;
-    dom: string;
+  county: string;
+  cap: string;
+  q3cap: string;
+  ppu: string;
+  ppsf: string;
+  vol: string;
+  dom: string;
 };
 
 export type ActiveSalesRow = {
-    county: string;
-    cap: string;
-    grm: string;
-    ppu: string;
-    ppsf: string;
-    active: string;
-    cuts: string;
-    avgCut: string;
-    stale: string;
+  county: string;
+  cap: string;
+  grm: string;
+  ppu: string;
+  ppsf: string;
+  active: string;
+  cuts: string;
+  avgCut: string;
+  stale: string;
 };
 
 export const SALES_CLOSED: Record<AssetTier, readonly ClosedSalesRow[]> = {
-    "5-50": [
-        { county: "San Francisco", cap: "5.0%", q3cap: "4.8%", ppu: "$359k", ppsf: "$468", vol: "269", dom: "147d" },
-        { county: "San Mateo", cap: "4.7%", q3cap: "4.3%", ppu: "$359k", ppsf: "$383", vol: "67", dom: "101d" },
-        { county: "Santa Clara", cap: "5.1%", q3cap: "5.1%", ppu: "$292k", ppsf: "$478", vol: "112", dom: "97d" },
-        { county: "Alameda", cap: "6.8%", q3cap: "7.3%", ppu: "$193k", ppsf: "$274", vol: "209", dom: "146d" },
-    ],
-    "2-4": [
-        { county: "San Francisco", cap: "5.2%", q3cap: "4.5%", ppu: "$743k", ppsf: "$611", vol: "865", dom: "90d" },
-        { county: "San Mateo", cap: "3.8%", q3cap: "4.2%", ppu: "$656k", ppsf: "$585", vol: "116", dom: "82d" },
-        { county: "Santa Clara", cap: "4.3%", q3cap: "4.3%", ppu: "$610k", ppsf: "$675", vol: "349", dom: "110d" },
-        { county: "Alameda", cap: "5.7%", q3cap: "6.4%", ppu: "$330k", ppsf: "$358", vol: "649", dom: "124d" },
-    ],
+  "5-50": [
+    {
+      county: "San Francisco",
+      cap: "5.0%",
+      q3cap: "4.8%",
+      ppu: "$359k",
+      ppsf: "$468",
+      vol: "269",
+      dom: "147d",
+    },
+    {
+      county: "San Mateo",
+      cap: "4.7%",
+      q3cap: "4.3%",
+      ppu: "$359k",
+      ppsf: "$383",
+      vol: "67",
+      dom: "101d",
+    },
+    {
+      county: "Santa Clara",
+      cap: "5.1%",
+      q3cap: "5.1%",
+      ppu: "$292k",
+      ppsf: "$478",
+      vol: "112",
+      dom: "97d",
+    },
+    {
+      county: "Alameda",
+      cap: "6.8%",
+      q3cap: "7.3%",
+      ppu: "$193k",
+      ppsf: "$274",
+      vol: "209",
+      dom: "146d",
+    },
+  ],
+  "2-4": [
+    {
+      county: "San Francisco",
+      cap: "5.2%",
+      q3cap: "4.5%",
+      ppu: "$743k",
+      ppsf: "$611",
+      vol: "865",
+      dom: "90d",
+    },
+    {
+      county: "San Mateo",
+      cap: "3.8%",
+      q3cap: "4.2%",
+      ppu: "$656k",
+      ppsf: "$585",
+      vol: "116",
+      dom: "82d",
+    },
+    {
+      county: "Santa Clara",
+      cap: "4.3%",
+      q3cap: "4.3%",
+      ppu: "$610k",
+      ppsf: "$675",
+      vol: "349",
+      dom: "110d",
+    },
+    {
+      county: "Alameda",
+      cap: "5.7%",
+      q3cap: "6.4%",
+      ppu: "$330k",
+      ppsf: "$358",
+      vol: "649",
+      dom: "124d",
+    },
+  ],
 };
 
 export const SALES_ACTIVE: Record<AssetTier, readonly ActiveSalesRow[]> = {
-    "5-50": [
-        { county: "San Francisco", cap: "5.7%", grm: "11.8×", ppu: "$365k", ppsf: "$330", active: "44", cuts: "14%", avgCut: "-9.6%", stale: "16%" },
-        { county: "San Mateo", cap: "4.5%", grm: "14.8×", ppu: "$449k", ppsf: "$653", active: "20", cuts: "15%", avgCut: "-4.9%", stale: "30%" },
-        { county: "Santa Clara", cap: "5.2%", grm: "12.1×", ppu: "$360k", ppsf: "$465", active: "30", cuts: "23%", avgCut: "-4.4%", stale: "33%" },
-        { county: "Alameda", cap: "6.2%", grm: "9.9×", ppu: "$250k", ppsf: "$310", active: "75", cuts: "28%", avgCut: "-9.3%", stale: "40%" },
-    ],
-    "2-4": [
-        { county: "San Francisco", cap: "5.2%", grm: "15.8×", ppu: "$608k", ppsf: "$430", active: "18", cuts: "28%", avgCut: "-7.1%", stale: "17%" },
-        { county: "San Mateo", cap: "4.8%", grm: "16.8×", ppu: "$562k", ppsf: "$552", active: "4", cuts: "25%", avgCut: "-9.0%", stale: "0%" },
-        { county: "Santa Clara", cap: "4.4%", grm: "15.3×", ppu: "$470k", ppsf: "$515", active: "19", cuts: "21%", avgCut: "-7.6%", stale: "16%" },
-        { county: "Alameda", cap: "6.1%", grm: "11.0×", ppu: "$299k", ppsf: "$425", active: "17", cuts: "41%", avgCut: "-8.4%", stale: "41%" },
-    ],
+  "5-50": [
+    {
+      county: "San Francisco",
+      cap: "5.7%",
+      grm: "11.8×",
+      ppu: "$365k",
+      ppsf: "$330",
+      active: "44",
+      cuts: "14%",
+      avgCut: "-9.6%",
+      stale: "16%",
+    },
+    {
+      county: "San Mateo",
+      cap: "4.5%",
+      grm: "14.8×",
+      ppu: "$449k",
+      ppsf: "$653",
+      active: "20",
+      cuts: "15%",
+      avgCut: "-4.9%",
+      stale: "30%",
+    },
+    {
+      county: "Santa Clara",
+      cap: "5.2%",
+      grm: "12.1×",
+      ppu: "$360k",
+      ppsf: "$465",
+      active: "30",
+      cuts: "23%",
+      avgCut: "-4.4%",
+      stale: "33%",
+    },
+    {
+      county: "Alameda",
+      cap: "6.2%",
+      grm: "9.9×",
+      ppu: "$250k",
+      ppsf: "$310",
+      active: "75",
+      cuts: "28%",
+      avgCut: "-9.3%",
+      stale: "40%",
+    },
+  ],
+  "2-4": [
+    {
+      county: "San Francisco",
+      cap: "5.2%",
+      grm: "15.8×",
+      ppu: "$608k",
+      ppsf: "$430",
+      active: "18",
+      cuts: "28%",
+      avgCut: "-7.1%",
+      stale: "17%",
+    },
+    {
+      county: "San Mateo",
+      cap: "4.8%",
+      grm: "16.8×",
+      ppu: "$562k",
+      ppsf: "$552",
+      active: "4",
+      cuts: "25%",
+      avgCut: "-9.0%",
+      stale: "0%",
+    },
+    {
+      county: "Santa Clara",
+      cap: "4.4%",
+      grm: "15.3×",
+      ppu: "$470k",
+      ppsf: "$515",
+      active: "19",
+      cuts: "21%",
+      avgCut: "-7.6%",
+      stale: "16%",
+    },
+    {
+      county: "Alameda",
+      cap: "6.1%",
+      grm: "11.0×",
+      ppu: "$299k",
+      ppsf: "$425",
+      active: "17",
+      cuts: "41%",
+      avgCut: "-8.4%",
+      stale: "41%",
+    },
+  ],
 };
 
 export type CapPeriod = "ttm" | "q3" | "ask";
 
-export const CAP_COMPARE: Record<CapPeriod, readonly { name: string; val: number | null }[]> = {
-    ttm: [
-        { name: "Alameda", val: 6.77 },
-        { name: "Santa Clara", val: 5.09 },
-        { name: "San Francisco", val: 4.99 },
-        { name: "San Mateo", val: 4.65 },
-    ],
-    q3: [
-        { name: "Alameda", val: 7.31 },
-        { name: "Santa Clara", val: 5.09 },
-        { name: "San Francisco", val: 4.84 },
-        { name: "San Mateo", val: 4.27 },
-    ],
-    ask: [
-        { name: "Alameda", val: 6.17 },
-        { name: "San Francisco", val: 5.7 },
-        { name: "Santa Clara", val: 5.21 },
-        { name: "San Mateo", val: 4.51 },
-    ],
+export const CAP_COMPARE: Record<
+  CapPeriod,
+  readonly { name: string; val: number | null }[]
+> = {
+  ttm: [
+    { name: "Alameda", val: 6.77 },
+    { name: "Santa Clara", val: 5.09 },
+    { name: "San Francisco", val: 4.99 },
+    { name: "San Mateo", val: 4.65 },
+  ],
+  q3: [
+    { name: "Alameda", val: 7.31 },
+    { name: "Santa Clara", val: 5.09 },
+    { name: "San Francisco", val: 4.84 },
+    { name: "San Mateo", val: 4.27 },
+  ],
+  ask: [
+    { name: "Alameda", val: 6.17 },
+    { name: "San Francisco", val: 5.7 },
+    { name: "Santa Clara", val: 5.21 },
+    { name: "San Mateo", val: 4.51 },
+  ],
 };
 
-export const LOAN_TERMS: Record<AssetTier, { note: string; rows: readonly { term: string; rate: string; dscr: string; ltv: string }[] }> = {
-    "5-50": {
-        note: "Agency loans require 1.25× debt coverage, capping actual borrowing at 50%–62% LTV outside Alameda. Bridge rates exclude rate-cap costs.",
-        rows: [
-            { term: "2-Year Bridge IO", rate: "6.75%–8.90%", dscr: "1.00×–1.10×", ltv: "70%–75%" },
-            { term: "5-Year Fixed", rate: "6.05%–6.80%", dscr: "1.25× min", ltv: "75% max" },
-            { term: "7-Year Fixed", rate: "6.10%–6.75%", dscr: "1.25× min", ltv: "80% max" },
-            { term: "10-Year Fixed", rate: "6.01%–6.61%", dscr: "1.25× min", ltv: "80% max" },
-        ],
-    },
-    "2-4": {
-        note: "Conventional 2–4 unit investment loans require at least 25% down. A 30-year DSCR fixed loan runs near 7.12% at 70% LTV.",
-        rows: [
-            { term: "2-Year Rehab IO", rate: "8.50%–10.50%", dscr: "0.75×–1.00×", ltv: "75%–80%" },
-            { term: "5-Year DSCR ARM", rate: "6.75%–7.35%", dscr: "1.00×–1.15×", ltv: "75%–80%" },
-            { term: "7-Year DSCR ARM", rate: "6.85%–7.45%", dscr: "1.00×–1.20×", ltv: "75%–80%" },
-            { term: "10-Year / 30-Yr Fix", rate: "7.10%–7.50%", dscr: "1.00×–1.20×", ltv: "75% max" },
-        ],
-    },
+export const LOAN_TERMS: Record<
+  AssetTier,
+  {
+    note: string;
+    rows: readonly { term: string; rate: string; dscr: string; ltv: string }[];
+  }
+> = {
+  "5-50": {
+    note: "Agency loans require 1.25× debt coverage, capping actual borrowing at 50%–62% LTV outside Alameda. Bridge rates exclude rate-cap costs.",
+    rows: [
+      {
+        term: "2-Year Bridge IO",
+        rate: "6.75%–8.90%",
+        dscr: "1.00×–1.10×",
+        ltv: "70%–75%",
+      },
+      {
+        term: "5-Year Fixed",
+        rate: "6.05%–6.80%",
+        dscr: "1.25× min",
+        ltv: "75% max",
+      },
+      {
+        term: "7-Year Fixed",
+        rate: "6.10%–6.75%",
+        dscr: "1.25× min",
+        ltv: "80% max",
+      },
+      {
+        term: "10-Year Fixed",
+        rate: "6.01%–6.61%",
+        dscr: "1.25× min",
+        ltv: "80% max",
+      },
+    ],
+  },
+  "2-4": {
+    note: "Conventional 2–4 unit investment loans require at least 25% down. A 30-year DSCR fixed loan runs near 7.12% at 70% LTV.",
+    rows: [
+      {
+        term: "2-Year Rehab IO",
+        rate: "8.50%–10.50%",
+        dscr: "0.75×–1.00×",
+        ltv: "75%–80%",
+      },
+      {
+        term: "5-Year DSCR ARM",
+        rate: "6.75%–7.35%",
+        dscr: "1.00×–1.15×",
+        ltv: "75%–80%",
+      },
+      {
+        term: "7-Year DSCR ARM",
+        rate: "6.85%–7.45%",
+        dscr: "1.00×–1.20×",
+        ltv: "75%–80%",
+      },
+      {
+        term: "10-Year / 30-Yr Fix",
+        rate: "7.10%–7.50%",
+        dscr: "1.00×–1.20×",
+        ltv: "75% max",
+      },
+    ],
+  },
 };
 
 export const SALES_TAKEAWAYS = [
-    {
-        lead: "Alameda sellers ask too much.",
-        body: "Sellers ask a 6.2% cap rate while Q3 deals closed at 7.3%. As a result, 40% of listings have sat unsold for six months or more.",
-    },
-    {
-        lead: "SF 5–50 unit buildings still move.",
-        body: "San Francisco saw the fewest price cuts at 14% and the most sales over the past year: 269 single buildings, plus a 48-building portfolio deal on November 2.",
-    },
-    {
-        lead: "Judge 2–4 units by price per unit, not cap rate.",
-        body: "Buyers who live in one unit push SF and Peninsula prices to $660k–$740k per unit. Compare these buildings by price per unit or annual rent multiple.",
-    },
+  {
+    lead: "Alameda sellers ask too much.",
+    body: "Sellers ask a 6.2% cap rate while Q3 deals closed at 7.3%. As a result, 40% of listings have sat unsold for six months or more.",
+  },
+  {
+    lead: "SF 5–50 unit buildings still move.",
+    body: "San Francisco saw the fewest price cuts at 14% and the most sales over the past year: 269 single buildings, plus a 48-building portfolio deal on November 2.",
+  },
+  {
+    lead: "Judge 2–4 units by price per unit, not cap rate.",
+    body: "Buyers who live in one unit push SF and Peninsula prices to $660k–$740k per unit. Compare these buildings by price per unit or annual rent multiple.",
+  },
 ] as const;
 
 export const ECONOMY_SIGNALS = [
-    {
-        county: "San Francisco",
-        metric1: "+1.2% YoY",
-        label1: "Net jobs added",
-        metric2: "3.7%",
-        label2: "Unemployment",
-        summary: "AI growth supports the top end, while mid-market renters push back above $4,200.",
-        detail: "AI firms lease 13.6% of San Francisco’s occupied offices. Anthropic’s $81.3B IPO minted new local wealth, and SF–San Mateo added 13,200 jobs over the past year—yet non-AI renters push back on 1-bedrooms above $4,200.",
-    },
-    {
-        county: "San Mateo",
-        metric1: "+1.2% YoY",
-        label1: "Net jobs added",
-        metric2: "3.6%",
-        label2: "Unemployment",
-        summary: "AI office demand spreads south as SF commuters follow lower rents.",
-        detail: "AI and robotics firms including Replit, Skydio, Sunday AI, and Hadrian signed over 1.1M sq ft of new Peninsula leases. With 1-bedrooms ~$1,300/month cheaper than San Francisco along electric Caltrain, local supply fell 28% and like-for-like rents jumped ~14%–15% this year.",
-    },
-    {
-        county: "Santa Clara",
-        metric1: "+2.1% YoY",
-        label1: "Net jobs added",
-        metric2: "3.9%",
-        label2: "Unemployment",
-        summary: "Fastest job growth in the Bay Area, concentrated in north county.",
-        detail: "Healthcare, hardware manufacturing, and professional services added 25,100 jobs—the Bay Area’s fastest pace—alongside Nvidia’s 690K sq ft HQ expansion. Like-for-like rents jumped 9%–11% this year in Mountain View and stayed firm in Palo Alto and Santa Clara, while San Jose grew just 2%–3%.",
-    },
-    {
-        county: "Alameda",
-        metric1: "+0.5% YoY",
-        label1: "Net jobs added",
-        metric2: "4.3%",
-        label2: "Unemployment",
-        summary: "Slow local hiring, offset by renters priced out of San Francisco.",
-        detail: "East Bay employers added 5,700 jobs over the past year as government and healthcare offset manufacturing and construction cuts, and warehouse rents fell 3.6%. Still, a ~$2,000/month 1-bedroom discount vs. San Francisco keeps Oakland and Berkeley apartments near BART full.",
-    },
+  {
+    county: "San Francisco",
+    metric1: "+1.2% YoY",
+    label1: "Net jobs added",
+    metric2: "3.7%",
+    label2: "Unemployment",
+    summary:
+      "AI growth supports the top end, while mid-market renters push back above $4,200.",
+    detail:
+      "AI firms lease 13.6% of San Francisco’s occupied offices. Anthropic’s $81.3B IPO minted new local wealth, and SF–San Mateo added 13,200 jobs over the past year—yet non-AI renters push back on 1-bedrooms above $4,200.",
+  },
+  {
+    county: "San Mateo",
+    metric1: "+1.2% YoY",
+    label1: "Net jobs added",
+    metric2: "3.6%",
+    label2: "Unemployment",
+    summary:
+      "AI office demand spreads south as SF commuters follow lower rents.",
+    detail:
+      "AI and robotics firms including Replit, Skydio, Sunday AI, and Hadrian signed over 1.1M sq ft of new Peninsula leases. With 1-bedrooms ~$1,300/month cheaper than San Francisco along electric Caltrain, local supply fell 28% and like-for-like rents jumped ~14%–15% this year.",
+  },
+  {
+    county: "Santa Clara",
+    metric1: "+2.1% YoY",
+    label1: "Net jobs added",
+    metric2: "3.9%",
+    label2: "Unemployment",
+    summary:
+      "Fastest job growth in the Bay Area, concentrated in north county.",
+    detail:
+      "Healthcare, hardware manufacturing, and professional services added 25,100 jobs—the Bay Area’s fastest pace—alongside Nvidia’s 690K sq ft HQ expansion. Like-for-like rents jumped 9%–11% this year in Mountain View and stayed firm in Palo Alto and Santa Clara, while San Jose grew just 2%–3%.",
+  },
+  {
+    county: "Alameda",
+    metric1: "+0.5% YoY",
+    label1: "Net jobs added",
+    metric2: "4.3%",
+    label2: "Unemployment",
+    summary:
+      "Slow local hiring, offset by renters priced out of San Francisco.",
+    detail:
+      "East Bay employers added 5,700 jobs over the past year as government and healthcare offset manufacturing and construction cuts, and warehouse rents fell 3.6%. Still, a ~$2,000/month 1-bedroom discount vs. San Francisco keeps Oakland and Berkeley apartments near BART full.",
+  },
 ] as const;
 
+export const EMPLOYMENT_MONTHS = [
+  "Jan ’26",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+] as const;
+
+export const EMPLOYMENT_TOOLTIP_MONTHS = [
+  "Jan 2026",
+  "Feb 2026",
+  "Mar 2026",
+  "Apr 2026",
+  "May 2026",
+  "Jun 2026",
+  "Jul 2026",
+  "Aug 2026",
+  "Sep 2026",
+  "Oct 2026",
+] as const;
+
+export const EMPLOYMENT_VISIBLE_MONTH_INDICES = new Set([0, 2, 4, 6, 8, 9]);
+
+/** LAUS monthly county unemployment rate (%, not seasonally adjusted, Jan–Oct 2026; CA EDD / BLS). */
+export const UNEMPLOYMENT_SERIES: Record<CountyKey, readonly number[]> = {
+  sf: [4.1, 4.0, 3.7, 3.6, 3.4, 3.8, 4.0, 4.2, 4.1, 3.7],
+  sm: [3.8, 3.7, 3.5, 3.4, 3.2, 3.7, 3.8, 4.0, 3.9, 3.6],
+  sc: [4.2, 4.1, 3.8, 3.7, 3.4, 4.0, 4.1, 4.3, 4.2, 3.9],
+  al: [4.6, 4.5, 4.3, 4.1, 3.9, 4.4, 4.7, 4.9, 4.7, 4.3],
+};
+
+/**
+ * CES Total Nonfarm payroll YoY % change (not seasonally adjusted, Jan–Oct 2026; CA EDD / BLS).
+ * SF & San Mateo share SF–San Mateo–Redwood City MD; Santa Clara tracks San Jose–Sunnyvale–Santa Clara MSA;
+ * Alameda tracks Oakland–Fremont–Berkeley MD.
+ */
+export const JOB_GROWTH_SERIES: Record<CountyKey, readonly number[]> = {
+  sf: [0.8, 0.6, 0.2, 0.8, 0.6, 1.1, 1.0, 1.0, 0.7, 1.2],
+  sm: [0.8, 0.6, 0.2, 0.8, 0.6, 1.1, 1.0, 1.0, 0.7, 1.2],
+  sc: [1.7, 1.5, 1.6, 1.3, 1.5, 1.5, 1.4, 1.7, 1.8, 2.0],
+  al: [0.5, 0.3, 0.1, 0.0, 0.1, 0.1, -0.3, 0.1, 0.1, 0.5],
+};
+
 export type EmployerLogoId =
-    | "nvidia"
-    | "anthropic"
-    | "openai"
-    | "databricks"
-    | "replit"
-    | "skydio"
-    | "sunday"
-    | "kaiser"
-    | "aeg"
-    | "covenant"
-    | "leemah"
-    | "wisk"
-    | "oracle"
-    | "uber"
-    | "jabil"
-    | "visa";
+  | "nvidia"
+  | "anthropic"
+  | "openai"
+  | "databricks"
+  | "replit"
+  | "skydio"
+  | "sunday"
+  | "kaiser"
+  | "aeg"
+  | "covenant"
+  | "leemah"
+  | "wisk"
+  | "oracle"
+  | "uber"
+  | "jabil"
+  | "visa";
 
 export type EmployerActivity = {
-    logo: EmployerLogoId;
-    name: string;
-    county: string;
-    metric: string;
-    detail: string;
+  logo: EmployerLogoId;
+  name: string;
+  county: string;
+  metric: string;
+  detail: string;
 };
 
 export const TOP_HIRING_EMPLOYERS: readonly EmployerActivity[] = [
-    {
-        logo: "nvidia",
-        name: "Nvidia",
-        county: "Santa Clara",
-        metric: "690K sq ft",
-        detail: "HQ expansion · 1,250+ local openings",
-    },
-    {
-        logo: "anthropic",
-        name: "Anthropic",
-        county: "San Francisco",
-        metric: "~1.0M sq ft",
-        detail: "Howard St corridor · 670+ open roles",
-    },
-    {
-        logo: "openai",
-        name: "OpenAI",
-        county: "San Francisco",
-        metric: "~280K sq ft",
-        detail: "Mission Bay lease · 800+ open roles",
-    },
-    {
-        logo: "databricks",
-        name: "Databricks",
-        county: "San Francisco",
-        metric: "$1B+ plan",
-        detail: "SF campus growth · 750+ open roles",
-    },
-    {
-        logo: "replit",
-        name: "Replit",
-        county: "San Mateo",
-        metric: "200K sq ft",
-        detail: "Foster City HQ renewal + expansion",
-    },
-    {
-        logo: "skydio",
-        name: "Skydio",
-        county: "San Mateo / Alameda",
-        metric: "150K sq ft",
-        detail: "Hayward plant + 400K sq ft HQ search",
-    },
-    {
-        logo: "sunday",
-        name: "Sunday AI",
-        county: "San Mateo",
-        metric: "52K sq ft",
-        detail: "Redwood City robotics HQ lease",
-    },
-    {
-        logo: "kaiser",
-        name: "Kaiser Permanente",
-        county: "Alameda",
-        metric: "560+ roles",
-        detail: "Oakland medical & admin hiring anchor",
-    },
+  {
+    logo: "nvidia",
+    name: "Nvidia",
+    county: "Santa Clara",
+    metric: "690K sq ft",
+    detail: "HQ expansion · 1,250+ local openings",
+  },
+  {
+    logo: "anthropic",
+    name: "Anthropic",
+    county: "San Francisco",
+    metric: "~1.0M sq ft",
+    detail: "Howard St corridor · 670+ open roles",
+  },
+  {
+    logo: "openai",
+    name: "OpenAI",
+    county: "San Francisco",
+    metric: "~280K sq ft",
+    detail: "Mission Bay lease · 800+ open roles",
+  },
+  {
+    logo: "databricks",
+    name: "Databricks",
+    county: "San Francisco",
+    metric: "$1B+ plan",
+    detail: "SF campus growth · 750+ open roles",
+  },
+  {
+    logo: "replit",
+    name: "Replit",
+    county: "San Mateo",
+    metric: "200K sq ft",
+    detail: "Foster City HQ renewal + expansion",
+  },
+  {
+    logo: "skydio",
+    name: "Skydio",
+    county: "San Mateo / Alameda",
+    metric: "150K sq ft",
+    detail: "Hayward plant + 400K sq ft HQ search",
+  },
+  {
+    logo: "sunday",
+    name: "Sunday AI",
+    county: "San Mateo",
+    metric: "52K sq ft",
+    detail: "Redwood City robotics HQ lease",
+  },
+  {
+    logo: "kaiser",
+    name: "Kaiser Permanente",
+    county: "Alameda",
+    metric: "560+ roles",
+    detail: "Oakland medical & admin hiring anchor",
+  },
 ];
 
 export const TOP_WARN_LAYOFFS: readonly EmployerActivity[] = [
-    {
-        logo: "aeg",
-        name: "AEG Management Oakland",
-        county: "Alameda",
-        metric: "1,605",
-        detail: "Oakland Coliseum & Arena operations",
-    },
-    {
-        logo: "covenant",
-        name: "Covenant Aviation Security",
-        county: "San Francisco",
-        metric: "1,279",
-        detail: "SFO airport security contract",
-    },
-    {
-        logo: "leemah",
-        name: "LeeMAH Electronics",
-        county: "San Mateo",
-        metric: "479",
-        detail: "Brisbane plant closure (3 filings)",
-    },
-    {
-        logo: "wisk",
-        name: "Wisk Aero",
-        county: "Santa Clara",
-        metric: "477",
-        detail: "Mountain View electric aviation",
-    },
-    {
-        logo: "oracle",
-        name: "Oracle",
-        county: "San Mateo / SC / Alameda",
-        metric: "441",
-        detail: "Redwood City 279 · Santa Clara 99 · Pleasanton 63",
-    },
-    {
-        logo: "uber",
-        name: "Uber Technologies",
-        county: "San Francisco / Santa Clara",
-        metric: "430",
-        detail: "SF Mission Bay 293 · Sunnyvale 137",
-    },
-    {
-        logo: "jabil",
-        name: "Jabil",
-        county: "Santa Clara",
-        metric: "382",
-        detail: "San Jose electronics manufacturing",
-    },
-    {
-        logo: "visa",
-        name: "Visa",
-        county: "San Mateo",
-        metric: "320",
-        detail: "Foster City corporate headquarters",
-    },
+  {
+    logo: "aeg",
+    name: "AEG Management Oakland",
+    county: "Alameda",
+    metric: "1,605",
+    detail: "Oakland Coliseum & Arena operations",
+  },
+  {
+    logo: "covenant",
+    name: "Covenant Aviation Security",
+    county: "San Francisco",
+    metric: "1,279",
+    detail: "SFO airport security contract",
+  },
+  {
+    logo: "leemah",
+    name: "LeeMAH Electronics",
+    county: "San Mateo",
+    metric: "479",
+    detail: "Brisbane plant closure (3 filings)",
+  },
+  {
+    logo: "wisk",
+    name: "Wisk Aero",
+    county: "Santa Clara",
+    metric: "477",
+    detail: "Mountain View electric aviation",
+  },
+  {
+    logo: "oracle",
+    name: "Oracle",
+    county: "San Mateo / SC / Alameda",
+    metric: "441",
+    detail: "Redwood City 279 · Santa Clara 99 · Pleasanton 63",
+  },
+  {
+    logo: "uber",
+    name: "Uber Technologies",
+    county: "San Francisco / Santa Clara",
+    metric: "430",
+    detail: "SF Mission Bay 293 · Sunnyvale 137",
+  },
+  {
+    logo: "jabil",
+    name: "Jabil",
+    county: "Santa Clara",
+    metric: "382",
+    detail: "San Jose electronics manufacturing",
+  },
+  {
+    logo: "visa",
+    name: "Visa",
+    county: "San Mateo",
+    metric: "320",
+    detail: "Foster City corporate headquarters",
+  },
 ];
 
 export type PolicyPoint = {
-    label: string;
-    date: string;
-    text: string;
+  label: string;
+  date: string;
+  text: string;
 };
 
 export type PolicyItem = {
-    name: string;
-    status?: string;
-    tone: "error" | "warning" | "success" | "accent";
-    summary?: string;
-    detail?: string;
-    points?: readonly PolicyPoint[];
+  name: string;
+  status?: string;
+  tone: "error" | "warning" | "success" | "accent";
+  summary?: string;
+  detail?: string;
+  points?: readonly PolicyPoint[];
 };
 
 export const BALLOT_ITEMS: readonly PolicyItem[] = [
-    {
-        name: "Berkeley Measure W",
-        status: "Jan 1, 2027",
-        tone: "accent",
-        summary: "Higher city transfer taxes hit $1.9M+ sales across the full price.",
-        detail: "Raises the city transfer tax on the full sale price from 2.5% to 3.0% at $1.9M and 3.5% at $3.0M. Crossing $1.9M adds ~$9,500 in tax, and crossing $3.0M adds ~$15,000—hitting over 80% of Berkeley multifamily listings.",
-    },
-    {
-        name: "Berkeley Measure X",
-        status: "Jan 1, 2027",
-        tone: "accent",
-        summary: "Annual catch-up rent hikes cap at 10%, and 5+ unit buildings can unionize.",
-        detail: "Stops landlords from stacking unused past rent hikes above 10% in any 12 months. Also lowers the size needed for tenants in self-managed buildings to form a union from 10 units to 5, and moves the Rent Board fee deadline to September 30.",
-    },
-    {
-        name: "Oakland Measure FF",
-        status: "Jan 1, 2027",
-        tone: "accent",
-        summary: "Lenders now owe city transfer tax on 5+ unit foreclosures.",
-        detail: "Ends Oakland’s transfer-tax break when banks take back 5+ unit buildings in foreclosure. The city now taxes full market value—up to 2.5% above $5M—instead of the loan balance. Exempts 1–4 unit homes, community banks under $10B, and affordable-housing conversions.",
-    },
-    {
-        name: "San Francisco Proposition J",
-        status: "Mar 1, 2027",
-        tone: "accent",
-        summary: "Foreclosures on 5+ unit buildings face 2.25%–5.50% transfer taxes with no grace period.",
-        detail: "Ends SF’s foreclosure tax break for 5+ unit and commercial buildings, with no exception for foreclosures already underway on March 1. Homes with 1–4 units stay exempt.",
-    },
-    {
-        name: "Redwood City Measure E",
-        status: "Defeated · 53.7% No",
-        tone: "accent",
-        summary: "Voters rejected local rent control, keeping Redwood City under California’s state cap.",
-        detail: "Measure E would have capped rent hikes at 60% of inflation—up to 5% max—and required four months’ rent or $12,000+ to displace a tenant. Instead, the Peninsula stays under California’s AB 1482 cap of up to 8.8% through July 2027.",
-    },
-    {
-        name: "2027 California Landlord Laws",
-        tone: "accent",
-        points: [
-            {
-                label: "Eviction notices",
-                date: "Jan 1, 2027",
-                text: "Process servers must try in-person delivery three times with GPS-timestamped photos before posting papers, using a new six-language form.",
-            },
-            {
-                label: "AI and edited photos",
-                date: "Jan 1, 2027",
-                text: "Ads using AI or virtual staging must disclose it and link to the original. Basic lighting and cropping are fine.",
-            },
-            {
-                label: "Written pet policies",
-                date: "Apr 1, 2027",
-                text: "Landlords must post a written pet policy in every ad and hand it out with applications. No-pet rules are still legal.",
-            },
-            {
-                label: "Disaster rent caps & balcony fines",
-                date: "Jan 1, 2027",
-                text: "The 10% emergency rent-hike cap now covers leases of any length during declared disasters, and SB 721 balcony inspection fines stay active.",
-            },
-        ],
-    },
+  {
+    name: "Berkeley Measure W",
+    status: "Jan 1, 2027",
+    tone: "accent",
+    summary:
+      "Higher city transfer taxes hit $1.9M+ sales across the full price.",
+    detail:
+      "Raises the city transfer tax on the full sale price from 2.5% to 3.0% at $1.9M and 3.5% at $3.0M. Crossing $1.9M adds ~$9,500 in tax, and crossing $3.0M adds ~$15,000—hitting over 80% of Berkeley multifamily listings.",
+  },
+  {
+    name: "Berkeley Measure X",
+    status: "Jan 1, 2027",
+    tone: "accent",
+    summary:
+      "Annual catch-up rent hikes cap at 10%, and 5+ unit buildings can unionize.",
+    detail:
+      "Stops landlords from stacking unused past rent hikes above 10% in any 12 months. Also lowers the size needed for tenants in self-managed buildings to form a union from 10 units to 5, and moves the Rent Board fee deadline to September 30.",
+  },
+  {
+    name: "Oakland Measure FF",
+    status: "Jan 1, 2027",
+    tone: "accent",
+    summary: "Lenders now owe city transfer tax on 5+ unit foreclosures.",
+    detail:
+      "Ends Oakland’s transfer-tax break when banks take back 5+ unit buildings in foreclosure. The city now taxes full market value—up to 2.5% above $5M—instead of the loan balance. Exempts 1–4 unit homes, community banks under $10B, and affordable-housing conversions.",
+  },
+  {
+    name: "San Francisco Proposition J",
+    status: "Mar 1, 2027",
+    tone: "accent",
+    summary:
+      "Foreclosures on 5+ unit buildings face 2.25%–5.50% transfer taxes with no grace period.",
+    detail:
+      "Ends SF’s foreclosure tax break for 5+ unit and commercial buildings, with no exception for foreclosures already underway on March 1. Homes with 1–4 units stay exempt.",
+  },
+  {
+    name: "Redwood City Measure E",
+    status: "Defeated · 53.7% No",
+    tone: "accent",
+    summary:
+      "Voters rejected local rent control, keeping Redwood City under California’s state cap.",
+    detail:
+      "Measure E would have capped rent hikes at 60% of inflation—up to 5% max—and required four months’ rent or $12,000+ to displace a tenant. Instead, the Peninsula stays under California’s AB 1482 cap of up to 8.8% through July 2027.",
+  },
+  {
+    name: "2027 California Landlord Laws",
+    tone: "accent",
+    points: [
+      {
+        label: "Eviction notices",
+        date: "Jan 1, 2027",
+        text: "Process servers must try in-person delivery three times with GPS-timestamped photos before posting papers, using a new six-language form.",
+      },
+      {
+        label: "AI and edited photos",
+        date: "Jan 1, 2027",
+        text: "Ads using AI or virtual staging must disclose it and link to the original. Basic lighting and cropping are fine.",
+      },
+      {
+        label: "Written pet policies",
+        date: "Apr 1, 2027",
+        text: "Landlords must post a written pet policy in every ad and hand it out with applications. No-pet rules are still legal.",
+      },
+      {
+        label: "Disaster rent caps & balcony fines",
+        date: "Jan 1, 2027",
+        text: "The 10% emergency rent-hike cap now covers leases of any length during declared disasters, and SB 721 balcony inspection fines stay active.",
+      },
+    ],
+  },
 ];
 
 export const ZONING_ITEMS: readonly PolicyItem[] = [
-    {
-        name: "California SB 79",
-        status: "Active Jul 1, 2026",
-        tone: "accent",
-        summary: "State law allows taller apartments near BART and Caltrain despite stricter local zoning.",
-        detail: "Lets developers build 5+ unit apartments up to 6–7 stories within half a mile of BART and Caltrain without a local rezoning vote. Existing rent-controlled buildings cannot be torn down to use it.",
-    },
-    {
-        name: "San Mateo Plan 2040",
-        status: "Proposed Nov 30",
-        tone: "accent",
-        summary: "Six new high-density districts along Caltrain and El Camino Real.",
-        detail: "Rezones six corridors for taller apartments and mixed-use buildings to meet San Mateo’s state target of 7,015 new homes.",
-    },
-    {
-        name: "Mountain View Upzoning",
-        status: "Approved Nov 24",
-        tone: "accent",
-        summary: "A citywide zoning overhaul adds capacity for 10,000–16,000 homes.",
-        detail: "Raises building density along transit and commercial corridors, giving owners of older mid-market buildings more long-term redevelopment upside.",
-    },
-    {
-        name: "San Jose & Backyard Units",
-        status: "Permanent Dec 2",
-        tone: "accent",
-        summary: "San Jose locked in construction tax breaks as backyard-unit upside spreads.",
-        detail: "San Jose made construction tax breaks permanent for new apartments. Across the Bay Area, over 21% of listings now pitch adding backyard units to boost income.",
-    },
+  {
+    name: "California SB 79",
+    status: "Active Jul 1, 2026",
+    tone: "accent",
+    summary:
+      "State law allows taller apartments near BART and Caltrain despite stricter local zoning.",
+    detail:
+      "Lets developers build 5+ unit apartments up to 6–7 stories within half a mile of BART and Caltrain without a local rezoning vote. Existing rent-controlled buildings cannot be torn down to use it.",
+  },
+  {
+    name: "San Mateo Plan 2040",
+    status: "Proposed Nov 30",
+    tone: "accent",
+    summary:
+      "Six new high-density districts along Caltrain and El Camino Real.",
+    detail:
+      "Rezones six corridors for taller apartments and mixed-use buildings to meet San Mateo’s state target of 7,015 new homes.",
+  },
+  {
+    name: "Mountain View Upzoning",
+    status: "Approved Nov 24",
+    tone: "accent",
+    summary:
+      "A citywide zoning overhaul adds capacity for 10,000–16,000 homes.",
+    detail:
+      "Raises building density along transit and commercial corridors, giving owners of older mid-market buildings more long-term redevelopment upside.",
+  },
+  {
+    name: "San Jose & Backyard Units",
+    status: "Permanent Dec 2",
+    tone: "accent",
+    summary:
+      "San Jose locked in construction tax breaks as backyard-unit upside spreads.",
+    detail:
+      "San Jose made construction tax breaks permanent for new apartments. Across the Bay Area, over 21% of listings now pitch adding backyard units to boost income.",
+  },
 ];
 
 export function monthlyNov2026JsonLd(): Record<string, unknown> {
-    const url = canonicalUrl(MONTHLY_NOV_2026_PATH);
-    return {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "Report",
-                "@id": `${url}#report`,
-                url,
-                name: MONTHLY_NOV_2026_TITLE,
-                description: MONTHLY_NOV_2026_DESCRIPTION,
-                datePublished: "2026-12-11",
-                dateModified: "2026-12-12",
-                inLanguage: "en-US",
-                isPartOf: { "@id": WEBSITE_ID },
-                publisher: { "@id": ORGANIZATION_ID, name: ORGANIZATION_NAME },
-                about: {
-                    "@type": "Place",
-                    name: "San Francisco Bay Area, CA",
-                },
-            },
-            {
-                "@type": "BreadcrumbList",
-                "@id": `${url}#breadcrumb`,
-                itemListElement: [
-                    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
-                    { "@type": "ListItem", position: 2, name: "Research", item: canonicalUrl(RESEARCH_HUB_PATH) },
-                    { "@type": "ListItem", position: 3, name: "November Report", item: url },
-                ],
-            },
+  const url = canonicalUrl(MONTHLY_NOV_2026_PATH);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Report",
+        "@id": `${url}#report`,
+        url,
+        name: MONTHLY_NOV_2026_TITLE,
+        description: MONTHLY_NOV_2026_DESCRIPTION,
+        datePublished: "2026-12-11",
+        dateModified: "2026-12-12",
+        inLanguage: "en-US",
+        isPartOf: { "@id": WEBSITE_ID },
+        publisher: { "@id": ORGANIZATION_ID, name: ORGANIZATION_NAME },
+        about: {
+          "@type": "Place",
+          name: "San Francisco Bay Area, CA",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${SITE_ORIGIN}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Research",
+            item: canonicalUrl(RESEARCH_HUB_PATH),
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "November Report",
+            item: url,
+          },
         ],
-    };
+      },
+    ],
+  };
 }
