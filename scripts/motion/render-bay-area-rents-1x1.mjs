@@ -50,6 +50,8 @@ const fontBase64 = fs.readFileSync(findInterFont()).toString("base64");
 /**
  * Combined Crexi + Zillow deduplicated monthly median asking rents (Nov '25 – Nov '26)
  * for 5–50 unit mid-market 1-bedroom apartments (unfurnished).
+ * Source: OpenMidmarket Monthly November 2026 dataset (median overlap ratio splice,
+ * continuous 13-month series with no September gap).
  */
 const MONTHS = [
   "Nov ’25",
@@ -83,38 +85,33 @@ const HEADER_MONTHS = [
   "Nov 2026",
 ];
 
-// Editorial institutional palette — distinct luminance/hue separation on matte obsidian
 const RAW_RENT_SERIES = [
   {
     key: "SF",
     name: "San Francisco",
     color: "#3b82f6",
-    strokeWidth: 4.2,
-    hero: true,
+    strokeWidth: 4.0,
     rents: [3274, 3174, 3331, 3295, 3495, 3595, 3598, 3795, 3995, 4350, 4279, 4200, 4295],
   },
   {
     key: "SC",
     name: "Santa Clara",
     color: "#14b8a6",
-    strokeWidth: 2.9,
-    hero: false,
+    strokeWidth: 3.2,
     rents: [2317, 2424, 2340, 2250, 2400, 2425, 2402, 2428, 2442, 2532, 2478, 2500, 2595],
   },
   {
     key: "SM",
     name: "San Mateo",
-    color: "#7dd3fc",
-    strokeWidth: 2.9,
-    hero: false,
+    color: "#0ea5e9",
+    strokeWidth: 3.2,
     rents: [2592, 2545, 2488, 2500, 2718, 2700, 2695, 2850, 2800, 2798, 2769, 2750, 2800],
   },
   {
     key: "AL",
     name: "Alameda",
     color: "#f59e0b",
-    strokeWidth: 2.9,
-    hero: false,
+    strokeWidth: 3.2,
     rents: [1990, 1990, 2095, 1950, 2100, 2150, 2125, 2100, 2095, 2095, 2048, 2095, 2050],
   },
 ];
@@ -138,7 +135,6 @@ const SERIES_DATA = RAW_RENT_SERIES.map((s) => {
     name: s.name,
     color: s.color,
     strokeWidth: s.strokeWidth,
-    hero: s.hero,
     pcts: smoothInterior(rawPcts, SMOOTH_PASSES),
   };
 });
@@ -159,7 +155,7 @@ const HTML = `<!DOCTYPE html>
     width: 1080px;
     height: 1080px;
     overflow: hidden;
-    background: #0a0c10;
+    background: #0c0e12;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   }
   canvas {
@@ -178,23 +174,32 @@ const MONTHS = ${JSON.stringify(MONTHS)};
 const HEADER_MONTHS = ${JSON.stringify(HEADER_MONTHS)};
 const SERIES_DATA = ${JSON.stringify(SERIES_DATA)};
 const SHOW_Q3_PEAK = ${JSON.stringify(SHOW_Q3_PEAK)};
-const MAX_M = MONTHS.length - 1; // 12
+const MAX_M = MONTHS.length - 1; // 12 (Nov '25 = 0 -> Nov '26 = 12)
 
-// Fritsch-Carlson monotone cubic Hermite spline (D3 curveMonotoneX / Recharts monotone)
+// Fritsch-Carlson monotone cubic Hermite spline (matches D3 curveMonotoneX / Recharts monotone)
+// Guarantees smooth, natural curves through every monthly point with zero artificial overshoot.
 function buildMonotoneSampler(ys) {
   const n = ys.length;
   const d = new Array(n - 1);
-  for (let i = 0; i < n - 1; i++) d[i] = ys[i + 1] - ys[i];
+  for (let i = 0; i < n - 1; i++) {
+    d[i] = ys[i + 1] - ys[i];
+  }
   const m = new Array(n).fill(0);
   m[0] = d[0];
   m[n - 1] = d[n - 2];
   for (let i = 1; i < n - 1; i++) {
-    if (d[i - 1] * d[i] <= 0) m[i] = 0;
-    else m[i] = (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i]);
+    if (d[i - 1] * d[i] <= 0) {
+      m[i] = 0;
+    } else {
+      // Harmonic mean of adjacent slopes
+      m[i] = (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i]);
+    }
   }
+  // Fritsch-Carlson monotonicity clamp
   for (let i = 0; i < n - 1; i++) {
     if (Math.abs(d[i]) < 1e-9) {
-      m[i] = 0; m[i + 1] = 0;
+      m[i] = 0;
+      m[i + 1] = 0;
     } else {
       const a = m[i] / d[i];
       const b = m[i + 1] / d[i];
@@ -206,43 +211,49 @@ function buildMonotoneSampler(ys) {
       }
     }
   }
+
   return function sample(x) {
     const cx = Math.max(0, Math.min(n - 1, x));
     const i = Math.min(n - 2, Math.floor(cx));
     const t = cx - i;
-    const t2 = t * t, t3 = t2 * t;
-    return (2*t3 - 3*t2 + 1)*ys[i] + (t3 - 2*t2 + t)*m[i] + (-2*t3 + 3*t2)*ys[i + 1] + (t3 - t2)*m[i + 1];
+    const t2 = t * t;
+    const t3 = t2 * t;
+    const h00 = 2 * t3 - 3 * t2 + 1;
+    const h10 = t3 - 2 * t2 + t;
+    const h01 = -2 * t3 + 3 * t2;
+    const h11 = t3 - t2;
+    return h00 * ys[i] + h10 * m[i] + h01 * ys[i + 1] + h11 * m[i + 1];
   };
 }
 
-const SERIES = SERIES_DATA.map(s => ({ ...s, sample: buildMonotoneSampler(s.pcts) }));
+const SERIES = SERIES_DATA.map(s => ({
+  ...s,
+  sample: buildMonotoneSampler(s.pcts),
+}));
 
+// Canvas setup (2x supersampled for razor-sharp text & curves)
 const canvas = document.getElementById("c");
 const ctx = canvas.getContext("2d");
 ctx.scale(2, 2);
 
 const W = 1080, H = 1080;
-const PLOT_LEFT = 106;
-const PLOT_RIGHT = 836;
-const PLOT_TOP = 192;
-const PLOT_BOTTOM = 846;
+const PLOT_LEFT = 108;
+const PLOT_RIGHT = 842;
+const PLOT_TOP = 186;
+const PLOT_BOTTOM = 852;
 const PLOT_W = PLOT_RIGHT - PLOT_LEFT;
 const PLOT_H = PLOT_BOTTOM - PLOT_TOP;
 
 const Y_MIN = -5;
 const Y_MAX = 35;
 const pctToY = pct => PLOT_BOTTOM - ((pct - Y_MIN) / (Y_MAX - Y_MIN)) * PLOT_H;
-const ZERO_Y = pctToY(0);
 
-// Smooth cubic ease-out helper
-const easeOutCubic = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
-
-// Persistent smoothed right-edge label positions
+// Persistent smoothed label Y positions so crossovers glide organically without snapping
 const labelDisplayY = {};
 for (const s of SERIES) labelDisplayY[s.key] = null;
 
 function resolveLabelPositions(currentM, snap = false) {
-  const minGap = 50;
+  const minGap = 48;
   const items = SERIES.map(s => ({
     key: s.key,
     targetY: pctToY(s.sample(currentM)),
@@ -250,7 +261,7 @@ function resolveLabelPositions(currentM, snap = false) {
   items.sort((a, b) => a.targetY - b.targetY);
 
   const goal = items.map(it => it.targetY);
-  for (let pass = 0; pass < 16; pass++) {
+  for (let pass = 0; pass < 14; pass++) {
     for (let i = 0; i < goal.length - 1; i++) {
       const diff = goal[i + 1] - goal[i];
       if (diff < minGap) {
@@ -259,8 +270,8 @@ function resolveLabelPositions(currentM, snap = false) {
         goal[i + 1] += push;
       }
     }
-    const topBound = PLOT_TOP + 8;
-    const botBound = PLOT_BOTTOM - 18;
+    const topBound = PLOT_TOP + 6;
+    const botBound = PLOT_BOTTOM - 16;
     if (goal[0] < topBound) {
       const shift = topBound - goal[0];
       for (let i = 0; i < goal.length; i++) goal[i] += shift;
@@ -284,23 +295,19 @@ function resolveLabelPositions(currentM, snap = false) {
   return out;
 }
 
-// 13.0s total: crisp 0.45s entrance overlapping unfold (0.1s -> 8.8s) + 3.4s hold + 0.8s fade
+// Faster, snappier pacing: 8.6s active unfold (~0.72s/mo) + 3.6s hold + 0.8s fade = 13.0s total
 const TOTAL_SEC = 13.0;
-const UNFOLD_START = 0.08;
-const UNFOLD_END = 8.8;
+const UNFOLD_END = 8.6;
 const FADE_START = 12.2;
 
 function timeToMonth(t) {
-  if (t <= UNFOLD_START) return 0.32;
   if (t >= UNFOLD_END) return MAX_M;
-  const u = (t - UNFOLD_START) / (UNFOLD_END - UNFOLD_START);
-  // Subtle S-curve launch + steady editorial flow + precision settle at Nov '26
-  const ease = u < 0.08
-    ? (u / 0.08) * (u / 0.08) * 0.04
-    : u < 0.86
-      ? 0.04 + ((u - 0.08) / 0.78) * 0.87
-      : 0.91 + 0.09 * (1 - Math.pow(1 - (u - 0.86) / 0.14, 2.3));
-  return 0.32 + (MAX_M - 0.32) * ease;
+  const u = Math.max(0, Math.min(1, t / UNFOLD_END));
+  // Brisk continuous flow with a subtle smooth settle into Nov '26
+  const ease = u < 0.86
+    ? (u / 0.86) * 0.91
+    : 0.91 + 0.09 * (1 - Math.pow(1 - (u - 0.86) / 0.14, 2.2));
+  return 0.35 + (MAX_M - 0.35) * ease;
 }
 
 function fmtPct(v) {
@@ -308,37 +315,9 @@ function fmtPct(v) {
   return (v > 0 ? "+" : "") + v.toFixed(1) + "%";
 }
 
-function drawHeroAreaWash(series, currentM, alpha) {
-  const steps = Math.max(60, Math.ceil(currentM * 55));
-  ctx.save();
-  ctx.globalAlpha *= alpha;
-  ctx.beginPath();
-  let minY = ZERO_Y;
-  for (let i = 0; i <= steps; i++) {
-    const m = (currentM * i) / steps;
-    const x = PLOT_LEFT + (m / currentM) * PLOT_W;
-    const y = pctToY(series.sample(m));
-    if (y < minY) minY = y;
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.lineTo(PLOT_RIGHT, ZERO_Y);
-  ctx.lineTo(PLOT_LEFT, ZERO_Y);
-  ctx.closePath();
-
-  const grad = ctx.createLinearGradient(0, Math.min(minY, PLOT_TOP + 20), 0, ZERO_Y);
-  grad.addColorStop(0, "rgba(59, 130, 246, 0.13)");
-  grad.addColorStop(0.55, "rgba(59, 130, 246, 0.04)");
-  grad.addColorStop(1, "rgba(59, 130, 246, 0.0)");
-  ctx.fillStyle = grad;
-  ctx.fill();
-  ctx.restore();
-}
-
-function drawContinuousCurve(series, currentM, alpha) {
+function drawContinuousCurve(series, currentM) {
   const steps = Math.max(48, Math.ceil(currentM * 55));
   ctx.save();
-  ctx.globalAlpha *= alpha;
   ctx.beginPath();
   for (let i = 0; i <= steps; i++) {
     const m = (currentM * i) / steps;
@@ -359,55 +338,38 @@ window.renderFrame = function(frameIdx, fps) {
   const t = frameIdx / fps;
   const currentM = timeToMonth(t);
 
-  // Subtle opening entrance & clean loop-out fade
-  const introHeader = easeOutCubic(t / 0.45);
-  const introChart = easeOutCubic((t - 0.05) / 0.40);
-  const introCurves = easeOutCubic((t - 0.08) / 0.35);
   const masterAlpha = t < FADE_START
     ? 1.0
     : Math.max(0, 1 - (t - FADE_START) / (TOTAL_SEC - FADE_START));
 
-  // Rich matte obsidian canvas (higher contrast & cleaner editorial depth)
+  // Pure flat OpenMidmarket obsidian canvas
   ctx.globalAlpha = 1;
-  ctx.fillStyle = "#0a0c10";
+  ctx.fillStyle = "#0c0e12";
   ctx.fillRect(0, 0, W, H);
 
   if (masterAlpha <= 0.001) return;
   ctx.save();
   ctx.globalAlpha = masterAlpha;
 
-  // --- 1. Tight Editorial Header (FT / Bloomberg typography) ---
-  const headerDy = (1 - introHeader) * 8;
-  ctx.save();
-  ctx.globalAlpha = masterAlpha * introHeader;
-
+  // --- 1. Minimal Editorial Header ---
   ctx.fillStyle = "#f8fafc";
   ctx.font = "500 38px Inter";
-  ctx.letterSpacing = "-1.1px";
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
-  ctx.fillText("Multifamily Bay Area Rent Trends", 64, 90 + headerDy);
+  ctx.fillText("Multifamily Bay Area Rent Trends", 64, 90);
 
-  ctx.fillStyle = "#848e9c";
-  ctx.font = "400 17.5px Inter";
-  ctx.letterSpacing = "-0.15px";
-  ctx.fillText("1-bedroom median asking rent by county, YoY % change", 64, 122 + headerDy);
+  ctx.fillStyle = "#8b949e";
+  ctx.font = "400 18px Inter";
+  ctx.fillText("1-bedroom median asking rent by county, YoY % change", 64, 122);
 
-  // Top-right current month readout (brightens subtly once Nov 2026 locks in)
+  // Top-right quiet current month indicator
   const monthIdx = Math.min(MAX_M, Math.floor(currentM + 0.001));
-  const settled = t >= UNFOLD_END ? Math.min(1, (t - UNFOLD_END) / 0.5) : 0;
-  ctx.fillStyle = settled > 0.5 ? "#cbd5e1" : "#848e9c";
-  ctx.font = "500 21px Inter";
-  ctx.letterSpacing = "-0.3px";
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "500 22px Inter";
   ctx.textAlign = "right";
-  ctx.fillText(HEADER_MONTHS[monthIdx], 1016, 89 + headerDy);
-  ctx.letterSpacing = "0px";
-  ctx.restore();
+  ctx.fillText(HEADER_MONTHS[monthIdx], 1016, 88);
 
-  // --- 2. Precision Y-Axis & Hairline Grid ---
-  ctx.save();
-  ctx.globalAlpha = masterAlpha * introChart;
-
+  // --- 2. Fixed Honest Y-Axis (-5% to +35%) & Hairline Horizontal Grid ---
   const yTicks = [-5, 0, 5, 10, 15, 20, 25, 30, 35];
   for (const tick of yTicks) {
     const y = Math.round(pctToY(tick)) + 0.5;
@@ -415,42 +377,34 @@ window.renderFrame = function(frameIdx, fps) {
     ctx.moveTo(PLOT_LEFT, y);
     ctx.lineTo(PLOT_RIGHT, y);
     if (tick === 0) {
-      ctx.strokeStyle = "#333f52";
-      ctx.lineWidth = 1.25;
+      ctx.strokeStyle = "#364154";
+      ctx.lineWidth = 1.5;
     } else if (tick === -5) {
-      ctx.strokeStyle = "#202736";
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = "#262e3d";
+      ctx.lineWidth = 1.25;
     } else {
-      ctx.strokeStyle = "#151a24";
+      ctx.strokeStyle = "#181d26";
       ctx.lineWidth = 1;
     }
     ctx.stroke();
 
-    ctx.fillStyle = tick === 0 ? "#94a3b8" : "#647080";
-    ctx.font = (tick === 0 ? "500" : "400") + " 14.5px Inter";
+    ctx.fillStyle = tick === 0 ? "#94a3b8" : "#7d8590";
+    ctx.font = (tick === 0 ? "500" : "400") + " 15px Inter";
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
     const lbl = tick === 0 ? "0%" : (tick > 0 ? "+" + tick + "%" : tick + "%");
     ctx.fillText(lbl, PLOT_LEFT - 16, y);
   }
 
-  // Crisp left Y-axis hairline
+  // Left Y-axis hairline
   ctx.beginPath();
   ctx.moveTo(PLOT_LEFT + 0.5, PLOT_TOP);
   ctx.lineTo(PLOT_LEFT + 0.5, PLOT_BOTTOM);
-  ctx.strokeStyle = "#262f3f";
-  ctx.lineWidth = 1.25;
+  ctx.strokeStyle = "#2d3544";
+  ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  // Whisper-thin right-edge live playhead rail (all 4 leading dots ride on this axis)
-  ctx.beginPath();
-  ctx.moveTo(PLOT_RIGHT + 0.5, PLOT_TOP);
-  ctx.lineTo(PLOT_RIGHT + 0.5, PLOT_BOTTOM);
-  ctx.strokeStyle = "#1a212e";
-  ctx.lineWidth = 1;
-  ctx.stroke();
-
-  // --- 3. Dynamically Compressing X-Axis Month Ticks ---
+  // --- 3. Dynamically Compressing X-Axis Month Ticks (Nov '25 -> Nov '26, no gaps!) ---
   ctx.textAlign = "center";
   ctx.textBaseline = "top";
   for (let m = 0; m <= MAX_M; m++) {
@@ -463,30 +417,34 @@ window.renderFrame = function(frameIdx, fps) {
         ? Math.min(1, Math.max(0, (currentM - (MAX_M - 0.3)) / 0.3))
         : Math.min(1, (age + 0.14) / 0.24);
 
-    if (m > 0 && x - PLOT_LEFT < 44) continue;
+    if (m > 0 && x - PLOT_LEFT < 42) continue;
 
     ctx.save();
-    ctx.globalAlpha = masterAlpha * introChart * tickAlpha;
+    ctx.globalAlpha = masterAlpha * tickAlpha;
     ctx.beginPath();
     ctx.moveTo(Math.round(x) + 0.5, PLOT_BOTTOM);
-    ctx.lineTo(Math.round(x) + 0.5, PLOT_BOTTOM + 6);
-    ctx.strokeStyle = "#313b4d";
-    ctx.lineWidth = 1.2;
+    ctx.lineTo(Math.round(x) + 0.5, PLOT_BOTTOM + 7);
+    ctx.strokeStyle = "#3b4454";
+    ctx.lineWidth = 1.25;
     ctx.stroke();
 
-    ctx.fillStyle = (m === monthIdx && currentM < MAX_M) ? "#cbd5e1" : "#6b7685";
-    ctx.font = "500 13.5px Inter";
+    ctx.fillStyle = (m === monthIdx && currentM < MAX_M) ? "#cbd5e1" : "#7d8590";
+    ctx.font = "500 14px Inter";
     ctx.fillText(MONTHS[m], x, PLOT_BOTTOM + 14);
     ctx.restore();
   }
 
-  // Optional Q3 peak dashed divider (only on unsmoothed / 1-pass cuts)
+  // --- 3b. Subtle vertical dashed Q3 peak marker (only when curve has a real Q3 local peak) ---
   if (SHOW_Q3_PEAK) {
     const sfSeries = SERIES.find(item => item.key === "SF");
-    let peakM = 9, peakVal = -Infinity;
+    let peakM = 9; // Aug '26 default (m=9 in Nov '25..Nov '26)
+    let peakVal = -Infinity;
     for (let m = 7; m <= 10; m += 0.05) {
       const v = sfSeries.sample(m);
-      if (v > peakVal) { peakVal = v; peakM = m; }
+      if (v > peakVal) {
+        peakVal = v;
+        peakM = m;
+      }
     }
     if (currentM > peakM + 0.12) {
       const peakX = Math.round(PLOT_LEFT + (peakM / currentM) * PLOT_W) + 0.5;
@@ -500,6 +458,7 @@ window.renderFrame = function(frameIdx, fps) {
       ctx.strokeStyle = "#2b3444";
       ctx.lineWidth = 1;
       ctx.stroke();
+
       ctx.setLineDash([]);
       ctx.fillStyle = "#64748b";
       ctx.font = "500 13px Inter";
@@ -509,94 +468,56 @@ window.renderFrame = function(frameIdx, fps) {
       ctx.restore();
     }
   }
-  ctx.restore();
 
-  // --- 4. Architectural Area Wash (Hero SF only) + 4 Crisp Unbroken Curves ---
-  const sfSeries = SERIES.find(item => item.key === "SF");
-  drawHeroAreaWash(sfSeries, currentM, introCurves);
-
+  // --- 4. Draw All 4 Unbroken Continuous Curves (AL/SM/SC first, SF on top) ---
   const drawOrder = ["AL", "SM", "SC", "SF"];
   for (const key of drawOrder) {
     const s = SERIES.find(item => item.key === key);
-    drawContinuousCurve(s, currentM, introCurves);
+    drawContinuousCurve(s, currentM);
   }
 
-  // --- 5. Leading-Edge Dots + Precision Geometric Halo + Editorial Right Labels ---
+  // --- 5. Leading-Edge Dots + Smooth Collision-Free Right-Edge Labels ---
   const labelPos = resolveLabelPositions(currentM, frameIdx === 0);
 
-  // Identify current #1 leader for subtle visual emphasis
-  let leaderKey = "SF", leaderVal = -Infinity;
-  for (const s of SERIES) {
-    const v = s.sample(currentM);
-    if (v > leaderVal) { leaderVal = v; leaderKey = s.key; }
-  }
-
-  ctx.save();
-  ctx.globalAlpha = masterAlpha * introCurves;
   for (const key of drawOrder) {
     const s = SERIES.find(item => item.key === key);
     const val = s.sample(currentM);
     const dotY = pctToY(val);
     const lblY = labelPos[key].y;
 
-    // Subtle orthogonal/angled leader hair when labels separate during tight crossovers
     if (Math.abs(lblY - dotY) > 3.5) {
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(PLOT_RIGHT + 8, dotY);
-      ctx.lineTo(PLOT_RIGHT + 20, lblY);
+      ctx.lineTo(PLOT_RIGHT + 18, lblY);
       ctx.strokeStyle = s.color;
-      ctx.globalAlpha = masterAlpha * introCurves * 0.42;
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Crisp geometric breathing ring on SF hero dot once it breaks out past +15%
-    if (key === "SF" && val > 15) {
-      const breakout = Math.min(1, (val - 15) / 10);
-      const pulse = 0.5 + 0.5 * Math.sin((t - 4.0) * 2.6);
-      const ringR = 9.5 + pulse * 3.5;
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(PLOT_RIGHT, dotY, ringR, 0, Math.PI * 2);
-      ctx.strokeStyle = s.color;
-      ctx.globalAlpha = masterAlpha * breakout * (0.42 - pulse * 0.22);
+      ctx.globalAlpha = masterAlpha * 0.45;
       ctx.lineWidth = 1.25;
       ctx.stroke();
       ctx.restore();
     }
 
-    // Crisp leading dot on the playhead rail
     ctx.beginPath();
-    ctx.arc(PLOT_RIGHT, dotY, key === "SF" ? 5.2 : 4.2, 0, Math.PI * 2);
+    ctx.arc(PLOT_RIGHT, dotY, key === "SF" ? 5.5 : 4.5, 0, Math.PI * 2);
     ctx.fillStyle = s.color;
     ctx.fill();
     ctx.lineWidth = 2;
-    ctx.strokeStyle = "#0a0c10";
+    ctx.strokeStyle = "#0c0e12";
     ctx.stroke();
 
-    // Two-line editorial right-edge label (crisp contrast hierarchy)
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.letterSpacing = "-0.1px";
-    ctx.fillStyle = key === "SF" ? "#e2e8f0" : "#8b95a5";
-    ctx.font = (key === "SF" ? "600" : "500") + " 14.5px Inter";
-    ctx.fillText(s.name, PLOT_RIGHT + 24, lblY - 10);
+    ctx.fillStyle = key === "SF" ? "#e2e8f0" : "#94a3b8";
+    ctx.font = (key === "SF" ? "600" : "500") + " 15px Inter";
+    ctx.fillText(s.name, PLOT_RIGHT + 22, lblY - 9);
 
-    ctx.letterSpacing = "-0.4px";
-    ctx.fillStyle = key === "SF" ? "#60a5fa" : s.color;
-    ctx.font = (key === "SF" ? "600 20px Inter" : "600 18.5px Inter");
-    ctx.fillText(fmtPct(val), PLOT_RIGHT + 24, lblY + 11);
-    ctx.letterSpacing = "0px";
+    ctx.fillStyle = s.color;
+    ctx.font = "600 18px Inter";
+    ctx.fillText(fmtPct(val), PLOT_RIGHT + 22, lblY + 12);
   }
-  ctx.restore();
 
-  // --- 6. Subtle Hairline Separator + Live-Ticking Bottom Legend ---
-  ctx.save();
-  ctx.globalAlpha = masterAlpha * introChart;
-
-  const legendY = 942;
+  // --- 6. Bottom Live-Ticking Legend ---
+  const legendY = 944;
   const legendCols = [
     { key: "SF", x: 64 },
     { key: "SC", x: 320 },
@@ -606,43 +527,36 @@ window.renderFrame = function(frameIdx, fps) {
   for (const col of legendCols) {
     const s = SERIES.find(item => item.key === col.key);
     const val = s.sample(currentM);
-    const isLeader = col.key === leaderKey;
-
-    // Crisp rounded-2 swatch
     ctx.fillStyle = s.color;
-    ctx.beginPath();
-    ctx.roundRect(col.x, legendY - 5, 10, 10, 2);
-    ctx.fill();
+    ctx.fillRect(col.x, legendY - 5, 10, 10);
 
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillStyle = isLeader ? "#cbd5e1" : "#848e9c";
-    ctx.font = "400 15.5px Inter";
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "400 16px Inter";
     const nameStr = s.name + "  ";
     ctx.fillText(nameStr, col.x + 18, legendY);
     const nameW = ctx.measureText(nameStr).width;
 
-    ctx.fillStyle = isLeader ? "#ffffff" : "#cbd5e1";
-    ctx.font = "600 15.5px Inter";
+    ctx.fillStyle = "#f1f5f9";
+    ctx.font = "600 16px Inter";
     ctx.fillText(fmtPct(val), col.x + 18 + nameW, legendY);
   }
 
   // --- 7. Quiet Institutional Footer & OpenMidmarket Mark ---
-  const footY = 1018;
-  ctx.fillStyle = "#525b68";
+  const footY = 1020;
+  ctx.fillStyle = "#57606a";
   ctx.font = "400 13.5px Inter";
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
   ctx.fillText("Source: OpenMidmarket (Nov 2026) · 5–50 unit apartments", 64, footY);
 
   ctx.textAlign = "right";
-  ctx.fillStyle = "#8b95a5";
+  ctx.fillStyle = "#94a3b8";
   ctx.font = "600 15px Inter";
-  ctx.letterSpacing = "-0.25px";
   const wm = "OpenMidmarket";
   const wmW = ctx.measureText(wm).width;
   ctx.fillText(wm, 1016, footY);
-  ctx.letterSpacing = "0px";
 
   const badgeX = 1016 - wmW - 28;
   const badgeY = footY - 10;
@@ -655,7 +569,6 @@ window.renderFrame = function(frameIdx, fps) {
   ctx.textAlign = "center";
   ctx.fillText("OM", badgeX + 10, footY + 0.5);
 
-  ctx.restore();
   ctx.restore();
 };
 
