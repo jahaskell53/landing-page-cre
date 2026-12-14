@@ -1290,7 +1290,7 @@ export function MonthlyReportClient() {
                     {row.county}
                   </h3>
                 </div>
-                <div className="grid grid-cols-2 gap-4 tabular-nums sm:col-span-3 sm:grid-cols-1 sm:gap-3">
+                <div className="grid grid-cols-3 gap-3 tabular-nums sm:col-span-3 sm:grid-cols-1 sm:gap-3">
                   <div>
                     <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">
                       {row.metric1}
@@ -1305,6 +1305,14 @@ export function MonthlyReportClient() {
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">
                       {row.label2}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+                      {row.metric3}
+                    </p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      {row.label3}
                     </p>
                   </div>
                 </div>

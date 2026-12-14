@@ -620,10 +620,12 @@ export const RENT_TAKEAWAYS = [
 export const ECONOMY_SIGNALS = [
   {
     county: "San Francisco",
-    metric1: "+13,200 (+1.2%)",
-    label1: "Net jobs added (YoY)",
-    metric2: "3.7%",
-    label2: "Unemployment",
+    metric1: "+1.2% YoY",
+    label1: "Net jobs added",
+    metric2: "+13,200",
+    label2: "Absolute net jobs added",
+    metric3: "3.7%",
+    label3: "Unemployment",
     summary:
       "AI growth supports the top end, while mid-market renters push back above $4,200.",
     detail:
@@ -631,10 +633,12 @@ export const ECONOMY_SIGNALS = [
   },
   {
     county: "San Mateo",
-    metric1: "+13,200 (+1.2%)",
-    label1: "Net jobs added (YoY)",
-    metric2: "3.6%",
-    label2: "Unemployment",
+    metric1: "+1.2% YoY",
+    label1: "Net jobs added",
+    metric2: "+13,200",
+    label2: "Absolute net jobs added",
+    metric3: "3.6%",
+    label3: "Unemployment",
     summary:
       "AI office demand spreads south as SF commuters follow lower rents.",
     detail:
@@ -642,10 +646,12 @@ export const ECONOMY_SIGNALS = [
   },
   {
     county: "Santa Clara",
-    metric1: "+23,700 (+2.0%)",
-    label1: "Net jobs added (YoY)",
-    metric2: "3.9%",
-    label2: "Unemployment",
+    metric1: "+2.0% YoY",
+    label1: "Net jobs added",
+    metric2: "+23,700",
+    label2: "Absolute net jobs added",
+    metric3: "3.9%",
+    label3: "Unemployment",
     summary:
       "Fastest job growth in the Bay Area, concentrated in north county.",
     detail:
@@ -653,10 +659,12 @@ export const ECONOMY_SIGNALS = [
   },
   {
     county: "Alameda",
-    metric1: "+5,500 (+0.5%)",
-    label1: "Net jobs added (YoY)",
-    metric2: "4.3%",
-    label2: "Unemployment",
+    metric1: "+0.5% YoY",
+    label1: "Net jobs added",
+    metric2: "+5,500",
+    label2: "Absolute net jobs added",
+    metric3: "4.3%",
+    label3: "Unemployment",
     summary:
       "Slow local hiring, offset by renters priced out of San Francisco.",
     detail:
