@@ -29,8 +29,12 @@ import {
   TOOLTIP_MONTHS,
   TOP_HIRING_EMPLOYERS,
   TOP_WARN_LAYOFFS,
+  UNEMPLOYMENT_GAP_INDEX,
+  UNEMPLOYMENT_MONTHS,
   UNEMPLOYMENT_SA_SERIES,
   UNEMPLOYMENT_SERIES,
+  UNEMPLOYMENT_TOOLTIP_MONTHS,
+  UNEMPLOYMENT_VISIBLE_MONTH_INDICES,
   VISIBLE_MONTH_INDICES,
   ZILLOW_RENT_SERIES,
   ZILLOW_VOLUME_SERIES,
@@ -1409,10 +1413,18 @@ export function MonthlyReportClient() {
 
             <SmoothCountyChart
               series={employmentSeries}
-              labels={EMPLOYMENT_MONTHS}
-              tooltipLabels={EMPLOYMENT_TOOLTIP_MONTHS}
-              visibleIndices={EMPLOYMENT_VISIBLE_MONTH_INDICES}
-              gapIndex={null}
+              labels={isUnempView ? UNEMPLOYMENT_MONTHS : EMPLOYMENT_MONTHS}
+              tooltipLabels={
+                isUnempView
+                  ? UNEMPLOYMENT_TOOLTIP_MONTHS
+                  : EMPLOYMENT_TOOLTIP_MONTHS
+              }
+              visibleIndices={
+                isUnempView
+                  ? UNEMPLOYMENT_VISIBLE_MONTH_INDICES
+                  : EMPLOYMENT_VISIBLE_MONTH_INDICES
+              }
+              gapIndex={isUnempView ? UNEMPLOYMENT_GAP_INDEX : null}
               height={235}
               yMinOverride={
                 isUnempView
@@ -1461,8 +1473,8 @@ export function MonthlyReportClient() {
               ariaLabel={
                 isUnempView
                   ? isUnempSa
-                    ? "Monthly seasonally adjusted metro unemployment rate chart across Bay Area areas, January to October 2026"
-                    : "Monthly unadjusted county unemployment rate chart across four Bay Area counties, January to October 2026"
+                    ? "Monthly seasonally adjusted metro unemployment rate chart across Bay Area areas, November 2024 to October 2026"
+                    : "Monthly unadjusted county unemployment rate chart across four Bay Area counties, November 2024 to October 2026"
                   : isJobCountView
                     ? "Monthly nonfarm payroll year-over-year net jobs added chart across Bay Area metro areas, January to October 2026"
                     : "Monthly nonfarm payroll year-over-year growth chart across Bay Area metro areas, January to October 2026"
@@ -1472,8 +1484,8 @@ export function MonthlyReportClient() {
             <p className="mt-5 text-xs text-gray-400 dark:text-gray-500">
               {isUnempView
                 ? isUnempSa
-                  ? "LAUS monthly unemployment rate (seasonally adjusted, Jan–Oct 2026). CA EDD / BLS publish seasonally adjusted LAUS by metro area: SF & San Mateo share SF–San Mateo–Redwood City MD; Santa Clara tracks San Jose–Sunnyvale–Santa Clara MSA; Alameda tracks Oakland–Fremont–Berkeley MD."
-                  : "LAUS monthly county unemployment rate (not seasonally adjusted, Jan–Oct 2026 · Nov county print releases Dec 18). Source: CA EDD / BLS."
+                  ? "LAUS monthly unemployment rate (seasonally adjusted, Nov 2024–Oct 2026; dashed gap marks Oct 2025 when no BLS/EDD print was published). CA EDD / BLS publish seasonally adjusted LAUS by metro area: SF & San Mateo share SF–San Mateo–Redwood City MD; Santa Clara tracks San Jose–Sunnyvale–Santa Clara MSA; Alameda tracks Oakland–Fremont–Berkeley MD."
+                  : "LAUS monthly county unemployment rate (not seasonally adjusted, Nov 2024–Oct 2026; dashed gap marks Oct 2025 when no BLS/EDD print was published · Nov county print releases Dec 18). Source: CA EDD / BLS."
                 : "CES Total Nonfarm payroll YoY change (not seasonally adjusted, Jan–Oct 2026). SF & San Mateo share SF–San Mateo–Redwood City MD; Alameda tracks Oakland–Fremont–Berkeley MD; Santa Clara tracks San Jose–Sunnyvale–Santa Clara MSA. Source: CA EDD / BLS."}
             </p>
             <div className="mt-5 border-t border-gray-200/70 pt-5 dark:border-gray-800">
