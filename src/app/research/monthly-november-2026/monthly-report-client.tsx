@@ -1026,7 +1026,7 @@ export function MonthlyReportClient() {
               <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                 {isRelativeRent
                   ? "County Rent Trends (YTD)"
-                  : "Median Asking Rent"}
+                  : "County Median Asking Rent"}
               </h3>
               <div className="flex flex-wrap gap-2">
                 <SegmentedSwitch
@@ -1139,11 +1139,11 @@ export function MonthlyReportClient() {
               <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                 {supplyMode === "inv"
                   ? isRelativeSupply
-                    ? "Weekly Inventory Change"
-                    : "Weekly Inventory"
+                    ? "County Weekly Inventory Change"
+                    : "County Weekly Inventory"
                   : isRelativeSupply
-                    ? "Price Cuts Change"
-                    : "Share of Listings Cutting Rent"}
+                    ? "County Price Cuts Change"
+                    : "County Price Cuts"}
               </h3>
               <div className="flex flex-wrap gap-2">
                 <SegmentedSwitch
@@ -1380,11 +1380,11 @@ export function MonthlyReportClient() {
               <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
                 {isUnempView
                   ? isUnempSa
-                    ? "Metro Unemployment Rate (Seasonally Adjusted)"
+                    ? "County Unemployment Rate (Seasonally Adjusted)"
                     : "County Unemployment Rate (Unadjusted)"
                   : isJobCountView
-                    ? "Nonfarm Payroll Net Jobs Added (YoY)"
-                    : "Nonfarm Payroll Growth (YoY)"}
+                    ? "County Net Jobs Added (YoY)"
+                    : "County Net Jobs Growth (YoY)"}
               </h3>
               <div className="flex flex-wrap gap-2">
                 <SegmentedSwitch
