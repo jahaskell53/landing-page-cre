@@ -14,6 +14,7 @@ const smoothArg = args.find((a) => a.startsWith("--smooth="));
 const SMOOTH_PASSES = smoothArg ? Math.max(0, parseInt(smoothArg.split("=")[1], 10) || 0) : 2;
 const SHOW_Q3_PEAK = !args.includes("--no-peak") && SMOOTH_PASSES < 2;
 const DYNAMIC_Y = args.includes("--dynamic-y");
+const IS_LIGHT = args.includes("--light");
 const IS_4K = args.includes("--4k");
 const OUT_SIZE = IS_4K ? 2160 : 1080;
 const CRF = IS_4K ? "10" : "15";
@@ -90,32 +91,82 @@ const RAW_RENT_SERIES = [
   {
     key: "SF",
     name: "San Francisco",
-    color: "#3b82f6",
+    color: IS_LIGHT ? "#0f1f4b" : "#3b82f6",
     strokeWidth: 4.0,
     rents: [3274, 3174, 3331, 3295, 3495, 3595, 3598, 3795, 3995, 4350, 4279, 4200, 4295],
   },
   {
     key: "SC",
     name: "Santa Clara",
-    color: "#14b8a6",
+    color: IS_LIGHT ? "#0d9488" : "#14b8a6",
     strokeWidth: 3.2,
     rents: [2317, 2424, 2340, 2250, 2400, 2425, 2402, 2428, 2442, 2532, 2478, 2500, 2595],
   },
   {
     key: "SM",
     name: "San Mateo",
-    color: "#0ea5e9",
+    color: IS_LIGHT ? "#0284c7" : "#0ea5e9",
     strokeWidth: 3.2,
     rents: [2592, 2545, 2488, 2500, 2718, 2700, 2695, 2850, 2800, 2798, 2769, 2750, 2800],
   },
   {
     key: "AL",
     name: "Alameda",
-    color: "#f59e0b",
+    color: IS_LIGHT ? "#d97706" : "#f59e0b",
     strokeWidth: 3.2,
     rents: [1990, 1990, 2095, 1950, 2100, 2150, 2125, 2100, 2095, 2095, 2048, 2095, 2050],
   },
 ];
+
+const THEME = IS_LIGHT
+  ? {
+      bg: "#ffffff",
+      title: "#0f172a",
+      subtitle: "#475569",
+      monthHeader: "#475569",
+      gridZero: "#94a3b8",
+      gridBottom: "#cbd5e1",
+      gridMajor: "#e2e8f0",
+      axisLine: "#cbd5e1",
+      tickMark: "#94a3b8",
+      yLabelZero: "#334155",
+      yLabel: "#64748b",
+      xLabelActive: "#0f172a",
+      xLabel: "#64748b",
+      peakDash: "#cbd5e1",
+      peakLabel: "#64748b",
+      dotStroke: "#ffffff",
+      labelHero: "#0f172a",
+      labelSecondary: "#475569",
+      legendName: "#475569",
+      legendVal: "#0f172a",
+      source: "#64748b",
+      wordmark: "#0f172a",
+    }
+  : {
+      bg: "#0c0e12",
+      title: "#f8fafc",
+      subtitle: "#8b949e",
+      monthHeader: "#94a3b8",
+      gridZero: "#364154",
+      gridBottom: "#262e3d",
+      gridMajor: "#181d26",
+      axisLine: "#2d3544",
+      tickMark: "#3b4454",
+      yLabelZero: "#94a3b8",
+      yLabel: "#7d8590",
+      xLabelActive: "#cbd5e1",
+      xLabel: "#7d8590",
+      peakDash: "#2b3444",
+      peakLabel: "#64748b",
+      dotStroke: "#0c0e12",
+      labelHero: "#e2e8f0",
+      labelSecondary: "#94a3b8",
+      legendName: "#94a3b8",
+      legendVal: "#f1f5f9",
+      source: "#57606a",
+      wordmark: "#94a3b8",
+    };
 
 function smoothInterior(arr, passes) {
   let cur = [...arr];
@@ -156,7 +207,7 @@ const HTML = `<!DOCTYPE html>
     width: 1080px;
     height: 1080px;
     overflow: hidden;
-    background: #0c0e12;
+    background: ${THEME.bg};
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   }
   canvas {
@@ -174,6 +225,7 @@ const HTML = `<!DOCTYPE html>
 const MONTHS = ${JSON.stringify(MONTHS)};
 const HEADER_MONTHS = ${JSON.stringify(HEADER_MONTHS)};
 const SERIES_DATA = ${JSON.stringify(SERIES_DATA)};
+const THEME = ${JSON.stringify(THEME)};
 const SHOW_Q3_PEAK = ${JSON.stringify(SHOW_Q3_PEAK)};
 const DYNAMIC_Y = ${JSON.stringify(DYNAMIC_Y)};
 const MAX_M = MONTHS.length - 1; // 12 (Nov '25 = 0 -> Nov '26 = 12)
@@ -373,9 +425,9 @@ window.renderFrame = function(frameIdx, fps) {
     ? 1.0
     : Math.max(0, 1 - (t - FADE_START) / (TOTAL_SEC - FADE_START));
 
-  // Pure flat OpenMidmarket obsidian canvas
+  // Pure flat canvas
   ctx.globalAlpha = 1;
-  ctx.fillStyle = "#0c0e12";
+  ctx.fillStyle = THEME.bg;
   ctx.fillRect(0, 0, W, H);
 
   if (masterAlpha <= 0.001) return;
@@ -383,19 +435,19 @@ window.renderFrame = function(frameIdx, fps) {
   ctx.globalAlpha = masterAlpha;
 
   // --- 1. Minimal Editorial Header ---
-  ctx.fillStyle = "#f8fafc";
+  ctx.fillStyle = THEME.title;
   ctx.font = "500 36px Inter";
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
   ctx.fillText("Multifamily Bay Area County Rent Trends", 64, 90);
 
-  ctx.fillStyle = "#8b949e";
+  ctx.fillStyle = THEME.subtitle;
   ctx.font = "400 18px Inter";
   ctx.fillText("1-bedroom median asking rent by county, YoY % change", 64, 122);
 
   // Top-right quiet current month indicator
   const monthIdx = Math.min(MAX_M, Math.floor(currentM + 0.001));
-  ctx.fillStyle = "#94a3b8";
+  ctx.fillStyle = THEME.monthHeader;
   ctx.font = "500 22px Inter";
   ctx.textAlign = "right";
   ctx.fillText(HEADER_MONTHS[monthIdx], 1016, 88);
@@ -405,7 +457,6 @@ window.renderFrame = function(frameIdx, fps) {
   for (const tick of yTicks) {
     if (tick > currentYMax + 0.05) continue;
     const y = Math.round(pctToY(tick)) + 0.5;
-    // Fade new upper ticks in smoothly as the Y-axis expands upward
     const tickAlpha = !DYNAMIC_Y || tick <= 10
       ? 1
       : tick === 35
@@ -419,18 +470,18 @@ window.renderFrame = function(frameIdx, fps) {
     ctx.moveTo(PLOT_LEFT, y);
     ctx.lineTo(PLOT_RIGHT, y);
     if (tick === 0) {
-      ctx.strokeStyle = "#364154";
+      ctx.strokeStyle = THEME.gridZero;
       ctx.lineWidth = 1.5;
     } else if (tick === -5) {
-      ctx.strokeStyle = "#262e3d";
+      ctx.strokeStyle = THEME.gridBottom;
       ctx.lineWidth = 1.25;
     } else {
-      ctx.strokeStyle = "#181d26";
+      ctx.strokeStyle = THEME.gridMajor;
       ctx.lineWidth = 1;
     }
     ctx.stroke();
 
-    ctx.fillStyle = tick === 0 ? "#94a3b8" : "#7d8590";
+    ctx.fillStyle = tick === 0 ? THEME.yLabelZero : THEME.yLabel;
     ctx.font = (tick === 0 ? "500" : "400") + " 15px Inter";
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
@@ -443,7 +494,7 @@ window.renderFrame = function(frameIdx, fps) {
   ctx.beginPath();
   ctx.moveTo(PLOT_LEFT + 0.5, PLOT_TOP);
   ctx.lineTo(PLOT_LEFT + 0.5, PLOT_BOTTOM);
-  ctx.strokeStyle = "#2d3544";
+  ctx.strokeStyle = THEME.axisLine;
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
@@ -467,11 +518,11 @@ window.renderFrame = function(frameIdx, fps) {
     ctx.beginPath();
     ctx.moveTo(Math.round(x) + 0.5, PLOT_BOTTOM);
     ctx.lineTo(Math.round(x) + 0.5, PLOT_BOTTOM + 7);
-    ctx.strokeStyle = "#3b4454";
+    ctx.strokeStyle = THEME.tickMark;
     ctx.lineWidth = 1.25;
     ctx.stroke();
 
-    ctx.fillStyle = (m === monthIdx && currentM < MAX_M) ? "#cbd5e1" : "#7d8590";
+    ctx.fillStyle = (m === monthIdx && currentM < MAX_M) ? THEME.xLabelActive : THEME.xLabel;
     ctx.font = "500 14px Inter";
     ctx.fillText(MONTHS[m], x, PLOT_BOTTOM + 14);
     ctx.restore();
@@ -480,7 +531,7 @@ window.renderFrame = function(frameIdx, fps) {
   // --- 3b. Subtle vertical dashed Q3 peak marker (only when curve has a real Q3 local peak) ---
   if (SHOW_Q3_PEAK) {
     const sfSeries = SERIES.find(item => item.key === "SF");
-    let peakM = 9; // Aug '26 default (m=9 in Nov '25..Nov '26)
+    let peakM = 9;
     let peakVal = -Infinity;
     for (let m = 7; m <= 10; m += 0.05) {
       const v = sfSeries.sample(m);
@@ -498,12 +549,12 @@ window.renderFrame = function(frameIdx, fps) {
       ctx.setLineDash([4, 5]);
       ctx.moveTo(peakX, PLOT_TOP);
       ctx.lineTo(peakX, PLOT_BOTTOM);
-      ctx.strokeStyle = "#2b3444";
+      ctx.strokeStyle = THEME.peakDash;
       ctx.lineWidth = 1;
       ctx.stroke();
 
       ctx.setLineDash([]);
-      ctx.fillStyle = "#64748b";
+      ctx.fillStyle = THEME.peakLabel;
       ctx.font = "500 13px Inter";
       ctx.textAlign = "center";
       ctx.textBaseline = "bottom";
@@ -545,16 +596,16 @@ window.renderFrame = function(frameIdx, fps) {
     ctx.fillStyle = s.color;
     ctx.fill();
     ctx.lineWidth = 2;
-    ctx.strokeStyle = "#0c0e12";
+    ctx.strokeStyle = THEME.dotStroke;
     ctx.stroke();
 
     // Clean opaque canvas-matched backing so fast 4-frame rank swaps never produce garbled double-text
-    ctx.fillStyle = "#0c0e12";
+    ctx.fillStyle = THEME.bg;
     ctx.fillRect(PLOT_RIGHT + 19, lblY - 21, 148, 43);
 
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillStyle = key === "SF" ? "#e2e8f0" : "#94a3b8";
+    ctx.fillStyle = key === "SF" ? THEME.labelHero : THEME.labelSecondary;
     ctx.font = (key === "SF" ? "600" : "500") + " 15px Inter";
     ctx.fillText(s.name, PLOT_RIGHT + 22, lblY - 9);
 
@@ -579,27 +630,27 @@ window.renderFrame = function(frameIdx, fps) {
 
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillStyle = "#94a3b8";
+    ctx.fillStyle = THEME.legendName;
     ctx.font = "400 16px Inter";
     const nameStr = s.name + "  ";
     ctx.fillText(nameStr, col.x + 18, legendY);
     const nameW = ctx.measureText(nameStr).width;
 
-    ctx.fillStyle = "#f1f5f9";
+    ctx.fillStyle = THEME.legendVal;
     ctx.font = "600 16px Inter";
     ctx.fillText(fmtPct(val), col.x + 18 + nameW, legendY);
   }
 
   // --- 7. Quiet Institutional Footer & OpenMidmarket Mark ---
   const footY = 1020;
-  ctx.fillStyle = "#57606a";
+  ctx.fillStyle = THEME.source;
   ctx.font = "400 13.5px Inter";
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
   ctx.fillText("Source: OpenMidmarket (Nov 2026) · 5–50 unit apartments", 64, footY);
 
   ctx.textAlign = "right";
-  ctx.fillStyle = "#94a3b8";
+  ctx.fillStyle = THEME.wordmark;
   ctx.font = "600 15px Inter";
   const wm = "OpenMidmarket";
   const wmW = ctx.measureText(wm).width;
