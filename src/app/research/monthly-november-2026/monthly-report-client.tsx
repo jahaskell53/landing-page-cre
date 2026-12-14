@@ -7,7 +7,6 @@ import { RESEARCH_HUB_PATH } from "@/lib/research/bay-area-report";
 import {
   BALLOT_ITEMS,
   BRIEF_SHIFTS,
-  CAP_COMPARE,
   CITY_MOVERS,
   COUNTIES,
   CREXI_MONTHS,
@@ -23,21 +22,16 @@ import {
   INVENTORY_SERIES,
   JOB_GROWTH_COUNT_SERIES,
   JOB_GROWTH_SERIES,
-  LOAN_TERMS,
   MONTHS,
   NON_REIT_INVENTORY_SERIES,
   RENT_CUTS_SERIES,
   RENT_SERIES,
-  SALES_ACTIVE,
-  SALES_CLOSED,
   TOOLTIP_MONTHS,
   TOP_HIRING_EMPLOYERS,
   TOP_WARN_LAYOFFS,
   UNEMPLOYMENT_SERIES,
   VISIBLE_MONTH_INDICES,
   ZONING_ITEMS,
-  type AssetTier,
-  type CapPeriod,
   type CountyKey,
   type EmployerLogoId,
   type MoverWindow,
@@ -47,7 +41,6 @@ import {
 type RentSource = "crexi" | "zillow";
 type RentScale = "abs" | "rel";
 type SupplyMode = "inv" | "cuts";
-type SalesView = "closed" | "active";
 type EmploymentView = "unemp" | "jobs";
 type EmploymentScale = "pct" | "abs";
 type PolicyTab = "ballot" | "zoning";
@@ -917,9 +910,6 @@ export function MonthlyReportClient() {
   const [supplyMode, setSupplyMode] = useState<SupplyMode>("inv");
   const [supplyScale, setSupplyScale] = useState<RentScale>("abs");
   const [moverWindow, setMoverWindow] = useState<MoverWindow>("ytd");
-  const [tier, setTier] = useState<AssetTier>("5-50");
-  const [salesView, setSalesView] = useState<SalesView>("closed");
-  const [capPeriod, setCapPeriod] = useState<CapPeriod>("ttm");
   const [empView, setEmpView] = useState<EmploymentView>("unemp");
   const [empScale, setEmpScale] = useState<EmploymentScale>("pct");
   const [policyTab, setPolicyTab] = useState<PolicyTab>("ballot");
@@ -1045,20 +1035,7 @@ export function MonthlyReportClient() {
     moverWindow === "ytd" ? 20 : 7,
   );
 
-  const capItems = CAP_COMPARE[capPeriod];
-  const capMin = 3.0;
-  const capMax = 8.5;
-  const capW = 720;
-  const capH = 195;
-  const capPad = { t: 24, r: 118, b: 28, l: 112 };
-  const capPlotW = capW - capPad.l - capPad.r;
-  const capPlotH = capH - capPad.t - capPad.b;
-  const capX = (v: number) =>
-    capPad.l + ((v - capMin) / (capMax - capMin)) * capPlotW;
-
-  const loanData = LOAN_TERMS[tier];
   const policyRows = policyTab === "ballot" ? BALLOT_ITEMS : ZONING_ITEMS;
-  const is24 = tier === "2-4";
 
   return (
     <div className="bg-gray-50/70 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
@@ -1107,12 +1084,6 @@ export function MonthlyReportClient() {
               className="transition-colors hover:text-gray-900 dark:hover:text-gray-100"
             >
               Rents
-            </a>
-            <a
-              href="#sales"
-              className="transition-colors hover:text-gray-900 dark:hover:text-gray-100"
-            >
-              Sales &amp; Debt
             </a>
             <a
               href="#economy"
@@ -1554,375 +1525,6 @@ export function MonthlyReportClient() {
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* 03 · SALES, PRICING & DEBT */}
-        <section
-          id="sales"
-          className="scroll-mt-20 space-y-16 border-b border-gray-200/80 py-20 sm:py-28 dark:border-gray-800"
-        >
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                Sales &amp; Debt
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              <SegmentedSwitch
-                ariaLabel="Unit tier"
-                value={tier}
-                onChange={setTier}
-                options={[
-                  { value: "5-50", label: "5–50 Units" },
-                  { value: "2-4", label: "2–4 Units" },
-                ]}
-              />
-              <SegmentedSwitch
-                ariaLabel="Sales view"
-                value={salesView}
-                onChange={setSalesView}
-                options={[
-                  { value: "closed", label: "Closed" },
-                  { value: "active", label: "For Sale" },
-                ]}
-              />
-            </div>
-          </div>
-
-          {/* Single-Value Sales Table */}
-          <div className="overflow-x-auto rounded-2xl border border-gray-200/80 bg-white dark:border-gray-800 dark:bg-gray-900/50">
-            {salesView === "closed" ? (
-              <table className="w-full min-w-[620px] text-left text-sm tabular-nums">
-                <thead className="border-b border-gray-200/80 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
-                  <tr>
-                    <th className="px-6 py-4 font-medium">County</th>
-                    <th className="px-4 py-4 text-right font-medium">$/Unit</th>
-                    <th className="px-4 py-4 text-right font-medium">$/SqFt</th>
-                    <th className="px-4 py-4 text-right font-medium">
-                      12-Mo Cap
-                    </th>
-                    <th className="px-4 py-4 text-right font-medium">Q3 Cap</th>
-                    <th className="px-4 py-4 text-right font-medium">Sales</th>
-                    <th className="px-6 py-4 text-right font-medium">
-                      Days to Sell
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-200/70 dark:divide-gray-800">
-                  {SALES_CLOSED[tier].map((r) => (
-                    <tr
-                      key={r.county}
-                      className="transition-colors hover:bg-gray-50/70 dark:hover:bg-gray-900/80"
-                    >
-                      <td className="px-6 py-4 font-medium text-gray-900 dark:text-gray-100">
-                        {r.county}
-                      </td>
-                      <td className="px-4 py-4 text-right font-semibold text-gray-900 dark:text-gray-100">
-                        {r.ppu}
-                      </td>
-                      <td className="px-4 py-4 text-right text-gray-500 dark:text-gray-400">
-                        {r.ppsf}
-                      </td>
-                      <td
-                        className={`px-4 py-4 text-right ${
-                          !is24
-                            ? "font-semibold text-blue-900 dark:text-blue-400"
-                            : "text-gray-500 dark:text-gray-400"
-                        }`}
-                      >
-                        {r.cap}
-                      </td>
-                      <td className="px-4 py-4 text-right text-gray-500 dark:text-gray-400">
-                        {r.q3cap}
-                      </td>
-                      <td className="px-4 py-4 text-right text-gray-900 dark:text-gray-100">
-                        {r.vol}
-                      </td>
-                      <td className="px-6 py-4 text-right text-gray-500 dark:text-gray-400">
-                        {r.dom}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ) : (
-              <table className="w-full min-w-[680px] text-left text-sm tabular-nums">
-                <thead className="border-b border-gray-200/80 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
-                  <tr>
-                    <th className="px-6 py-4 font-medium">County</th>
-                    <th className="px-4 py-4 text-right font-medium">
-                      {is24 ? "Ask GRM" : "Ask Cap"}
-                    </th>
-                    <th className="px-4 py-4 text-right font-medium">
-                      {is24 ? "Ask Cap" : "Ask GRM"}
-                    </th>
-                    <th className="px-4 py-4 text-right font-medium">
-                      Ask $/Unit
-                    </th>
-                    <th className="px-4 py-4 text-right font-medium">
-                      For Sale
-                    </th>
-                    <th className="px-4 py-4 text-right font-medium">
-                      Price Cuts
-                    </th>
-                    <th className="px-4 py-4 text-right font-medium">
-                      Avg Cut
-                    </th>
-                    <th className="px-6 py-4 text-right font-medium">
-                      6+ Mo Old
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-200/70 dark:divide-gray-800">
-                  {SALES_ACTIVE[tier].map((r) => (
-                    <tr
-                      key={r.county}
-                      className="transition-colors hover:bg-gray-50/70 dark:hover:bg-gray-900/80"
-                    >
-                      <td className="px-6 py-4 font-medium text-gray-900 dark:text-gray-100">
-                        {r.county}
-                      </td>
-                      <td className="px-4 py-4 text-right font-semibold text-blue-900 dark:text-blue-400">
-                        {is24 ? r.grm : r.cap}
-                      </td>
-                      <td className="px-4 py-4 text-right text-gray-500 dark:text-gray-400">
-                        {is24 ? r.cap : r.grm}
-                      </td>
-                      <td className="px-4 py-4 text-right font-semibold text-gray-900 dark:text-gray-100">
-                        {r.ppu}
-                      </td>
-                      <td className="px-4 py-4 text-right text-gray-900 dark:text-gray-100">
-                        {r.active}
-                      </td>
-                      <td
-                        className={`px-4 py-4 text-right font-semibold ${
-                          parseFloat(r.cuts) >= 25
-                            ? "text-red-600 dark:text-red-400"
-                            : "text-gray-900 dark:text-gray-100"
-                        }`}
-                      >
-                        {r.cuts}
-                      </td>
-                      <td className="px-4 py-4 text-right text-gray-500 dark:text-gray-400">
-                        {r.avgCut}
-                      </td>
-                      <td className="px-6 py-4 text-right text-gray-500 dark:text-gray-400">
-                        {r.stale}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </div>
-
-          {/* Clean Single-Bar Leverage Visual */}
-          <div
-            id="cap-rates"
-            className="scroll-mt-20 space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50"
-          >
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-              <div className="space-y-2">
-                <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                  5–50 Unit Cap Rate vs. Loan Cost
-                </h3>
-                <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="inline-block w-4 border-t-2 border-dashed border-gray-500 dark:border-gray-400" />
-                    10-Yr Treasury 5.01%
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="inline-block w-4 border-t-2 border-dashed border-gray-800 dark:border-gray-100" />
-                    Agency loan 6.45%
-                  </span>
-                </div>
-              </div>
-              <div className="shrink-0">
-                <SegmentedSwitch
-                  ariaLabel="Cap rate period"
-                  value={capPeriod}
-                  onChange={setCapPeriod}
-                  options={[
-                    { value: "ttm", label: "12-Mo Closed" },
-                    { value: "q3", label: "Q3 Closed" },
-                    { value: "ask", label: "Nov Asking" },
-                  ]}
-                />
-              </div>
-            </div>
-
-            <svg
-              viewBox={`0 0 ${capW} ${capH}`}
-              className="h-auto w-full"
-              role="img"
-              aria-label="5-50 unit cap rates vs debt cost"
-            >
-              {[3, 4, 5, 6, 7, 8].map((v) => (
-                <g key={v}>
-                  <line
-                    x1={capX(v)}
-                    y1={capPad.t}
-                    x2={capX(v)}
-                    y2={capH - capPad.b}
-                    className="stroke-gray-200 dark:stroke-gray-800"
-                    strokeWidth={1}
-                    opacity={0.55}
-                  />
-                  <text
-                    x={capX(v)}
-                    y={capH - 6}
-                    textAnchor="middle"
-                    fontSize={12}
-                    className="fill-gray-500 dark:fill-gray-400"
-                  >
-                    {v}%
-                  </text>
-                </g>
-              ))}
-
-              {/* 10Y Treasury 5.01% */}
-              <line
-                x1={capX(5.01)}
-                y1={capPad.t - 4}
-                x2={capX(5.01)}
-                y2={capH - capPad.b}
-                className="stroke-gray-500 dark:stroke-gray-400"
-                strokeWidth={2}
-                strokeDasharray="5,4"
-              />
-              <text
-                x={capX(5.01)}
-                y={capPad.t - 9}
-                textAnchor="middle"
-                fontSize={12}
-                fontWeight={600}
-                className="fill-gray-500 dark:fill-gray-300"
-              >
-                5.01%
-              </text>
-
-              {/* Agency loan 6.45% */}
-              <line
-                x1={capX(6.45)}
-                y1={capPad.t - 4}
-                x2={capX(6.45)}
-                y2={capH - capPad.b}
-                className="stroke-gray-800 dark:stroke-gray-100"
-                strokeWidth={2}
-                strokeDasharray="5,4"
-              />
-              <text
-                x={capX(6.45)}
-                y={capPad.t - 9}
-                textAnchor="middle"
-                fontSize={12}
-                fontWeight={600}
-                className="fill-gray-800 dark:fill-gray-100"
-              >
-                6.45%
-              </text>
-
-              {capItems.map((it, idx) => {
-                const rowH = capPlotH / capItems.length;
-                const cy = capPad.t + idx * rowH + rowH / 2;
-                return (
-                  <g key={it.name}>
-                    <text
-                      x={capPad.l - 14}
-                      y={cy + 4}
-                      textAnchor="end"
-                      fontSize={12}
-                      fontWeight={500}
-                      className="fill-gray-900 dark:fill-gray-100"
-                    >
-                      {it.name}
-                    </text>
-                    {it.val === null ? (
-                      <text
-                        x={capPad.l + 8}
-                        y={cy + 4}
-                        fontSize={12}
-                        className="fill-gray-500 dark:fill-gray-400"
-                      >
-                        No disclosed Q3 caps
-                      </text>
-                    ) : (
-                      <>
-                        <rect
-                          x={capPad.l}
-                          y={cy - 6}
-                          width={Math.max(8, capX(it.val) - capPad.l)}
-                          height={12}
-                          rx={6}
-                          className="fill-[#0f1f4b] dark:fill-blue-400"
-                        />
-                        <text
-                          x={capX(it.val) + 10}
-                          y={cy + 4}
-                          fontSize={12}
-                          fontWeight={600}
-                          className="fill-gray-900 dark:fill-gray-100"
-                        >
-                          {it.val.toFixed(1)}%
-                        </text>
-                      </>
-                    )}
-                  </g>
-                );
-              })}
-            </svg>
-          </div>
-
-          {/* Commercial Loan Terms */}
-          <div>
-            <div className="mb-4">
-              <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                Loan Terms
-              </h3>
-            </div>
-
-            <div className="overflow-x-auto rounded-2xl border border-gray-200/80 bg-white dark:border-gray-800 dark:bg-gray-900/50">
-              <table className="w-full min-w-[520px] text-left text-sm tabular-nums">
-                <thead className="border-b border-gray-200/80 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
-                  <tr>
-                    <th className="px-6 py-4 font-medium">Loan Term</th>
-                    <th className="px-4 py-4 text-right font-medium">Rate</th>
-                    <th className="px-4 py-4 text-right font-medium">
-                      Min. DSCR
-                    </th>
-                    <th className="px-6 py-4 text-right font-medium">
-                      Max LTV
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-200/70 dark:divide-gray-800">
-                  {loanData.rows.map((r) => (
-                    <tr
-                      key={r.term}
-                      className="transition-colors hover:bg-gray-50/70 dark:hover:bg-gray-900/80"
-                    >
-                      <td className="px-6 py-4 font-medium text-gray-900 dark:text-gray-100">
-                        {r.term}
-                      </td>
-                      <td className="px-4 py-4 text-right font-semibold text-blue-900 dark:text-blue-400">
-                        {r.rate}
-                      </td>
-                      <td className="px-4 py-4 text-right text-gray-900 dark:text-gray-100">
-                        {r.dscr}
-                      </td>
-                      <td className="px-6 py-4 text-right text-gray-500 dark:text-gray-400">
-                        {r.ltv}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
-              {renderFormattedText(loanData.note)}
-            </p>
           </div>
         </section>
 

@@ -4,9 +4,7 @@
  *
  * Rental figures come from OpenMidmarket's weekly non-REIT pure-apartment index
  * (Feb 16 – Nov 30, 2026), cross-checked against Crexi 2–50u unit-rent history
- * for Nov '25–Nov '26 YoY shifts. Closed sales cover deduplicated trailing 12
- * months (Dec 2025 – Nov 2026, excluding fractional SF TICs and the Nov 2
- * 48-building SF portfolio transfer) paired with live Nov 2026 LoopNet inventory.
+ * for Nov '25–Nov '26 YoY shifts. Employment and unemployment data come from CA EDD / BLS.
  */
 import { ORGANIZATION_ID, SITE_ORIGIN, WEBSITE_ID } from "@/lib/organization";
 import { RESEARCH_HUB_PATH } from "@/lib/research/bay-area-report";
@@ -18,7 +16,7 @@ export const MONTHLY_NOV_2026_TITLE =
 export const MONTHLY_NOV_2026_SHORT_TITLE =
   "Bay Area Mid-Market Multifamily Intelligence — November 2026";
 export const MONTHLY_NOV_2026_DESCRIPTION =
-  "November 2026 Bay Area mid-market multifamily report covering rents, supply, cap rates, GRM, active price cuts, commercial loan terms, job growth, and 2027 ballot/zoning deadlines across San Francisco, San Mateo, Santa Clara, and Alameda counties.";
+  "November 2026 Bay Area mid-market multifamily report covering rents, supply, active price cuts, job growth, and 2027 ballot/zoning deadlines across San Francisco, San Mateo, Santa Clara, and Alameda counties.";
 
 export type CountyKey = "sf" | "sm" | "sc" | "al";
 
@@ -128,12 +126,6 @@ export const BRIEF_SHIFTS = [
     body: "Weekly 1-bedroom apartment listings fell 13%–24% since March across San Mateo, Santa Clara, and Alameda as renters priced out of SF moved there and local hiring stayed steady. With fewer open units to choose from, landlords outside SF can hold their ground on renewal rents.",
     href: "#supply",
     linkLabel: "See available units →",
-  },
-  {
-    title: "Alameda is the only county above debt cost",
-    body: "Alameda buildings sold at a 6.8% cap rate, beating the 6.45% loan rate, while SF, San Mateo, and Santa Clara all sold below it. Outside Alameda, buyers have to put 40%–50% down and bet on future rent growth just to make the math work.",
-    href: "#cap-rates",
-    linkLabel: "See cap rates →",
   },
   {
     title: "East Bay transfer taxes rise January 1",
@@ -625,317 +617,11 @@ export const RENT_TAKEAWAYS = [
   },
 ] as const;
 
-export type AssetTier = "5-50" | "2-4";
-
-export type ClosedSalesRow = {
-  county: string;
-  cap: string;
-  q3cap: string;
-  ppu: string;
-  ppsf: string;
-  vol: string;
-  dom: string;
-};
-
-export type ActiveSalesRow = {
-  county: string;
-  cap: string;
-  grm: string;
-  ppu: string;
-  ppsf: string;
-  active: string;
-  cuts: string;
-  avgCut: string;
-  stale: string;
-};
-
-export const SALES_CLOSED: Record<AssetTier, readonly ClosedSalesRow[]> = {
-  "5-50": [
-    {
-      county: "San Francisco",
-      cap: "5.0%",
-      q3cap: "4.8%",
-      ppu: "$359k",
-      ppsf: "$468",
-      vol: "269",
-      dom: "147d",
-    },
-    {
-      county: "San Mateo",
-      cap: "4.7%",
-      q3cap: "4.3%",
-      ppu: "$359k",
-      ppsf: "$383",
-      vol: "67",
-      dom: "101d",
-    },
-    {
-      county: "Santa Clara",
-      cap: "5.1%",
-      q3cap: "5.1%",
-      ppu: "$292k",
-      ppsf: "$478",
-      vol: "112",
-      dom: "97d",
-    },
-    {
-      county: "Alameda",
-      cap: "6.8%",
-      q3cap: "7.3%",
-      ppu: "$193k",
-      ppsf: "$274",
-      vol: "209",
-      dom: "146d",
-    },
-  ],
-  "2-4": [
-    {
-      county: "San Francisco",
-      cap: "5.2%",
-      q3cap: "4.5%",
-      ppu: "$743k",
-      ppsf: "$611",
-      vol: "865",
-      dom: "90d",
-    },
-    {
-      county: "San Mateo",
-      cap: "3.8%",
-      q3cap: "4.2%",
-      ppu: "$656k",
-      ppsf: "$585",
-      vol: "116",
-      dom: "82d",
-    },
-    {
-      county: "Santa Clara",
-      cap: "4.3%",
-      q3cap: "4.3%",
-      ppu: "$610k",
-      ppsf: "$675",
-      vol: "349",
-      dom: "110d",
-    },
-    {
-      county: "Alameda",
-      cap: "5.7%",
-      q3cap: "6.4%",
-      ppu: "$330k",
-      ppsf: "$358",
-      vol: "649",
-      dom: "124d",
-    },
-  ],
-};
-
-export const SALES_ACTIVE: Record<AssetTier, readonly ActiveSalesRow[]> = {
-  "5-50": [
-    {
-      county: "San Francisco",
-      cap: "5.7%",
-      grm: "11.8×",
-      ppu: "$365k",
-      ppsf: "$330",
-      active: "44",
-      cuts: "14%",
-      avgCut: "-9.6%",
-      stale: "16%",
-    },
-    {
-      county: "San Mateo",
-      cap: "4.5%",
-      grm: "14.8×",
-      ppu: "$449k",
-      ppsf: "$653",
-      active: "20",
-      cuts: "15%",
-      avgCut: "-4.9%",
-      stale: "30%",
-    },
-    {
-      county: "Santa Clara",
-      cap: "5.2%",
-      grm: "12.1×",
-      ppu: "$360k",
-      ppsf: "$465",
-      active: "30",
-      cuts: "23%",
-      avgCut: "-4.4%",
-      stale: "33%",
-    },
-    {
-      county: "Alameda",
-      cap: "6.2%",
-      grm: "9.9×",
-      ppu: "$250k",
-      ppsf: "$310",
-      active: "75",
-      cuts: "28%",
-      avgCut: "-9.3%",
-      stale: "40%",
-    },
-  ],
-  "2-4": [
-    {
-      county: "San Francisco",
-      cap: "5.2%",
-      grm: "15.8×",
-      ppu: "$608k",
-      ppsf: "$430",
-      active: "18",
-      cuts: "28%",
-      avgCut: "-7.1%",
-      stale: "17%",
-    },
-    {
-      county: "San Mateo",
-      cap: "4.8%",
-      grm: "16.8×",
-      ppu: "$562k",
-      ppsf: "$552",
-      active: "4",
-      cuts: "25%",
-      avgCut: "-9.0%",
-      stale: "0%",
-    },
-    {
-      county: "Santa Clara",
-      cap: "4.4%",
-      grm: "15.3×",
-      ppu: "$470k",
-      ppsf: "$515",
-      active: "19",
-      cuts: "21%",
-      avgCut: "-7.6%",
-      stale: "16%",
-    },
-    {
-      county: "Alameda",
-      cap: "6.1%",
-      grm: "11.0×",
-      ppu: "$299k",
-      ppsf: "$425",
-      active: "17",
-      cuts: "41%",
-      avgCut: "-8.4%",
-      stale: "41%",
-    },
-  ],
-};
-
-export type CapPeriod = "ttm" | "q3" | "ask";
-
-export const CAP_COMPARE: Record<
-  CapPeriod,
-  readonly { name: string; val: number | null }[]
-> = {
-  ttm: [
-    { name: "Alameda", val: 6.77 },
-    { name: "Santa Clara", val: 5.09 },
-    { name: "San Francisco", val: 4.99 },
-    { name: "San Mateo", val: 4.65 },
-  ],
-  q3: [
-    { name: "Alameda", val: 7.31 },
-    { name: "Santa Clara", val: 5.09 },
-    { name: "San Francisco", val: 4.84 },
-    { name: "San Mateo", val: 4.27 },
-  ],
-  ask: [
-    { name: "Alameda", val: 6.17 },
-    { name: "San Francisco", val: 5.7 },
-    { name: "Santa Clara", val: 5.21 },
-    { name: "San Mateo", val: 4.51 },
-  ],
-};
-
-export const LOAN_TERMS: Record<
-  AssetTier,
-  {
-    note: string;
-    rows: readonly { term: string; rate: string; dscr: string; ltv: string }[];
-  }
-> = {
-  "5-50": {
-    note: "Agency loans require 1.25× debt coverage, capping actual borrowing at 50%–62% LTV outside Alameda. Bridge rates exclude rate-cap costs.",
-    rows: [
-      {
-        term: "2-Year Bridge IO",
-        rate: "6.75%–8.90%",
-        dscr: "1.00×–1.10×",
-        ltv: "70%–75%",
-      },
-      {
-        term: "5-Year Fixed",
-        rate: "6.05%–6.80%",
-        dscr: "1.25× min",
-        ltv: "75% max",
-      },
-      {
-        term: "7-Year Fixed",
-        rate: "6.10%–6.75%",
-        dscr: "1.25× min",
-        ltv: "80% max",
-      },
-      {
-        term: "10-Year Fixed",
-        rate: "6.01%–6.61%",
-        dscr: "1.25× min",
-        ltv: "80% max",
-      },
-    ],
-  },
-  "2-4": {
-    note: "Conventional 2–4 unit investment loans require at least 25% down. A 30-year DSCR fixed loan runs near 7.12% at 70% LTV.",
-    rows: [
-      {
-        term: "2-Year Rehab IO",
-        rate: "8.50%–10.50%",
-        dscr: "0.75×–1.00×",
-        ltv: "75%–80%",
-      },
-      {
-        term: "5-Year DSCR ARM",
-        rate: "6.75%–7.35%",
-        dscr: "1.00×–1.15×",
-        ltv: "75%–80%",
-      },
-      {
-        term: "7-Year DSCR ARM",
-        rate: "6.85%–7.45%",
-        dscr: "1.00×–1.20×",
-        ltv: "75%–80%",
-      },
-      {
-        term: "10-Year / 30-Yr Fix",
-        rate: "7.10%–7.50%",
-        dscr: "1.00×–1.20×",
-        ltv: "75% max",
-      },
-    ],
-  },
-};
-
-export const SALES_TAKEAWAYS = [
-  {
-    lead: "Alameda sellers ask too much.",
-    body: "Sellers ask a 6.2% cap rate while Q3 deals closed at 7.3%. As a result, 40% of listings have sat unsold for six months or more.",
-  },
-  {
-    lead: "SF 5–50 unit buildings still move.",
-    body: "San Francisco saw the fewest price cuts at 14% and the most sales over the past year: 269 single buildings, plus a 48-building portfolio deal on November 2.",
-  },
-  {
-    lead: "Judge 2–4 units by price per unit, not cap rate.",
-    body: "Buyers who live in one unit push SF and Peninsula prices to $660k–$740k per unit. Compare these buildings by price per unit or annual rent multiple.",
-  },
-] as const;
-
 export const ECONOMY_SIGNALS = [
   {
     county: "San Francisco",
-    metric1: "+1.2% YoY",
-    label1: "Net jobs added",
+    metric1: "+13,200 (+1.2%)",
+    label1: "Net jobs added (YoY)",
     metric2: "3.7%",
     label2: "Unemployment",
     summary:
@@ -945,8 +631,8 @@ export const ECONOMY_SIGNALS = [
   },
   {
     county: "San Mateo",
-    metric1: "+1.2% YoY",
-    label1: "Net jobs added",
+    metric1: "+13,200 (+1.2%)",
+    label1: "Net jobs added (YoY)",
     metric2: "3.6%",
     label2: "Unemployment",
     summary:
@@ -956,25 +642,25 @@ export const ECONOMY_SIGNALS = [
   },
   {
     county: "Santa Clara",
-    metric1: "+2.1% YoY",
-    label1: "Net jobs added",
+    metric1: "+23,700 (+2.0%)",
+    label1: "Net jobs added (YoY)",
     metric2: "3.9%",
     label2: "Unemployment",
     summary:
       "Fastest job growth in the Bay Area, concentrated in north county.",
     detail:
-      "Healthcare, hardware manufacturing, and professional services added 25,100 jobs—the Bay Area’s fastest pace—alongside Nvidia’s 690K sq ft HQ expansion. Like-for-like rents jumped 9%–11% this year in Mountain View and stayed firm in Palo Alto and Santa Clara, while San Jose grew just 2%–3%.",
+      "Healthcare, hardware manufacturing, and professional services added 23,700 jobs—the Bay Area’s fastest pace—alongside Nvidia’s 690K sq ft HQ expansion. Like-for-like rents jumped 9%–11% this year in Mountain View and stayed firm in Palo Alto and Santa Clara, while San Jose grew just 2%–3%.",
   },
   {
     county: "Alameda",
-    metric1: "+0.5% YoY",
-    label1: "Net jobs added",
+    metric1: "+5,500 (+0.5%)",
+    label1: "Net jobs added (YoY)",
     metric2: "4.3%",
     label2: "Unemployment",
     summary:
       "Slow local hiring, offset by renters priced out of San Francisco.",
     detail:
-      "East Bay employers added 5,700 jobs over the past year as government and healthcare offset manufacturing and construction cuts, and warehouse rents fell 3.6%. Still, a ~$2,000/month 1-bedroom discount vs. San Francisco keeps Oakland and Berkeley apartments near BART full.",
+      "East Bay employers added 5,500 jobs over the past year as government and healthcare offset manufacturing and construction cuts, and warehouse rents fell 3.6%. Still, a ~$2,000/month 1-bedroom discount vs. San Francisco keeps Oakland and Berkeley apartments near BART full.",
   },
 ] as const;
 
