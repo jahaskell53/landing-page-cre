@@ -601,305 +601,39 @@ function SmoothCountyChart({
   );
 }
 
+const EMPLOYER_LOGO_SRC: Record<EmployerLogoId, string> = {
+  nvidia: "/images/employers/nvidia.svg",
+  anthropic: "/images/employers/anthropic.svg",
+  openai: "/images/employers/openai.svg",
+  databricks: "/images/employers/databricks.svg",
+  replit: "/images/employers/replit.svg",
+  skydio: "/images/employers/skydio.png",
+  sunday: "/images/employers/sunday.png",
+  kaiser: "/images/employers/kaiser.svg",
+  aeg: "/images/employers/aeg.svg",
+  covenant: "/images/employers/covenant.png",
+  leemah: "/images/employers/leemah.png",
+  wisk: "/images/employers/wisk.svg",
+  oracle: "/images/employers/oracle.svg",
+  uber: "/images/employers/uber.svg",
+  jabil: "/images/employers/jabil.png",
+  visa: "/images/employers/visa.svg",
+};
+
 function EmployerLogo({ id }: { id: EmployerLogoId }) {
-  const cls =
-    "flex size-9 shrink-0 items-center justify-center rounded-xl border border-gray-200/80 bg-gray-50/80 dark:border-gray-700/80 dark:bg-gray-800/80";
-  switch (id) {
-    case "nvidia":
-      return (
-        <span className={cls} aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="size-5">
-            <rect x="2" y="4" width="20" height="16" rx="3" fill="#76B900" />
-            <path
-              d="M11 8.2c-2.9.2-5 2-5 4.2 0 1.9 1.6 3.5 4.1 3.7 1.6.1 3.1-.5 4.2-1.5l-1.2-1c-.7.6-1.7 1-2.7.9-1.5-.1-2.5-1-2.5-2.1 0-1.3 1.3-2.3 3.1-2.4 1.2-.1 2.2.4 2.7 1.1l1.4-1C14.1 8.8 12.6 8.1 11 8.2zm2.2 2.4c-1.1 0-2 .7-2 1.7s.9 1.7 2 1.7c.9 0 1.7-.5 1.9-1.2l-1.8-.3v-1.9z"
-              fill="#fff"
-            />
-          </svg>
-        </span>
-      );
-    case "anthropic":
-      return (
-        <span className={cls} aria-hidden="true">
-          <svg
-            viewBox="0 0 24 24"
-            className="size-5 text-gray-900 dark:text-gray-100"
-            fill="currentColor"
-          >
-            <path d="M13.9 5h2.4l4.7 14h-2.5l-1-3.1h-4.9l-1 3.1H9.2L13.9 5zm-.7 8.7h3.6l-1.8-5.6-1.8 5.6zM7.6 5h2.2L5.1 19H2.8L7.6 5z" />
-          </svg>
-        </span>
-      );
-    case "openai":
-      return (
-        <span className={cls} aria-hidden="true">
-          <svg
-            viewBox="0 0 24 24"
-            className="size-5 text-gray-900 dark:text-gray-100"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-          >
-            <path d="M12 3.8a4.2 4.2 0 0 1 3.9 2.7l3.2 1.8a4.2 4.2 0 0 1 1.6 5.7l-.9 1.5a4.2 4.2 0 0 1-1.9 5.5l-1.6.7a4.2 4.2 0 0 1-5.8-1.4L7.3 18.5a4.2 4.2 0 0 1-1.6-5.7l.9-1.5A4.2 4.2 0 0 1 8.5 5.8L10.1 5a4.2 4.2 0 0 1 1.9-1.2z" />
-            <polygon
-              points="12,8.8 14.8,10.4 14.8,13.6 12,15.2 9.2,13.6 9.2,10.4"
-              strokeWidth="1.4"
-            />
-          </svg>
-        </span>
-      );
-    case "databricks":
-      return (
-        <span className={cls} aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="size-5" fill="none">
-            <path d="M4 8.5 12 4l8 4.5-8 4.5-8-4.5z" fill="#FF3621" />
-            <path
-              d="M4 12.2 12 16.7l8-4.5v2.1L12 18.8 4 14.3v-2.1z"
-              fill="#FF3621"
-            />
-            <path
-              d="M4 15.8 12 20.3l8-4.5v2.1L12 22.4 4 17.9v-2.1z"
-              fill="#FF3621"
-              opacity=".8"
-            />
-          </svg>
-        </span>
-      );
-    case "replit":
-      return (
-        <span className={cls} aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="size-5">
-            <rect
-              x="4"
-              y="4"
-              width="7.5"
-              height="5.5"
-              rx="1.2"
-              fill="#F26207"
-            />
-            <rect
-              x="11.5"
-              y="9.5"
-              width="7.5"
-              height="5"
-              rx="1.2"
-              fill="#F26207"
-            />
-            <rect
-              x="4"
-              y="14.5"
-              width="7.5"
-              height="5.5"
-              rx="1.2"
-              fill="#F26207"
-            />
-          </svg>
-        </span>
-      );
-    case "skydio":
-      return (
-        <span className={cls} aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="size-5" fill="none">
-            <path
-              d="M4 15.5 12 6l8 9.5-3.2 2-4.8-5.7-4.8 5.7-3.2-2z"
-              fill="#0284c7"
-            />
-            <circle cx="12" cy="16.5" r="2" fill="#0284c7" />
-          </svg>
-        </span>
-      );
-    case "sunday":
-      return (
-        <span className={cls} aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="size-5" fill="none">
-            <circle cx="12" cy="12" r="7.5" fill="#d97706" opacity=".18" />
-            <path
-              d="M6.5 14.5a5.5 5.5 0 0 1 11 0"
-              stroke="#d97706"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-            <line
-              x1="5"
-              y1="16.5"
-              x2="19"
-              y2="16.5"
-              stroke="#d97706"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </svg>
-        </span>
-      );
-    case "kaiser":
-      return (
-        <span className={cls} aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="size-5" fill="none">
-            <circle cx="12" cy="7.2" r="2" fill="#006BA6" />
-            <path
-              d="M12 10.2v8.8M7 12.5l5 3 5-3M8.2 18.5l3.8-3 3.8 3"
-              stroke="#006BA6"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </span>
-      );
-    case "oracle":
-      return (
-        <span className={cls} aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="size-5" fill="none">
-            <rect
-              x="3"
-              y="7.5"
-              width="18"
-              height="9"
-              rx="4.5"
-              stroke="#C74634"
-              strokeWidth="3"
-            />
-          </svg>
-        </span>
-      );
-    case "uber":
-      return (
-        <span className={cls} aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="size-5">
-            <rect x="3" y="3" width="18" height="18" rx="4" fill="#111827" />
-            <path
-              d="M8.5 7.8v5.1a3.5 3.5 0 0 0 7 0V7.8"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-          </svg>
-        </span>
-      );
-    case "visa":
-      return (
-        <span className={cls} aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="size-5">
-            <path
-              d="M4.2 7.5h3.1l2.7 9 2.7-9h3L11.5 18H8.6L4.2 7.5z"
-              fill="#1A1F71"
-              className="dark:fill-blue-400"
-            />
-            <rect
-              x="4"
-              y="5.2"
-              width="16"
-              height="1.6"
-              rx=".8"
-              fill="#F7B600"
-            />
-          </svg>
-        </span>
-      );
-    case "wisk":
-      return (
-        <span className={cls} aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="size-5" fill="none">
-            <path
-              d="M3.5 8.5 7.8 17l4.2-6.5L16.2 17l4.3-8.5"
-              stroke="#0d9488"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </span>
-      );
-    case "jabil":
-      return (
-        <span className={cls} aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="size-5">
-            <rect
-              x="3.5"
-              y="3.5"
-              width="17"
-              height="17"
-              rx="3.5"
-              fill="#003865"
-            />
-            <path
-              d="M13.8 7v6.6a2.6 2.6 0 0 1-5.2 0"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="2.3"
-              strokeLinecap="round"
-            />
-          </svg>
-        </span>
-      );
-    case "aeg":
-      return (
-        <span className={cls} aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="size-5">
-            <rect
-              x="3.5"
-              y="3.5"
-              width="17"
-              height="17"
-              rx="3.5"
-              fill="#1e293b"
-            />
-            <text
-              x="12"
-              y="15"
-              textAnchor="middle"
-              fontSize="8"
-              fontWeight="700"
-              fill="#fff"
-              fontFamily="ui-sans-serif, system-ui, sans-serif"
-            >
-              AEG
-            </text>
-          </svg>
-        </span>
-      );
-    case "covenant":
-      return (
-        <span className={cls} aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="size-5">
-            <path
-              d="M12 3.5 19 6.5v5.6c0 4.3-3 7.7-7 8.9-4-1.2-7-4.6-7-8.9V6.5l7-3z"
-              fill="#334155"
-            />
-            <path
-              d="M14.5 9.8a3.2 3.2 0 1 0 0 4.4"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="1.9"
-              strokeLinecap="round"
-            />
-          </svg>
-        </span>
-      );
-    case "leemah":
-      return (
-        <span className={cls} aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="size-5">
-            <rect
-              x="3.5"
-              y="3.5"
-              width="17"
-              height="17"
-              rx="3.5"
-              fill="#475569"
-            />
-            <path
-              d="M8 8v8h4.5M14 8v8M14 12h2.8"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="1.9"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </span>
-      );
-  }
+  return (
+    <span
+      className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200/80 bg-white p-1.5 dark:border-gray-700/80 dark:bg-white"
+      aria-hidden="true"
+    >
+      <img
+        src={EMPLOYER_LOGO_SRC[id]}
+        alt=""
+        className="size-full rounded-[6px] object-contain"
+        loading="lazy"
+      />
+    </span>
+  );
 }
 
 export function MonthlyReportClient() {
@@ -1686,7 +1420,7 @@ export function MonthlyReportClient() {
                   Top Hiring &amp; Expansions
                 </h3>
                 <span className="text-xs text-gray-500 dark:text-gray-400">
-                  2026 leases &amp; hiring
+                  Bay Area open roles
                 </span>
               </div>
               <ul className="divide-y divide-gray-200/70 dark:divide-gray-800">
@@ -1725,7 +1459,7 @@ export function MonthlyReportClient() {
                   Top WARN Layoffs
                 </h3>
                 <span className="text-xs text-gray-500 dark:text-gray-400">
-                  CA EDD H2 2026
+                  Bay Area jobs cut (H2)
                 </span>
               </div>
               <ul className="divide-y divide-gray-200/70 dark:divide-gray-800">
