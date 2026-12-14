@@ -1015,15 +1015,25 @@ export const UNEMPLOYMENT_SERIES: Record<CountyKey, readonly number[]> = {
 };
 
 /**
- * CES Total Nonfarm payroll YoY % change (not seasonally adjusted, Jan–Oct 2026; CA EDD / BLS).
+ * CES Total Nonfarm payroll YoY % change (not seasonally adjusted, Jan–Oct 2026; CA EDD / BLS Dec 2026 release).
  * SF & San Mateo share SF–San Mateo–Redwood City MD; Santa Clara tracks San Jose–Sunnyvale–Santa Clara MSA;
  * Alameda tracks Oakland–Fremont–Berkeley MD.
  */
 export const JOB_GROWTH_SERIES: Record<CountyKey, readonly number[]> = {
-  sf: [0.8, 0.6, 0.2, 0.8, 0.6, 1.1, 1.0, 1.0, 0.7, 1.2],
-  sm: [0.8, 0.6, 0.2, 0.8, 0.6, 1.1, 1.0, 1.0, 0.7, 1.2],
-  sc: [1.7, 1.5, 1.6, 1.3, 1.5, 1.5, 1.4, 1.7, 1.8, 2.0],
-  al: [0.5, 0.3, 0.1, 0.0, 0.1, 0.1, -0.3, 0.1, 0.1, 0.5],
+  sf: [0.5, 0.6, 0.6, 0.9, 0.6, 1.1, 1.0, 1.0, 0.7, 1.2],
+  sm: [0.5, 0.6, 0.6, 0.9, 0.6, 1.1, 1.0, 1.0, 0.7, 1.2],
+  sc: [1.6, 1.5, 1.7, 1.3, 1.5, 1.5, 1.4, 1.7, 1.8, 2.0],
+  al: [0.3, 0.3, 0.3, 0.0, 0.1, 0.1, -0.3, 0.1, 0.1, 0.5],
+};
+
+/**
+ * CES Total Nonfarm payroll YoY net jobs added/lost (headcount, not seasonally adjusted, Jan–Oct 2026; CA EDD / BLS).
+ */
+export const JOB_GROWTH_COUNT_SERIES: Record<CountyKey, readonly number[]> = {
+  sf: [5600, 6800, 6600, 9600, 6500, 12400, 11000, 11700, 8200, 13200],
+  sm: [5600, 6800, 6600, 9600, 6500, 12400, 11000, 11700, 8200, 13200],
+  sc: [18300, 17400, 19100, 15200, 17800, 17300, 16000, 19500, 21200, 23700],
+  al: [3600, 4000, 3700, 300, 700, 900, -3100, 800, 700, 5500],
 };
 
 export type EmployerLogoId =
