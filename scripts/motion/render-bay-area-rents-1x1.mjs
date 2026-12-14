@@ -391,7 +391,7 @@ window.renderFrame = function(frameIdx, fps) {
   ctx.fillStyle = "#848e9c";
   ctx.font = "400 17.5px Inter";
   ctx.letterSpacing = "-0.15px";
-  ctx.fillText("1-bedroom median asking rent, YoY % change", 64, 122 + headerDy);
+  ctx.fillText("1-bedroom median asking rent by county, YoY % change", 64, 122 + headerDy);
 
   // Top-right current month readout (brightens subtly once Nov 2026 locks in)
   const monthIdx = Math.min(MAX_M, Math.floor(currentM + 0.001));
