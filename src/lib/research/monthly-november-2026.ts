@@ -503,6 +503,150 @@ export const ECONOMY_SIGNALS = [
     },
 ] as const;
 
+export type EmployerLogoId =
+    | "nvidia"
+    | "anthropic"
+    | "openai"
+    | "databricks"
+    | "replit"
+    | "skydio"
+    | "sunday"
+    | "kaiser"
+    | "aeg"
+    | "covenant"
+    | "leemah"
+    | "wisk"
+    | "oracle"
+    | "uber"
+    | "jabil"
+    | "visa";
+
+export type EmployerActivity = {
+    logo: EmployerLogoId;
+    name: string;
+    county: string;
+    metric: string;
+    detail: string;
+};
+
+export const TOP_HIRING_EMPLOYERS: readonly EmployerActivity[] = [
+    {
+        logo: "nvidia",
+        name: "Nvidia",
+        county: "Santa Clara",
+        metric: "690K sq ft",
+        detail: "HQ expansion · 1,250+ local openings",
+    },
+    {
+        logo: "anthropic",
+        name: "Anthropic",
+        county: "San Francisco",
+        metric: "~1.0M sq ft",
+        detail: "Howard St corridor · 670+ open roles",
+    },
+    {
+        logo: "openai",
+        name: "OpenAI",
+        county: "San Francisco",
+        metric: "~280K sq ft",
+        detail: "Mission Bay lease · 800+ open roles",
+    },
+    {
+        logo: "databricks",
+        name: "Databricks",
+        county: "San Francisco",
+        metric: "$1B+ plan",
+        detail: "SF campus growth · 750+ open roles",
+    },
+    {
+        logo: "replit",
+        name: "Replit",
+        county: "San Mateo",
+        metric: "200K sq ft",
+        detail: "Foster City HQ renewal + expansion",
+    },
+    {
+        logo: "skydio",
+        name: "Skydio",
+        county: "San Mateo / Alameda",
+        metric: "150K sq ft",
+        detail: "Hayward plant + 400K sq ft HQ search",
+    },
+    {
+        logo: "sunday",
+        name: "Sunday AI",
+        county: "San Mateo",
+        metric: "52K sq ft",
+        detail: "Redwood City robotics HQ lease",
+    },
+    {
+        logo: "kaiser",
+        name: "Kaiser Permanente",
+        county: "Alameda",
+        metric: "560+ roles",
+        detail: "Oakland medical & admin hiring anchor",
+    },
+];
+
+export const TOP_WARN_LAYOFFS: readonly EmployerActivity[] = [
+    {
+        logo: "aeg",
+        name: "AEG Management Oakland",
+        county: "Alameda",
+        metric: "1,605",
+        detail: "Oakland Coliseum & Arena operations",
+    },
+    {
+        logo: "covenant",
+        name: "Covenant Aviation Security",
+        county: "San Francisco",
+        metric: "1,279",
+        detail: "SFO airport security contract",
+    },
+    {
+        logo: "leemah",
+        name: "LeeMAH Electronics",
+        county: "San Mateo",
+        metric: "479",
+        detail: "Brisbane plant closure (3 filings)",
+    },
+    {
+        logo: "wisk",
+        name: "Wisk Aero",
+        county: "Santa Clara",
+        metric: "477",
+        detail: "Mountain View electric aviation",
+    },
+    {
+        logo: "oracle",
+        name: "Oracle",
+        county: "San Mateo / SC / Alameda",
+        metric: "441",
+        detail: "Redwood City 279 · Santa Clara 99 · Pleasanton 63",
+    },
+    {
+        logo: "uber",
+        name: "Uber Technologies",
+        county: "San Francisco / Santa Clara",
+        metric: "430",
+        detail: "SF Mission Bay 293 · Sunnyvale 137",
+    },
+    {
+        logo: "jabil",
+        name: "Jabil",
+        county: "Santa Clara",
+        metric: "382",
+        detail: "San Jose electronics manufacturing",
+    },
+    {
+        logo: "visa",
+        name: "Visa",
+        county: "San Mateo",
+        metric: "320",
+        detail: "Foster City corporate headquarters",
+    },
+];
+
 export type PolicyPoint = {
     label: string;
     date: string;
