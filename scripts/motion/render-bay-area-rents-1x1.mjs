@@ -13,6 +13,7 @@ const args = process.argv.slice(2);
 const smoothArg = args.find((a) => a.startsWith("--smooth="));
 const SMOOTH_PASSES = smoothArg ? Math.max(0, parseInt(smoothArg.split("=")[1], 10) || 0) : 2;
 const SHOW_Q3_PEAK = !args.includes("--no-peak") && SMOOTH_PASSES < 2;
+const DYNAMIC_Y = args.includes("--dynamic-y");
 const IS_4K = args.includes("--4k");
 const OUT_SIZE = IS_4K ? 2160 : 1080;
 const CRF = IS_4K ? "10" : "15";
@@ -174,6 +175,7 @@ const MONTHS = ${JSON.stringify(MONTHS)};
 const HEADER_MONTHS = ${JSON.stringify(HEADER_MONTHS)};
 const SERIES_DATA = ${JSON.stringify(SERIES_DATA)};
 const SHOW_Q3_PEAK = ${JSON.stringify(SHOW_Q3_PEAK)};
+const DYNAMIC_Y = ${JSON.stringify(DYNAMIC_Y)};
 const MAX_M = MONTHS.length - 1; // 12 (Nov '25 = 0 -> Nov '26 = 12)
 
 // Fritsch-Carlson monotone cubic Hermite spline (matches D3 curveMonotoneX / Recharts monotone)
@@ -245,8 +247,36 @@ const PLOT_W = PLOT_RIGHT - PLOT_LEFT;
 const PLOT_H = PLOT_BOTTOM - PLOT_TOP;
 
 const Y_MIN = -5;
-const Y_MAX = 35;
-const pctToY = pct => PLOT_BOTTOM - ((pct - Y_MIN) / (Y_MAX - Y_MIN)) * PLOT_H;
+const Y_MAX_FINAL = 35;
+let currentYMax = DYNAMIC_Y ? 10 : Y_MAX_FINAL;
+const pctToY = pct => PLOT_BOTTOM - ((pct - Y_MIN) / (currentYMax - Y_MIN)) * PLOT_H;
+
+function updateDynamicYMax(currentM, snap = false) {
+  if (!DYNAMIC_Y) {
+    currentYMax = Y_MAX_FINAL;
+    return;
+  }
+  let maxSeen = 0;
+  const steps = Math.max(24, Math.ceil(currentM * 24));
+  for (let i = 0; i <= steps; i++) {
+    const m = (currentM * i) / steps;
+    for (const s of SERIES) {
+      const v = s.sample(m);
+      if (v > maxSeen) maxSeen = v;
+    }
+  }
+  const goal = Math.max(10, Math.min(Y_MAX_FINAL, maxSeen * 1.18 + 2.0));
+  if (snap) {
+    currentYMax = goal;
+  } else {
+    // Monotonic smooth zoom-out only (never shrinks back)
+    const nextGoal = Math.max(currentYMax, goal);
+    currentYMax += (nextGoal - currentYMax) * 0.14;
+    if (Y_MAX_FINAL - currentYMax < 0.05 && nextGoal >= Y_MAX_FINAL) {
+      currentYMax = Y_MAX_FINAL;
+    }
+  }
+}
 
 // Persistent smoothed label Y positions so crossovers glide organically without snapping
 const labelDisplayY = {};
@@ -288,7 +318,7 @@ function resolveLabelPositions(currentM, snap = false) {
     if (snap || labelDisplayY[k] === null) {
       labelDisplayY[k] = goal[i];
     } else {
-      labelDisplayY[k] += (goal[i] - labelDisplayY[k]) * 0.28;
+      labelDisplayY[k] += (goal[i] - labelDisplayY[k]) * 0.42;
     }
     out[k] = { targetY: items[i].targetY, y: labelDisplayY[k] };
   }
@@ -337,6 +367,7 @@ function drawContinuousCurve(series, currentM) {
 window.renderFrame = function(frameIdx, fps) {
   const t = frameIdx / fps;
   const currentM = timeToMonth(t);
+  updateDynamicYMax(currentM, frameIdx === 0);
 
   const masterAlpha = t < FADE_START
     ? 1.0
@@ -369,10 +400,21 @@ window.renderFrame = function(frameIdx, fps) {
   ctx.textAlign = "right";
   ctx.fillText(HEADER_MONTHS[monthIdx], 1016, 88);
 
-  // --- 2. Fixed Honest Y-Axis (-5% to +35%) & Hairline Horizontal Grid ---
+  // --- 2. Y-Axis (-5% to dynamic/fixed top) & Hairline Horizontal Grid ---
   const yTicks = [-5, 0, 5, 10, 15, 20, 25, 30, 35];
   for (const tick of yTicks) {
+    if (tick > currentYMax + 0.05) continue;
     const y = Math.round(pctToY(tick)) + 0.5;
+    // Fade new upper ticks in smoothly as the Y-axis expands upward
+    const tickAlpha = !DYNAMIC_Y || tick <= 10
+      ? 1
+      : tick === 35
+        ? Math.min(1, Math.max(0, (currentYMax - 33.5) / 1.5))
+        : Math.min(1, Math.max(0, (currentYMax - tick) / 1.6));
+    if (tickAlpha <= 0.005) continue;
+
+    ctx.save();
+    ctx.globalAlpha = masterAlpha * tickAlpha;
     ctx.beginPath();
     ctx.moveTo(PLOT_LEFT, y);
     ctx.lineTo(PLOT_RIGHT, y);
@@ -394,6 +436,7 @@ window.renderFrame = function(frameIdx, fps) {
     ctx.textBaseline = "middle";
     const lbl = tick === 0 ? "0%" : (tick > 0 ? "+" + tick + "%" : tick + "%");
     ctx.fillText(lbl, PLOT_LEFT - 16, y);
+    ctx.restore();
   }
 
   // Left Y-axis hairline
@@ -504,6 +547,10 @@ window.renderFrame = function(frameIdx, fps) {
     ctx.lineWidth = 2;
     ctx.strokeStyle = "#0c0e12";
     ctx.stroke();
+
+    // Clean opaque canvas-matched backing so fast 4-frame rank swaps never produce garbled double-text
+    ctx.fillStyle = "#0c0e12";
+    ctx.fillRect(PLOT_RIGHT + 19, lblY - 21, 148, 43);
 
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
