@@ -1423,27 +1423,6 @@ export const TOP_HIRING_EMPLOYERS: readonly EmployerActivity[] = [
     metric: "+155",
     detail: "SF campus growth ($1B+ plan)",
   },
-  {
-    logo: "skydio",
-    name: "Skydio",
-    county: "San Mateo / Alameda",
-    metric: "+113",
-    detail: "Hayward plant (150K sq ft) + 400K HQ search",
-  },
-  {
-    logo: "sunday",
-    name: "Sunday AI",
-    county: "San Mateo",
-    metric: "+32",
-    detail: "Redwood City robotics HQ (52K sq ft)",
-  },
-  {
-    logo: "replit",
-    name: "Replit",
-    county: "San Mateo",
-    metric: "+30",
-    detail: "Foster City HQ renewal (200K sq ft)",
-  },
 ];
 
 export const TOP_WARN_LAYOFFS: readonly EmployerActivity[] = [
@@ -1481,27 +1460,6 @@ export const TOP_WARN_LAYOFFS: readonly EmployerActivity[] = [
     county: "San Mateo / SC / Alameda",
     metric: "-441",
     detail: "Redwood City 279 · Santa Clara 99 · Pleasanton 63",
-  },
-  {
-    logo: "uber",
-    name: "Uber Technologies",
-    county: "San Francisco / Santa Clara",
-    metric: "-430",
-    detail: "SF Mission Bay 293 · Sunnyvale 137",
-  },
-  {
-    logo: "jabil",
-    name: "Jabil",
-    county: "Santa Clara",
-    metric: "-382",
-    detail: "San Jose electronics manufacturing",
-  },
-  {
-    logo: "visa",
-    name: "Visa",
-    county: "San Mateo",
-    metric: "-320",
-    detail: "Foster City corporate headquarters",
   },
 ];
 
