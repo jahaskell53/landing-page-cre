@@ -810,68 +810,12 @@ function ExpandableTakeaways({
   );
 }
 
-function ExpandableWhyItMatters({ text }: { text: string }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
-
-  return (
-    <div className="pt-1">
-      <button
-        type="button"
-        aria-expanded={isOpen}
-        onClick={() => setIsOpen((prev) => !prev)}
-        className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-gray-900 transition-colors hover:text-blue-900 dark:text-gray-100 dark:hover:text-blue-400"
-      >
-        <span>Why it matters</span>
-        <svg
-          viewBox="0 0 16 16"
-          fill="none"
-          aria-hidden="true"
-          className={`size-3.5 text-gray-400 transition-transform duration-200 dark:text-gray-500 ${
-            isOpen ? "rotate-180" : ""
-          }`}
-        >
-          <path
-            d="M4 6l4 4 4-4"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </button>
-      <AnimatePresence initial={false}>
-        {isOpen ? (
-          <motion.div
-            initial={
-              prefersReducedMotion ? { opacity: 1 } : { height: 0, opacity: 0 }
-            }
-            animate={{ height: "auto", opacity: 1 }}
-            exit={
-              prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }
-            }
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.22,
-              ease: CHART_ANIMATION_BEZIER,
-            }}
-            className="overflow-hidden"
-          >
-            <p className="mt-2 border-l-2 border-gray-200 pl-3 text-sm leading-relaxed text-gray-700 dark:border-gray-700 dark:text-gray-300">
-              {renderFormattedText(text)}
-            </p>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </div>
-  );
-}
-
 function ExpandableDetail({
   summary,
-  detail,
+  children,
 }: {
   summary: string;
-  detail: string;
+  children: ReactNode;
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
@@ -918,9 +862,7 @@ function ExpandableDetail({
             }}
             className="overflow-hidden"
           >
-            <p className="pt-2 leading-relaxed text-gray-600 dark:text-gray-400">
-              {renderFormattedText(detail)}
-            </p>
+            {children}
           </motion.div>
         ) : null}
       </AnimatePresence>
@@ -1469,7 +1411,11 @@ export function MonthlyReportClient() {
                   </div>
                 </div>
                 <div className="text-sm sm:col-span-6">
-                  <ExpandableDetail summary={row.summary} detail={row.detail} />
+                  <ExpandableDetail summary={row.summary}>
+                    <p className="pt-2 leading-relaxed text-gray-600 dark:text-gray-400">
+                      {renderFormattedText(row.detail)}
+                    </p>
+                  </ExpandableDetail>
                 </div>
               </div>
             ))}
@@ -1674,41 +1620,48 @@ export function MonthlyReportClient() {
                       </p>
                     )}
                   </div>
-                  <div className="space-y-2 sm:col-span-8">
-                    {item.summary && (
-                      <p className="font-semibold text-gray-900 dark:text-gray-100">
-                        {item.summary}
-                      </p>
-                    )}
-                    {item.detail && (
-                      <p className="leading-relaxed text-gray-600 dark:text-gray-400">
-                        {renderFormattedText(item.detail)}
-                      </p>
-                    )}
-                    {item.points && (
-                      <ul
-                        className={`space-y-4 text-gray-600 dark:text-gray-400 ${item.summary ? "pt-1" : ""}`}
-                      >
-                        {item.points.map((pt) => (
-                          <li key={pt.label} className="space-y-1">
-                            <p className="font-semibold text-gray-900 dark:text-gray-100">
-                              {pt.label}
-                            </p>
-                            <p
-                              className={`text-xs font-semibold ${toneTextClass(item.tone)}`}
-                            >
-                              {pt.date}
-                            </p>
-                            <p className="leading-relaxed">
-                              {renderFormattedText(pt.text)}
-                            </p>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {item.impact && (
-                      <ExpandableWhyItMatters text={item.impact} />
-                    )}
+                  <div className="sm:col-span-8">
+                    <ExpandableDetail
+                      summary={
+                        item.summary ??
+                        "New 2027 rules tighten eviction notices, edited ad disclosures, pet policies, and emergency rent caps."
+                      }
+                    >
+                      <div className="space-y-3 pt-2.5">
+                        {item.detail && (
+                          <p className="leading-relaxed text-gray-600 dark:text-gray-400">
+                            {renderFormattedText(item.detail)}
+                          </p>
+                        )}
+                        {item.points && (
+                          <ul className="space-y-4 text-gray-600 dark:text-gray-400">
+                            {item.points.map((pt) => (
+                              <li key={pt.label} className="space-y-1">
+                                <p className="font-semibold text-gray-900 dark:text-gray-100">
+                                  {pt.label}
+                                </p>
+                                <p
+                                  className={`text-xs font-semibold ${toneTextClass(item.tone)}`}
+                                >
+                                  {pt.date}
+                                </p>
+                                <p className="leading-relaxed">
+                                  {renderFormattedText(pt.text)}
+                                </p>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {item.impact && (
+                          <p className="border-l-2 border-gray-200 pl-3 text-sm leading-relaxed text-gray-700 dark:border-gray-700 dark:text-gray-300">
+                            <span className="font-semibold text-gray-900 dark:text-gray-100">
+                              Why it matters:{" "}
+                            </span>
+                            {renderFormattedText(item.impact)}
+                          </p>
+                        )}
+                      </div>
+                    </ExpandableDetail>
                   </div>
                 </div>
               );
