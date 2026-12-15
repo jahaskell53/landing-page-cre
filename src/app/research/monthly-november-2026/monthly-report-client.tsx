@@ -1125,8 +1125,8 @@ export function MonthlyReportClient() {
             />
             <p className="text-xs text-gray-500 dark:text-gray-400">
               {supplyMode === "inv"
-                ? "All Zillow apartment listings (REIT & non-REIT) · Mar–Nov ’26 (complete weekly runs only)."
-                : "Share of all Zillow apartment listings (REIT & non-REIT) active 7+ days that cut asking rent by ≥2% during the month (excludes <2% algorithmic tweaks; Aug & Oct reflect non-REIT 7+ day re-scrapes only)."}
+                ? "All apartment listings (REIT & non-REIT) · Mar–Nov ’26 (complete weekly snapshots)."
+                : "Share of all apartment listings (REIT & non-REIT) active 7+ days that cut asking rent by ≥2% during the month (excludes <2% algorithmic tweaks; Aug & Oct reflect non-REIT listings active 7+ days)."}
             </p>
             <div className="border-t border-gray-200/70 pt-5 dark:border-gray-800">
               <p className="text-xs font-semibold tracking-[0.12em] text-gray-500 uppercase dark:text-gray-400">
@@ -1506,31 +1506,24 @@ export function MonthlyReportClient() {
                   </strong>{" "}
                   Median asking rent (not average) across all bath counts
                   combined (e.g., 2/1 and 2/2 together). County Rent Trends
-                  merges unfurnished Crexi and Zillow apartment listings (Nov
-                  ’25–Nov ’26) into a single deduplicated pool across 2–4u,
-                  5–50u, and 50+ REIT tiers (building unit counts matched via
-                  Crexi property records and Zillow building data; pre-Zillow
-                  months and the September Zillow collection gap are
-                  Crexi-chained using building-level medians and each tier’s
-                  median overlap ratio across all pooled months). Weekly
-                  inventory, price cuts (≥2% reductions across listings active
-                  7+ days), and same-building city comparisons cover Zillow REIT
-                  &amp; non-REIT apartments (Mar–Nov ’26 for combined/REIT
-                  series; Feb–Nov ’26 for 2–4u and 5–50u; $500–$25,000/mo;
-                  single-family homes and townhomes excluded; September had a
-                  collection gap). Same-building city comparisons require ≥50
-                  active Nov units and ≥10 matched buildings, comparing
-                  unfurnished units within the same building.
+                  tracks unfurnished apartment listings (Nov ’25–Nov ’26) in
+                  OpenMidmarket’s deduplicated Bay Area rental dataset across
+                  2–4u, 5–50u, and 50+ REIT building tiers. Weekly inventory,
+                  price cuts (≥2% reductions across listings active 7+ days),
+                  and same-building city comparisons cover REIT &amp; non-REIT
+                  apartments (Mar–Nov ’26; $500–$25,000/mo; single-family homes
+                  and townhomes excluded; September had a collection gap).
+                  Same-building city comparisons require ≥50 active Nov units
+                  and ≥10 matched buildings, comparing unfurnished units within
+                  the same building.
                 </p>
                 <p>
                   <strong className="text-gray-900 dark:text-gray-100">
-                    Sales &amp; Listings:
+                    Public Records &amp; Listings:
                   </strong>{" "}
-                  Deduplicated county-recorder / Crexi closed comps (TTM Dec
-                  2025 – Nov 2026, excluding fractional SF TICs and the Nov 2
-                  48-building SF portfolio transfer; Alameda/San Mateo Nov
-                  public records remain partial due to recorder lag) paired with
-                  live Nov 2026 LoopNet active listings.
+                  Deduplicated county-recorder property records (TTM Dec 2025 –
+                  Nov 2026) paired with live Nov 2026 Bay Area multifamily
+                  listings.
                 </p>
                 <p>
                   <strong className="text-gray-900 dark:text-gray-100">
