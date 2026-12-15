@@ -866,6 +866,68 @@ function ExpandableWhyItMatters({ text }: { text: string }) {
   );
 }
 
+function ExpandableDetail({
+  summary,
+  detail,
+}: {
+  summary: string;
+  detail: string;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  return (
+    <div>
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((prev) => !prev)}
+        className="flex w-full cursor-pointer items-start justify-between gap-4 text-left font-semibold text-gray-900 transition-colors hover:text-blue-900 dark:text-gray-100 dark:hover:text-blue-400"
+      >
+        <span>{summary}</span>
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+          className={`mt-0.5 size-4 shrink-0 text-gray-400 transition-transform duration-200 dark:text-gray-500 ${
+            isOpen ? "rotate-180" : ""
+          }`}
+        >
+          <path
+            d="M4 6l4 4 4-4"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+      <AnimatePresence initial={false}>
+        {isOpen ? (
+          <motion.div
+            initial={
+              prefersReducedMotion ? { opacity: 1 } : { height: 0, opacity: 0 }
+            }
+            animate={{ height: "auto", opacity: 1 }}
+            exit={
+              prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }
+            }
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.22,
+              ease: CHART_ANIMATION_BEZIER,
+            }}
+            className="overflow-hidden"
+          >
+            <p className="pt-2 leading-relaxed text-gray-600 dark:text-gray-400">
+              {renderFormattedText(detail)}
+            </p>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 type BriefItem = (typeof BRIEF_SHIFTS)[number];
 
 /**
@@ -1406,13 +1468,8 @@ export function MonthlyReportClient() {
                     </p>
                   </div>
                 </div>
-                <div className="space-y-1.5 text-sm sm:col-span-6">
-                  <p className="font-semibold text-gray-900 dark:text-gray-100">
-                    {row.summary}
-                  </p>
-                  <p className="leading-relaxed text-gray-600 dark:text-gray-400">
-                    {renderFormattedText(row.detail)}
-                  </p>
+                <div className="text-sm sm:col-span-6">
+                  <ExpandableDetail summary={row.summary} detail={row.detail} />
                 </div>
               </div>
             ))}
