@@ -436,14 +436,14 @@ window.renderFrame = function(frameIdx, fps) {
 
   // --- 1. Minimal Editorial Header ---
   ctx.fillStyle = THEME.title;
-  ctx.font = "500 36px Inter";
+  ctx.font = "500 34px Inter";
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
-  ctx.fillText("Multifamily Bay Area County Rent Trends", 64, 90);
+  ctx.fillText("Multifamily Bay Area Rent Trends by County", 64, 90);
 
   ctx.fillStyle = THEME.subtitle;
   ctx.font = "400 18px Inter";
-  ctx.fillText("1-bedroom median asking rent by county, YoY % change", 64, 122);
+  ctx.fillText("1-bedroom median asking rent, YoY % change", 64, 122);
 
   // Top-right quiet current month indicator
   const monthIdx = Math.min(MAX_M, Math.floor(currentM + 0.001));
