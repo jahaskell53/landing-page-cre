@@ -807,6 +807,62 @@ function ExpandableTakeaways({
   );
 }
 
+function ExpandableWhyItMatters({ text }: { text: string }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  return (
+    <div className="pt-1">
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((prev) => !prev)}
+        className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-gray-900 transition-colors hover:text-blue-900 dark:text-gray-100 dark:hover:text-blue-400"
+      >
+        <span>Why it matters</span>
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+          className={`size-3.5 text-gray-400 transition-transform duration-200 dark:text-gray-500 ${
+            isOpen ? "rotate-180" : ""
+          }`}
+        >
+          <path
+            d="M4 6l4 4 4-4"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+      <AnimatePresence initial={false}>
+        {isOpen ? (
+          <motion.div
+            initial={
+              prefersReducedMotion ? { opacity: 1 } : { height: 0, opacity: 0 }
+            }
+            animate={{ height: "auto", opacity: 1 }}
+            exit={
+              prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }
+            }
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.22,
+              ease: CHART_ANIMATION_BEZIER,
+            }}
+            className="overflow-hidden"
+          >
+            <p className="mt-2 border-l-2 border-gray-200 pl-3 text-sm leading-relaxed text-gray-700 dark:border-gray-700 dark:text-gray-300">
+              {renderFormattedText(text)}
+            </p>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 type BriefItem = (typeof BRIEF_SHIFTS)[number];
 
 /**
@@ -1580,12 +1636,7 @@ export function MonthlyReportClient() {
                       </ul>
                     )}
                     {item.impact && (
-                      <p className="mt-2 border-l-2 border-gray-200 pl-3 text-sm leading-relaxed text-gray-700 dark:border-gray-700 dark:text-gray-300">
-                        <span className="font-semibold text-gray-900 dark:text-gray-100">
-                          Why it matters:{" "}
-                        </span>
-                        {renderFormattedText(item.impact)}
-                      </p>
+                      <ExpandableWhyItMatters text={item.impact} />
                     )}
                   </div>
                 </div>
