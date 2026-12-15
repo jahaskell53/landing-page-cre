@@ -1476,14 +1476,10 @@ export function MonthlyReportClient() {
           {/* Primary OM Deep Navy Banner */}
           <div className="pt-8">
             <div className="flex flex-col gap-6 rounded-2xl bg-[#0f1f4b] p-8 text-white ring-1 ring-white/10 sm:p-12 md:flex-row md:items-center md:justify-between">
-              <div className="max-w-lg space-y-2">
+              <div className="max-w-lg">
                 <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                   See how your buildings stack up against your submarket.
                 </h2>
-                <p className="text-sm text-blue-100/80">
-                  Claim your portfolio for live valuations, automated rent
-                  comps, and regulatory alerts.
-                </p>
               </div>
               <a
                 href={`${APP_ORIGIN}/login`}
