@@ -1512,7 +1512,7 @@ export function MonthlyReportClient() {
                               {item.county}
                             </span>
                           </div>
-                          <p className="truncate text-xs text-gray-600 dark:text-gray-400">
+                          <p className="mt-0.5 text-xs leading-snug text-gray-600 dark:text-gray-400">
                             {item.detail}
                           </p>
                         </div>
@@ -1557,7 +1557,7 @@ export function MonthlyReportClient() {
                               {item.county}
                             </span>
                           </div>
-                          <p className="truncate text-xs text-gray-600 dark:text-gray-400">
+                          <p className="mt-0.5 text-xs leading-snug text-gray-600 dark:text-gray-400">
                             {item.detail}
                           </p>
                         </div>
