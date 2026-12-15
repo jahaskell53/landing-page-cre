@@ -1590,8 +1590,8 @@ export function MonthlyReportClient() {
               value={policyTab}
               onChange={setPolicyTab}
               options={[
-                { value: "ballot", label: "Ballot & Laws" },
-                { value: "zoning", label: "Zoning & Density" },
+                { value: "ballot", label: "Policy" },
+                { value: "zoning", label: "Zoning" },
               ]}
             />
           </div>
