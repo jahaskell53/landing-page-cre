@@ -913,52 +913,42 @@ export const RENT_TAKEAWAYS = [
 
 export const ECONOMY_SIGNALS = [
   {
-    county: "San Francisco",
+    county: "SF–San Mateo",
+    subtitle: "SF–San Mateo–Redwood City MD",
     metric1: "+1.2% YoY",
     label1: "Net jobs added",
     metric2: "+13,200",
     label2: "Absolute net jobs added",
-    metric3: "3.7%",
-    label3: "Unemployment",
+    metric3: "3.8%",
+    label3: "Unemployment (SA)",
     summary:
-      "AI growth supports the top end, while mid-market renters push back above $4,200.",
+      "AI office demand lifts SF’s top end and spills south into San Mateo.",
     detail:
-      "AI firms lease 13.6% of San Francisco’s occupied offices. Anthropic’s $81.3B IPO minted new local wealth, and SF–San Mateo added 13,200 jobs over the past year—yet non-AI renters push back on 1-bedrooms above $4,200.",
+      "AI firms lease 13.6% of San Francisco’s occupied offices alongside 1.1M+ sq ft of new Peninsula leases from Replit, Skydio, Sunday AI, and Hadrian. Anthropic’s $81.3B IPO minted new local wealth, and the metro added 13,200 jobs over the past year—yet mid-market renters push back on SF 1BRs above $4,200 and follow lower rents down Caltrain into San Mateo.",
   },
   {
-    county: "San Mateo",
-    metric1: "+1.2% YoY",
-    label1: "Net jobs added",
-    metric2: "+13,200",
-    label2: "Absolute net jobs added",
-    metric3: "3.6%",
-    label3: "Unemployment",
-    summary:
-      "AI office demand spreads south as SF commuters follow lower rents.",
-    detail:
-      "AI and robotics firms including Replit, Skydio, Sunday AI, and Hadrian signed over 1.1M sq ft of new Peninsula leases. With 1-bedrooms ~$1,300/month cheaper than San Francisco along electric Caltrain, local supply fell 28% and like-for-like rents jumped ~14%–15% this year.",
-  },
-  {
-    county: "Santa Clara",
+    county: "San Jose–Santa Clara",
+    subtitle: "San Jose–Sunnyvale–Santa Clara MSA",
     metric1: "+2.0% YoY",
     label1: "Net jobs added",
     metric2: "+23,700",
     label2: "Absolute net jobs added",
-    metric3: "3.9%",
-    label3: "Unemployment",
+    metric3: "4.0%",
+    label3: "Unemployment (SA)",
     summary:
       "Fastest job growth in the Bay Area, concentrated in north county.",
     detail:
       "Healthcare, hardware manufacturing, and professional services added 23,700 jobs—the Bay Area’s fastest pace—alongside Nvidia’s 690K sq ft HQ expansion. Like-for-like rents jumped 9%–11% this year in Mountain View and stayed firm in Palo Alto and Santa Clara, while San Jose grew just 2%–3%.",
   },
   {
-    county: "Alameda",
+    county: "Oakland–East Bay",
+    subtitle: "Oakland–Fremont–Berkeley MD",
     metric1: "+0.5% YoY",
     label1: "Net jobs added",
     metric2: "+5,500",
     label2: "Absolute net jobs added",
-    metric3: "4.3%",
-    label3: "Unemployment",
+    metric3: "4.5%",
+    label3: "Unemployment (SA)",
     summary:
       "Slow local hiring, offset by renters priced out of San Francisco.",
     detail:
@@ -1283,6 +1273,57 @@ export const UNEMPLOYMENT_SA_SERIES: Record<
   ],
 };
 
+export type MsaKey = "sf_sm" | "sc" | "al";
+
+export type MsaMeta = {
+  key: MsaKey;
+  name: string;
+  lightColor: string;
+  darkColor: string;
+};
+
+export const EMPLOYMENT_MSAS: readonly MsaMeta[] = [
+  {
+    key: "sf_sm",
+    name: "SF–San Mateo",
+    lightColor: "#0f1f4b",
+    darkColor: "#60a5fa",
+  },
+  {
+    key: "sc",
+    name: "San Jose–Santa Clara",
+    lightColor: "#0d9488",
+    darkColor: "#2dd4bf",
+  },
+  {
+    key: "al",
+    name: "Oakland–East Bay",
+    lightColor: "#d97706",
+    darkColor: "#fbbf24",
+  },
+];
+
+/**
+ * CES Total Nonfarm payroll YoY % change by Bay Area metro area (not seasonally adjusted, Jan–Oct 2026; CA EDD / BLS).
+ * - sf_sm: SF–San Mateo–Redwood City MD
+ * - sc: San Jose–Sunnyvale–Santa Clara MSA
+ * - al: Oakland–Fremont–Berkeley MD
+ */
+export const MSA_JOB_GROWTH_SERIES: Record<MsaKey, readonly number[]> = {
+  sf_sm: [0.5, 0.6, 0.6, 0.9, 0.6, 1.1, 1.0, 1.0, 0.7, 1.2],
+  sc: [1.6, 1.5, 1.7, 1.3, 1.5, 1.5, 1.4, 1.7, 1.8, 2.0],
+  al: [0.3, 0.3, 0.3, 0.0, 0.1, 0.1, -0.3, 0.1, 0.1, 0.5],
+};
+
+/**
+ * CES Total Nonfarm payroll YoY net jobs added/lost by Bay Area metro area (headcount, Jan–Oct 2026; CA EDD / BLS).
+ */
+export const MSA_JOB_GROWTH_COUNT_SERIES: Record<MsaKey, readonly number[]> = {
+  sf_sm: [5600, 6800, 6600, 9600, 6500, 12400, 11000, 11700, 8200, 13200],
+  sc: [18300, 17400, 19100, 15200, 17800, 17300, 16000, 19500, 21200, 23700],
+  al: [3600, 4000, 3700, 300, 700, 900, -3100, 800, 700, 5500],
+};
+
 /**
  * CES Total Nonfarm payroll YoY % change (not seasonally adjusted, Jan–Oct 2026; CA EDD / BLS Dec 2026 release).
  * SF & San Mateo share SF–San Mateo–Redwood City MD; Santa Clara tracks San Jose–Sunnyvale–Santa Clara MSA;
@@ -1308,14 +1349,14 @@ export const JOB_GROWTH_COUNT_SERIES: Record<CountyKey, readonly number[]> = {
 export const EMPLOYMENT_TAKEAWAYS = [
   {
     lead: "AI and South Bay hiring carry Bay Area job growth.",
-    body: "Santa Clara (+23,700, +2.0% YoY) and SF–San Mateo (+13,200, +1.2%) accelerated through October on major AI, hardware, and robotics office expansions.",
+    body: "San Jose–Santa Clara (+23,700, +2.0% YoY) and SF–San Mateo (+13,200, +1.2%) accelerated through October on major AI, hardware, and robotics office expansions.",
   },
   {
     lead: "Narrow hiring drives a split rental market.",
     body: "Growth is concentrated in specialized AI and healthcare roles while legacy firms trim headcount via WARN notices—lifting high-end demand without expanding the renter pool for $4,000+ SF 1BRs.",
   },
   {
-    lead: "Alameda relies on commuter spillover rather than local hiring.",
+    lead: "Oakland–East Bay relies on commuter spillover rather than local hiring.",
     body: "After near-flat summer payrolls, East Bay net job growth remains modest at +0.5% (+5,500), keeping Oakland and Berkeley absorption tied to renters priced out of SF and the Peninsula.",
   },
 ] as const;

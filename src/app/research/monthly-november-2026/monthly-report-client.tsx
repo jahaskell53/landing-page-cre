@@ -25,21 +25,21 @@ import {
   CREXI_VISIBLE_MONTH_INDICES,
   ECONOMY_SIGNALS,
   EMPLOYMENT_MONTHS,
+  EMPLOYMENT_MSAS,
   EMPLOYMENT_TAKEAWAYS,
   EMPLOYMENT_TOOLTIP_MONTHS,
   EMPLOYMENT_VISIBLE_MONTH_INDICES,
   INVENTORY_SERIES,
-  JOB_GROWTH_COUNT_SERIES,
-  JOB_GROWTH_SERIES,
   MERGED_RENT_SERIES,
   MONTHS,
+  MSA_JOB_GROWTH_COUNT_SERIES,
+  MSA_JOB_GROWTH_SERIES,
   RENT_CUTS_SERIES,
   TOOLTIP_MONTHS,
   TOP_HIRING_EMPLOYERS,
   TOP_WARN_LAYOFFS,
   VISIBLE_MONTH_INDICES,
   ZONING_ITEMS,
-  type CountyKey,
   type EmployerLogoId,
   type RentUnitTier,
 } from "@/lib/research/monthly-november-2026";
@@ -50,7 +50,7 @@ type EmploymentScale = "pct" | "abs";
 type PolicyTab = "ballot" | "zoning";
 
 type LineSeries = {
-  key: CountyKey;
+  key: string;
   name: string;
   lightColor: string;
   darkColor: string;
@@ -197,8 +197,8 @@ function SmoothCountyChart({
   animationKey?: string;
   ariaLabel: string;
 }) {
-  const [selectedKey, setSelectedKey] = useState<CountyKey | null>(null);
-  const [hoverKey, setHoverKey] = useState<CountyKey | null>(null);
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [hoverKey, setHoverKey] = useState<string | null>(null);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const [isDark, setIsDark] = useState(false);
   const plotRef = useRef<HTMLDivElement>(null);
@@ -293,8 +293,14 @@ function SmoothCountyChart({
 
   return (
     <div className="space-y-6">
-      {/* Interactive 4-County Legend Chips */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {/* Interactive Legend Chips */}
+      <div
+        className={`grid gap-3 ${
+          series.length === 3
+            ? "grid-cols-1 sm:grid-cols-3"
+            : "grid-cols-2 sm:grid-cols-4"
+        }`}
+      >
         {series.map((s) => {
           const color = isDark ? s.darkColor : s.lightColor;
           const latest = s.values[s.values.length - 1];
@@ -767,14 +773,14 @@ export function MonthlyReportClient() {
     `${v > 0 ? "+" : ""}${Math.round(v).toLocaleString()}`;
   const fmtJobAxisK = (v: number) =>
     v === 0 ? "0" : `${v > 0 ? "+" : ""}${Math.round(v / 1000)}K`;
-  const employmentSeries: LineSeries[] = COUNTIES.map((c) => ({
-    ...c,
+  const employmentSeries: LineSeries[] = EMPLOYMENT_MSAS.map((m) => ({
+    ...m,
     values: isJobCountView
-      ? JOB_GROWTH_COUNT_SERIES[c.key]
-      : JOB_GROWTH_SERIES[c.key],
+      ? MSA_JOB_GROWTH_COUNT_SERIES[m.key]
+      : MSA_JOB_GROWTH_SERIES[m.key],
     rawValues: isJobCountView
-      ? JOB_GROWTH_SERIES[c.key]
-      : JOB_GROWTH_COUNT_SERIES[c.key],
+      ? MSA_JOB_GROWTH_SERIES[m.key]
+      : MSA_JOB_GROWTH_COUNT_SERIES[m.key],
   }));
 
   const policyRows = policyTab === "ballot" ? BALLOT_ITEMS : ZONING_ITEMS;
@@ -1182,6 +1188,9 @@ export function MonthlyReportClient() {
                   <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">
                     {row.county}
                   </h3>
+                  <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+                    {row.subtitle}
+                  </p>
                 </div>
                 <div className="grid grid-cols-3 gap-3 tabular-nums sm:col-span-3 sm:grid-cols-1 sm:gap-3">
                   <div>
@@ -1225,8 +1234,8 @@ export function MonthlyReportClient() {
             <div className="flex flex-col gap-5 pb-6 sm:flex-row sm:items-center sm:justify-between">
               <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
                 {isJobCountView
-                  ? "County Net Jobs Added (YoY)"
-                  : "County Net Jobs Growth (YoY)"}
+                  ? "MSA Net Jobs Added (YoY)"
+                  : "MSA Net Jobs Growth (YoY)"}
               </h3>
               <div className="flex flex-wrap gap-2">
                 <SegmentedSwitch
@@ -1267,16 +1276,16 @@ export function MonthlyReportClient() {
               animationKey={`jobs-${empScale}`}
               ariaLabel={
                 isJobCountView
-                  ? "Monthly nonfarm payroll year-over-year net jobs added chart across Bay Area metro areas, January to October 2026"
-                  : "Monthly nonfarm payroll year-over-year growth chart across Bay Area metro areas, January to October 2026"
+                  ? "Monthly nonfarm payroll year-over-year net jobs added chart across three Bay Area metro areas, January to October 2026"
+                  : "Monthly nonfarm payroll year-over-year growth chart across three Bay Area metro areas, January to October 2026"
               }
             />
 
             <p className="mt-5 text-xs text-gray-400 dark:text-gray-500">
-              CES Total Nonfarm payroll YoY change (not seasonally adjusted,
-              Jan–Oct 2026). SF &amp; San Mateo share SF–San Mateo–Redwood City
-              MD; Alameda tracks Oakland–Fremont–Berkeley MD; Santa Clara tracks
-              San Jose–Sunnyvale–Santa Clara MSA. Source: CA EDD / BLS.
+              CES Total Nonfarm payroll YoY change across the three Bay Area
+              metro areas (not seasonally adjusted, Jan–Oct 2026): SF–San
+              Mateo–Redwood City MD, San Jose–Sunnyvale–Santa Clara MSA, and
+              Oakland–Fremont–Berkeley MD. Source: CA EDD / BLS.
             </p>
             <div className="mt-5 border-t border-gray-200/70 pt-5 dark:border-gray-800">
               <p className="text-xs font-semibold tracking-[0.12em] text-gray-500 uppercase dark:text-gray-400">
