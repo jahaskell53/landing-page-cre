@@ -6,10 +6,14 @@ import {
   useId,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import { motion, useInView } from "motion/react";
+import { useTheme } from "next-themes";
 import { MarketBreadcrumbs } from "@/app/markets/market-page-shell";
+
+const subscribeNoop = () => () => {};
 import {
   CHART_ANIMATION_BEZIER,
   useChartAnimation,
@@ -200,23 +204,17 @@ function SmoothCountyChart({
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [hoverKey, setHoverKey] = useState<string | null>(null);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
-  const [isDark, setIsDark] = useState(false);
+  const { resolvedTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
+  const isDark = mounted && resolvedTheme === "dark";
   const plotRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(plotRef, { once: true, amount: 0.25 });
   const { isAnimationActive, animationDuration } = useChartAnimation();
   const clipId = `county-chart-reveal-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
-
-  useEffect(() => {
-    const sync = () =>
-      setIsDark(document.documentElement.classList.contains("dark"));
-    sync();
-    const observer = new MutationObserver(sync);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-    return () => observer.disconnect();
-  }, []);
 
   const isolatedKey = hoverKey ?? selectedKey;
   const hasVolumeCapability = series.some(
