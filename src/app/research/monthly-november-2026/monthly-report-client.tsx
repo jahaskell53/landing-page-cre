@@ -1539,82 +1539,93 @@ export function MonthlyReportClient() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-7 dark:border-gray-800 dark:bg-gray-900/50">
-              <div className="flex items-baseline justify-between gap-2 pb-4">
-                <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                  Top Expansions
-                </h3>
-                <span className="text-xs text-gray-500 dark:text-gray-400">
-                  Net-new sq ft (2026)
-                </span>
-              </div>
-              <ul className="divide-y divide-gray-200/70 dark:divide-gray-800">
-                {TOP_OFFICE_LEASES.map((item) => (
-                  <li
-                    key={item.name}
-                    className="flex items-center justify-between gap-3 py-3 text-sm"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <EmployerLogo id={item.logo} />
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-baseline gap-x-2">
-                          <span className="font-semibold text-gray-900 dark:text-gray-100">
-                            {item.name}
-                          </span>
-                          <span className="text-xs text-gray-500 dark:text-gray-400">
-                            {item.county}
-                          </span>
+            <div className="flex flex-col justify-between rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-7 dark:border-gray-800 dark:bg-gray-900/50">
+              <div>
+                <div className="flex items-baseline justify-between gap-2 pb-4">
+                  <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+                    Top Expansions
+                  </h3>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">
+                    Net-new sq ft
+                  </span>
+                </div>
+                <ul className="divide-y divide-gray-200/70 dark:divide-gray-800">
+                  {TOP_OFFICE_LEASES.map((item) => (
+                    <li
+                      key={item.name}
+                      className="flex items-center justify-between gap-3 py-3 text-sm"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <EmployerLogo id={item.logo} />
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-baseline gap-x-2">
+                            <span className="font-semibold text-gray-900 dark:text-gray-100">
+                              {item.name}
+                            </span>
+                            <span className="text-xs text-gray-500 dark:text-gray-400">
+                              {item.county}
+                            </span>
+                          </div>
+                          <p className="truncate text-xs text-gray-600 dark:text-gray-400">
+                            {item.detail}
+                          </p>
                         </div>
-                        <p className="truncate text-xs text-gray-600 dark:text-gray-400">
-                          {item.detail}
-                        </p>
                       </div>
-                    </div>
-                    <span className="shrink-0 font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
-                      {item.metric}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+                      <span className="shrink-0 font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
+                        {item.metric}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p className="mt-4 text-xs text-gray-400 dark:text-gray-500">
+                2026 YTD (Jan–Nov) · Source: Cushman &amp; Wakefield, Savills
+                &amp; Kidder Mathews.
+              </p>
             </div>
 
-            <div className="rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-7 dark:border-gray-800 dark:bg-gray-900/50">
-              <div className="flex items-baseline justify-between gap-2 pb-4">
-                <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                  Top Layoffs
-                </h3>
-                <span className="text-xs text-gray-500 dark:text-gray-400">
-                  Bay Area jobs cut (2026)
-                </span>
-              </div>
-              <ul className="divide-y divide-gray-200/70 dark:divide-gray-800">
-                {TOP_WARN_LAYOFFS.map((item) => (
-                  <li
-                    key={item.name}
-                    className="flex items-center justify-between gap-3 py-3 text-sm"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <EmployerLogo id={item.logo} />
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-baseline gap-x-2">
-                          <span className="font-semibold text-gray-900 dark:text-gray-100">
-                            {item.name}
-                          </span>
-                          <span className="text-xs text-gray-500 dark:text-gray-400">
-                            {item.county}
-                          </span>
+            <div className="flex flex-col justify-between rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-7 dark:border-gray-800 dark:bg-gray-900/50">
+              <div>
+                <div className="flex items-baseline justify-between gap-2 pb-4">
+                  <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+                    Top Layoffs
+                  </h3>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">
+                    Job cuts
+                  </span>
+                </div>
+                <ul className="divide-y divide-gray-200/70 dark:divide-gray-800">
+                  {TOP_WARN_LAYOFFS.map((item) => (
+                    <li
+                      key={item.name}
+                      className="flex items-center justify-between gap-3 py-3 text-sm"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <EmployerLogo id={item.logo} />
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-baseline gap-x-2">
+                            <span className="font-semibold text-gray-900 dark:text-gray-100">
+                              {item.name}
+                            </span>
+                            <span className="text-xs text-gray-500 dark:text-gray-400">
+                              {item.county}
+                            </span>
+                          </div>
+                          <p className="truncate text-xs text-gray-600 dark:text-gray-400">
+                            {item.detail}
+                          </p>
                         </div>
-                        <p className="truncate text-xs text-gray-600 dark:text-gray-400">
-                          {item.detail}
-                        </p>
                       </div>
-                    </div>
-                    <span className="shrink-0 font-semibold tabular-nums text-rose-700 dark:text-rose-400">
-                      {item.metric}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+                      <span className="shrink-0 font-semibold tabular-nums text-rose-700 dark:text-rose-400">
+                        {item.metric}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p className="mt-4 text-xs text-gray-400 dark:text-gray-500">
+                2026 YTD (Jan–Nov) · Source: CA EDD WARN Act filings.
+              </p>
             </div>
           </div>
         </section>
