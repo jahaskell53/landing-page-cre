@@ -924,7 +924,7 @@ export const ECONOMY_SIGNALS = [
     summary:
       "AI office demand lifts SF’s top end and spills south into San Mateo.",
     detail:
-      "AI firms lease 13.6% of San Francisco’s occupied offices alongside 1.1M+ sq ft of new Peninsula leases from Replit, Skydio, Sunday AI, and Hadrian. Anthropic’s $81.3B IPO minted new local wealth, and the metro added 13,200 jobs over the past year—yet mid-market renters push back on SF 1BRs above $4,200 and follow lower rents down Caltrain into San Mateo.",
+      "AI firms lease 13.6% of San Francisco’s occupied offices, while robotics and AI demand spills south into San Mateo—highlighted by Hadrian’s 1.0M sq ft South San Francisco campus and new Peninsula leases from Replit and Sunday AI. Anthropic’s $81.3B IPO minted new local wealth, and the metro added 13,200 jobs over the past year—yet mid-market renters push back on SF 1BRs above $4,200 and follow lower rents down Caltrain into San Mateo.",
   },
   {
     county: "San Jose–Santa Clara",
@@ -1365,11 +1365,14 @@ export type EmployerLogoId =
   | "nvidia"
   | "anthropic"
   | "openai"
+  | "amazon"
   | "databricks"
+  | "cognition"
   | "replit"
   | "skydio"
   | "sunday"
   | "kaiser"
+  | "meta"
   | "aeg"
   | "covenant"
   | "leemah"
@@ -1387,45 +1390,65 @@ export type EmployerActivity = {
   detail: string;
 };
 
-export const TOP_HIRING_EMPLOYERS: readonly EmployerActivity[] = [
+/**
+ * Top 5 net-new Bay Area office leases signed YTD 2026 (Jan–Nov 2026) across
+ * San Francisco, San Mateo, Santa Clara, and Alameda counties.
+ * Excludes straight renewals (e.g., Google Moffett Park), sublease-to-direct
+ * conversions (e.g., Anthropic 500 Howard), municipal consolidations (SF City
+ * 1455 Market, Santa Clara County Skyport Plaza), unsigned talks, and unbuilt
+ * owner-user entitlements.
+ */
+export const TOP_OFFICE_LEASES: readonly EmployerActivity[] = [
   {
-    logo: "nvidia",
-    name: "Nvidia",
-    county: "Santa Clara",
-    metric: "+1,320",
-    detail: "HQ expansion (690K sq ft)",
+    logo: "anthropic",
+    name: "Anthropic",
+    county: "San Francisco",
+    metric: "+656K sq ft",
+    detail: "300, 342, 400 & 405 Howard St (new leases)",
   },
   {
     logo: "openai",
     name: "OpenAI",
     county: "San Francisco",
-    metric: "+575",
-    detail: "Mission Bay lease (~280K sq ft)",
+    metric: "+395K sq ft",
+    detail: "1800 Owens (280K) + 475 Sansome (115K)",
   },
   {
-    logo: "kaiser",
-    name: "Kaiser Permanente",
-    county: "Alameda / 4 counties",
-    metric: "+506",
-    detail: "Oakland medical & regional hub",
-  },
-  {
-    logo: "anthropic",
-    name: "Anthropic",
-    county: "San Francisco",
-    metric: "+504",
-    detail: "Howard St corridor (~1.0M sq ft)",
+    logo: "amazon",
+    name: "Amazon",
+    county: "Santa Clara",
+    metric: "+318K sq ft",
+    detail: "1000 Enterprise Way, Sunnyvale (new lease)",
   },
   {
     logo: "databricks",
     name: "Databricks",
+    county: "Santa Clara / SF",
+    metric: "+270K sq ft",
+    detail: "100 Altair, Sunnyvale (180K) + 1 Sansome (90K)",
+  },
+  {
+    logo: "cognition",
+    name: "Cognition AI",
     county: "San Francisco",
-    metric: "+155",
-    detail: "SF campus growth ($1B+ plan)",
+    metric: "+182K sq ft",
+    detail: "333 Brannan St, SoMa (Cruise sublease)",
   },
 ];
 
+/**
+ * Top 5 Bay Area employers by CA EDD WARN layoff notices filed Jan–Nov 2026
+ * across San Francisco, San Mateo, Santa Clara, and Alameda counties (notice
+ * date basis, combining FY 2025–26 H2 and FY 2026–27 YTD EDD reports).
+ */
 export const TOP_WARN_LAYOFFS: readonly EmployerActivity[] = [
+  {
+    logo: "meta",
+    name: "Meta",
+    county: "San Mateo / Multi-County",
+    metric: "-3,715",
+    detail: "Menlo Park, Burlingame, Sunnyvale, SF & Fremont",
+  },
   {
     logo: "aeg",
     name: "AEG Management Oakland",
@@ -1441,25 +1464,18 @@ export const TOP_WARN_LAYOFFS: readonly EmployerActivity[] = [
     detail: "SFO airport security contract",
   },
   {
-    logo: "leemah",
-    name: "LeeMAH Electronics",
-    county: "San Mateo",
-    metric: "-479",
-    detail: "Brisbane plant closure (3 filings)",
-  },
-  {
-    logo: "wisk",
-    name: "Wisk Aero",
-    county: "Santa Clara",
-    metric: "-477",
-    detail: "Mountain View electric aviation",
-  },
-  {
     logo: "oracle",
     name: "Oracle",
     county: "San Mateo / SC / Alameda",
-    metric: "-441",
-    detail: "Redwood City 279 · Santa Clara 99 · Pleasanton 63",
+    metric: "-1,093",
+    detail: "Redwood City 589 · Santa Clara 283 · Pleasanton 221",
+  },
+  {
+    logo: "amazon",
+    name: "Amazon",
+    county: "Santa Clara / SF / SM",
+    metric: "-917",
+    detail: "Sunnyvale, Santa Clara, SF & East Palo Alto",
   },
 ];
 

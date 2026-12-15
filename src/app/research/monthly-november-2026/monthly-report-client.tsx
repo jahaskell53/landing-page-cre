@@ -45,7 +45,7 @@ import {
   MSA_JOB_GROWTH_SERIES,
   RENT_CUTS_SERIES,
   TOOLTIP_MONTHS,
-  TOP_HIRING_EMPLOYERS,
+  TOP_OFFICE_LEASES,
   TOP_WARN_LAYOFFS,
   VISIBLE_MONTH_INDICES,
   ZONING_ITEMS,
@@ -646,11 +646,14 @@ const EMPLOYER_LOGO_SRC: Record<EmployerLogoId, string> = {
   nvidia: "/images/employers/nvidia.svg",
   anthropic: "/images/employers/anthropic.svg",
   openai: "/images/employers/openai.svg",
+  amazon: "/images/employers/amazon.svg",
   databricks: "/images/employers/databricks.svg",
+  cognition: "/images/employers/cognition.svg",
   replit: "/images/employers/replit.svg",
   skydio: "/images/employers/skydio.png",
   sunday: "/images/employers/sunday.png",
   kaiser: "/images/employers/kaiser.svg",
+  meta: "/images/employers/meta.svg",
   aeg: "/images/employers/aeg.svg",
   covenant: "/images/employers/covenant.png",
   leemah: "/images/employers/leemah.png",
@@ -1482,14 +1485,14 @@ export function MonthlyReportClient() {
             <div className="rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-7 dark:border-gray-800 dark:bg-gray-900/50">
               <div className="flex items-baseline justify-between gap-2 pb-4">
                 <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                  Top Hiring &amp; Expansions
+                  Top Expansions
                 </h3>
                 <span className="text-xs text-gray-500 dark:text-gray-400">
-                  Bay Area open roles
+                  Net-new sq ft (2026)
                 </span>
               </div>
               <ul className="divide-y divide-gray-200/70 dark:divide-gray-800">
-                {TOP_HIRING_EMPLOYERS.map((item) => (
+                {TOP_OFFICE_LEASES.map((item) => (
                   <li
                     key={item.name}
                     className="flex items-center justify-between gap-3 py-3 text-sm"
@@ -1521,10 +1524,10 @@ export function MonthlyReportClient() {
             <div className="rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-7 dark:border-gray-800 dark:bg-gray-900/50">
               <div className="flex items-baseline justify-between gap-2 pb-4">
                 <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                  Top WARN Layoffs
+                  Top Layoffs
                 </h3>
                 <span className="text-xs text-gray-500 dark:text-gray-400">
-                  Bay Area jobs cut (H2)
+                  Bay Area jobs cut (2026)
                 </span>
               </div>
               <ul className="divide-y divide-gray-200/70 dark:divide-gray-800">
@@ -1702,9 +1705,15 @@ export function MonthlyReportClient() {
                   </strong>{" "}
                   FRED (Nov 30 closes), Freddie Mac / Fannie Mae / DSCR rate
                   sheets, CA EDD payroll employment &amp; county unemployment
-                  (Oct 2026 release), CA EDD WARN Act filings (H2 2026), Cushman
-                  &amp; Wakefield, Kidder Mathews, Savills, SPUR, CA HCD, and
-                  certified county registrars.
+                  (Oct 2026 release), CA EDD WARN Act filings (Jan–Nov 2026),
+                  Newmark, Cushman &amp; Wakefield, Kidder Mathews, Savills,
+                  SPUR, CA HCD, and certified county registrars. Top Expansions
+                  tracks signed Bay Area office leases and expansion deltas
+                  (Jan–Nov 2026), excluding straight renewals,
+                  sublease-to-direct conversions, municipal consolidations, and
+                  unbuilt owner-user projects. Top Layoffs aggregates California
+                  WARN Act notices filed Jan–Nov 2026 across San Francisco, San
+                  Mateo, Santa Clara, and Alameda counties.
                 </p>
               </div>
             </details>
