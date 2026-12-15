@@ -971,10 +971,10 @@ export function MonthlyReportClient() {
             />
             <p className="text-xs text-gray-500 dark:text-gray-400">
               {rentTier === "2_4"
-                ? "Median asking rent · all bath counts · 2–4 unit apartments · unfurnished · deduplicated Crexi + Zillow pool (Feb–Nov ’26; Nov ’25–Jan ’26 & Sep ’26 Crexi building-median chained)."
+                ? "Median asking rent · all bath counts · 2–4 unit apartments · unfurnished."
                 : rentTier === "5_50"
-                  ? "Median asking rent · all bath counts · 5–50 unit apartments · unfurnished · deduplicated Crexi + Zillow pool (Feb–Nov ’26; Nov ’25–Jan ’26 & Sep ’26 Crexi building-median chained)."
-                  : "Median asking rent · all bath counts · 50+ unit (REIT) apartments · unfurnished · deduplicated Crexi + Zillow pool (Mar–Nov ’26; Nov ’25–Feb ’26 & Sep ’26 Crexi building-median chained)."}
+                  ? "Median asking rent · all bath counts · 5–50 unit apartments · unfurnished."
+                  : "Median asking rent · all bath counts · 50+ unit (REIT) apartments · unfurnished."}
             </p>
             <div className="border-t border-gray-200/70 pt-5 dark:border-gray-800">
               <p className="text-xs font-semibold tracking-[0.12em] text-gray-500 uppercase dark:text-gray-400">
