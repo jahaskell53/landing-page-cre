@@ -675,7 +675,6 @@ export function MonthlyReportClient() {
   const [rentTier, setRentTier] = useState<RentUnitTier>("5_50");
   const [rentScale, setRentScale] = useState<RentScale>("rel");
   const [supplyMode, setSupplyMode] = useState<SupplyMode>("inv");
-  const [supplyScale, setSupplyScale] = useState<RentScale>("abs");
   const [empScale, setEmpScale] = useState<EmploymentScale>("pct");
   const [policyTab, setPolicyTab] = useState<PolicyTab>("ballot");
   const [scrollPct, setScrollPct] = useState(0);
@@ -694,8 +693,6 @@ export function MonthlyReportClient() {
   const isRelativeRent = rentScale === "rel";
   const fmtRel = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
   const fmtRelAxis = (v: number) => `${v > 0 ? "+" : ""}${Math.round(v)}%`;
-  const fmtPp = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(1)} pp`;
-  const fmtPpAxis = (v: number) => `${v > 0 ? "+" : ""}${Math.round(v)} pp`;
   const fmtRent = (v: number) =>
     `$${(Math.round(v / 100) * 100).toLocaleString()}`;
 
@@ -722,48 +719,13 @@ export function MonthlyReportClient() {
   const relYMin = relMinRaw < 0 ? Math.floor(relMinRaw / 5) * 5 : 0;
   const relYMax = Math.ceil((relMaxRaw + 2) / 5) * 5;
 
-  const isRelativeSupply = supplyScale === "rel";
-  const supplySeries: LineSeries[] = COUNTIES.map((c) => {
-    const raw =
+  const supplySeries: LineSeries[] = COUNTIES.map((c) => ({
+    ...c,
+    values:
       supplyMode === "inv"
         ? INVENTORY_SERIES[bed][c.key]
-        : RENT_CUTS_SERIES[c.key];
-    if (!isRelativeSupply) {
-      return { ...c, values: raw };
-    }
-    const base = raw.find((v) => v !== null) ?? null;
-    if (supplyMode === "inv") {
-      return {
-        ...c,
-        values: raw.map((v) =>
-          v === null || !base ? null : ((v - base) / base) * 100,
-        ),
-        rawValues: raw,
-      };
-    }
-    return {
-      ...c,
-      values: raw.map((v) => (v === null || base === null ? null : v - base)),
-      rawValues: raw,
-    };
-  });
-
-  const relSupplyVals = isRelativeSupply
-    ? supplySeries.flatMap((s) =>
-        s.values.filter((v): v is number => v !== null),
-      )
-    : [];
-  const relSupplyStep = supplyMode === "inv" ? 10 : 5;
-  const relSupplyMin =
-    relSupplyVals.length > 0
-      ? Math.floor((Math.min(0, ...relSupplyVals) - 2) / relSupplyStep) *
-        relSupplyStep
-      : -10;
-  const relSupplyMax =
-    relSupplyVals.length > 0
-      ? Math.ceil((Math.max(5, ...relSupplyVals) + 2) / relSupplyStep) *
-        relSupplyStep
-      : 10;
+        : RENT_CUTS_SERIES[c.key],
+  }));
 
   const isJobCountView = empScale === "abs";
   const fmtJobPct = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
@@ -1032,12 +994,8 @@ export function MonthlyReportClient() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                 {supplyMode === "inv"
-                  ? isRelativeSupply
-                    ? "County Weekly Inventory Change"
-                    : "County Weekly Inventory"
-                  : isRelativeSupply
-                    ? "County Price Cuts Change"
-                    : "County Price Cuts"}
+                  ? "County Weekly Inventory"
+                  : "County Price Cuts"}
               </h3>
               <div className="flex flex-wrap gap-2">
                 <SegmentedSwitch
@@ -1049,78 +1007,31 @@ export function MonthlyReportClient() {
                     { value: "cuts", label: "Price Cuts" },
                   ]}
                 />
-                <SegmentedSwitch
-                  ariaLabel="Supply chart scale"
-                  value={supplyScale}
-                  onChange={setSupplyScale}
-                  options={[
-                    { value: "abs", label: "Actual" },
-                    { value: "rel", label: "Change" },
-                  ]}
-                />
               </div>
             </div>
             <SmoothCountyChart
               series={supplySeries}
               height={225}
-              yMinOverride={isRelativeSupply ? relSupplyMin : 0}
-              yMaxOverride={
-                isRelativeSupply
-                  ? relSupplyMax
-                  : supplyMode === "cuts"
-                    ? 50
-                    : undefined
-              }
-              step={
-                isRelativeSupply
-                  ? relSupplyStep
-                  : supplyMode === "inv"
-                    ? 500
-                    : 10
-              }
-              showDelta={!isRelativeSupply && supplyMode === "inv"}
-              formatY={
-                isRelativeSupply
-                  ? supplyMode === "inv"
-                    ? fmtRelAxis
-                    : fmtPpAxis
-                  : (v) =>
-                      supplyMode === "inv"
-                        ? `${Math.round(v).toLocaleString()}`
-                        : `${Math.round(v)}%`
-              }
-              formatEnd={
-                isRelativeSupply
-                  ? supplyMode === "inv"
-                    ? fmtRel
-                    : fmtPp
-                  : (v) =>
-                      supplyMode === "inv"
-                        ? `${Math.round(v).toLocaleString()}/wk`
-                        : `${v.toFixed(1)}%`
-              }
-              formatRaw={(raw) =>
+              yMinOverride={0}
+              yMaxOverride={supplyMode === "cuts" ? 50 : undefined}
+              step={supplyMode === "inv" ? 500 : 10}
+              showDelta={supplyMode === "inv"}
+              formatY={(v) =>
                 supplyMode === "inv"
-                  ? `${Math.round(raw).toLocaleString()}/wk`
-                  : `${raw.toFixed(1)}%`
+                  ? `${Math.round(v).toLocaleString()}`
+                  : `${Math.round(v)}%`
               }
-              formatTooltip={
-                isRelativeSupply
-                  ? supplyMode === "inv"
-                    ? (v, raw) =>
-                        raw !== null && raw !== undefined
-                          ? `${fmtRel(v)} (${Math.round(raw).toLocaleString()}/wk)`
-                          : fmtRel(v)
-                    : (v, raw) =>
-                        raw !== null && raw !== undefined
-                          ? `${fmtPp(v)} (${raw.toFixed(1)}%)`
-                          : fmtPp(v)
-                  : (v) =>
-                      supplyMode === "inv"
-                        ? `${Math.round(v).toLocaleString()}/wk`
-                        : `${v.toFixed(1)}%`
+              formatEnd={(v) =>
+                supplyMode === "inv"
+                  ? `${Math.round(v).toLocaleString()}/wk`
+                  : `${v.toFixed(1)}%`
               }
-              animationKey={`${supplyMode}-${supplyScale}-${supplyMode === "inv" ? bed : "all"}`}
+              formatTooltip={(v) =>
+                supplyMode === "inv"
+                  ? `${Math.round(v).toLocaleString()}/wk`
+                  : `${v.toFixed(1)}%`
+              }
+              animationKey={`${supplyMode}-${supplyMode === "inv" ? bed : "all"}`}
               ariaLabel="County rental supply and pricing stress"
             />
             <p className="text-xs text-gray-500 dark:text-gray-400">
