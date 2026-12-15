@@ -696,7 +696,7 @@ const RENT_TREND_TAKEAWAYS: readonly TakeawayItem[] = [
   },
   {
     lead: "Class A REITs widened the spread over mid-market stock.",
-    body: "Amenity-rich 50+ unit communities captured high-earner relocations at a steep premium, leaving 2–50u walk-ups room to backfill value-conscious renters without matching Class A concessions.",
+    body: "Amenity-rich 50+ unit communities captured high-earner relocations at a steep premium, leaving 2–50 unit walk-ups room to backfill value-conscious renters without matching Class A concessions.",
   },
   {
     lead: "City leaders and laggards diverged sharply within the same counties.",
@@ -1240,8 +1240,8 @@ export function MonthlyReportClient() {
                   value={rentTier}
                   onChange={setRentTier}
                   options={[
-                    { value: "2_4", label: "2–4u" },
-                    { value: "5_50", label: "5–50u" },
+                    { value: "2_4", label: "2–4" },
+                    { value: "5_50", label: "5–50" },
                     { value: "50_plus", label: "50+ REIT" },
                   ]}
                 />
@@ -1703,7 +1703,7 @@ export function MonthlyReportClient() {
                   combined (e.g., 2/1 and 2/2 together). County Rent Trends
                   tracks unfurnished apartment listings (Nov ’25–Nov ’26) in
                   OpenMidmarket’s deduplicated Bay Area rental dataset across
-                  2–4u, 5–50u, and 50+ REIT building tiers. Weekly inventory,
+                  2–4, 5–50, and 50+ REIT building tiers. Weekly inventory,
                   price cuts (≥2% reductions across listings active 7+ days),
                   and same-building city comparisons cover REIT &amp; non-REIT
                   apartments (Mar–Nov ’26; $500–$25,000/mo; single-family homes
