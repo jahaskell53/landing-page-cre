@@ -9,11 +9,16 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { motion, useInView } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from "motion/react";
 import { useTheme } from "next-themes";
 import { MarketBreadcrumbs } from "@/app/markets/market-page-shell";
-
-const subscribeNoop = () => () => {};
 import {
   CHART_ANIMATION_BEZIER,
   useChartAnimation,
@@ -47,6 +52,8 @@ import {
   type EmployerLogoId,
   type RentUnitTier,
 } from "@/lib/research/monthly-november-2026";
+
+const subscribeNoop = () => () => {};
 
 type RentScale = "abs" | "rel";
 type SupplyMode = "inv" | "cuts";
@@ -670,6 +677,329 @@ function EmployerLogo({ id }: { id: EmployerLogoId }) {
   );
 }
 
+type TakeawayItem = {
+  lead: string;
+  body: string;
+};
+
+const RENT_TREND_TAKEAWAYS: readonly TakeawayItem[] = [
+  {
+    lead: "SF hit a rent-to-income ceiling in Q4.",
+    body: "Return-to-office mandates and AI hiring absorbed core submarkets fast, but asking rents stalled once 1BRs crossed ~$4,000/mo—stretching days-on-market and forcing operators to trim ask prices.",
+  },
+  {
+    lead: "Spillover tightened non-SF submarkets, with growth shifting to 2BRs.",
+    body: "Priced-out SF commuters kept outer-county occupancy high, while softer legacy-tech hiring capped 1BR pricing power and pushed demand into 2BR roommate and family layouts.",
+  },
+  {
+    lead: "Class A REITs widened the spread over mid-market stock.",
+    body: "Amenity-rich 50+ unit communities captured high-earner relocations at a steep premium, leaving 2–50u walk-ups room to backfill value-conscious renters without matching Class A concessions.",
+  },
+  {
+    lead: "City leaders and laggards diverged sharply within the same counties.",
+    body: "On a same-building basis (Mar–Nov ’26), transit-linked hubs led the Bay Area—Emeryville (+16.6% 1BR), San Francisco (+13.4% 1BR, +16.8% 2BR), and Mountain View (+11.3% 1BR)—while Berkeley lagged at the bottom (+0.9% 1BR, flat on 2BRs) alongside Tri-Valley suburbs Dublin (+1.7%) and Pleasanton (+2.0%).",
+  },
+];
+
+const SUPPLY_TAKEAWAYS: readonly TakeawayItem[] = [
+  {
+    lead: "SF’s inventory build is concentrated above $4,000/mo, not across the board.",
+    body: "Sub-$4k SF units absorbed at the same pace as outer counties, while $4k+ non-REIT listings and Class A REIT availabilities stacked up as landlords tested pricing ahead of demand.",
+  },
+  {
+    lead: "Seasonality lifted cuts Bay-wide; SF over-pricing pushed cuts to 45.4%.",
+    body: "Winter leasing slowdown lifted ≥2% price cuts to 25.8%–33.7% across the East Bay, Peninsula, and South Bay—while SF reached 45.4% across all apartments (32% non-REIT, led by $4k+ units).",
+  },
+  {
+    lead: "Outer counties drained inventory via spillover without matching SF concessions.",
+    body: "With face rents well below SF’s rent-to-income ceiling, priced-out SF commuters and steady local absorption kept available stock tight and preserved renewal pricing power.",
+  },
+];
+
+function ExpandableTakeaways({
+  items,
+  className = "",
+}: {
+  items: readonly TakeawayItem[];
+  className?: string;
+}) {
+  const [openLeads, setOpenLeads] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+  const prefersReducedMotion = useReducedMotion();
+
+  const toggle = (lead: string) => {
+    setOpenLeads((prev) => {
+      const next = new Set(prev);
+      if (next.has(lead)) next.delete(lead);
+      else next.add(lead);
+      return next;
+    });
+  };
+
+  return (
+    <div
+      className={`border-t border-gray-200/70 pt-5 dark:border-gray-800 ${className}`}
+    >
+      <p className="text-xs font-semibold tracking-[0.12em] text-gray-500 uppercase dark:text-gray-400">
+        Key takeaways
+      </p>
+      <div className="mt-2 divide-y divide-gray-200/60 dark:divide-gray-800/80">
+        {items.map((item) => {
+          const isOpen = openLeads.has(item.lead);
+          return (
+            <div key={item.lead}>
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => toggle(item.lead)}
+                className="flex w-full cursor-pointer items-center justify-between gap-4 py-3 text-left text-sm font-medium text-gray-900 transition-colors hover:text-blue-900 dark:text-gray-100 dark:hover:text-blue-400"
+              >
+                <span>{item.lead}</span>
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                  className={`size-4 shrink-0 text-gray-400 transition-transform duration-200 dark:text-gray-500 ${
+                    isOpen ? "rotate-180" : ""
+                  }`}
+                >
+                  <path
+                    d="M4 6l4 4 4-4"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+              <AnimatePresence initial={false}>
+                {isOpen ? (
+                  <motion.div
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 1 }
+                        : { height: 0, opacity: 0 }
+                    }
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={
+                      prefersReducedMotion
+                        ? { opacity: 0 }
+                        : { height: 0, opacity: 0 }
+                    }
+                    transition={{
+                      duration: prefersReducedMotion ? 0 : 0.22,
+                      ease: CHART_ANIMATION_BEZIER,
+                    }}
+                    className="overflow-hidden"
+                  >
+                    <p className="pb-3.5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                      {item.body}
+                    </p>
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+type BriefItem = (typeof BRIEF_SHIFTS)[number];
+
+/**
+ * Scroll-driven Brief spotlight: on md+ screens the section pins while scrolling
+ * through a 260vh track and advances one takeaway at a time (01 -> 04) with
+ * clickable progress bars. Falls back to one-by-one scroll-reveal cards on
+ * narrow screens or when reduced motion is preferred.
+ */
+function BriefScrollSpotlight({
+  items,
+  onJump,
+}: {
+  items: readonly BriefItem[];
+  onJump: (href: string) => void;
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ["start start", "end end"],
+  });
+
+  useMotionValueEvent(scrollYProgress, "change", (progress) => {
+    const idx = Math.min(
+      items.length - 1,
+      Math.max(0, Math.floor(progress * items.length)),
+    );
+    setActiveIdx((prev) => (prev === idx ? prev : idx));
+  });
+
+  const scrollToStep = (index: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const sectionTop = window.scrollY + rect.top;
+    const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
+    const targetProgress = (index + 0.15) / items.length;
+    window.scrollTo({
+      top: sectionTop + scrollable * targetProgress,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
+  };
+
+  const active = items[activeIdx] ?? items[0];
+
+  return (
+    <section
+      id="brief"
+      className="scroll-mt-20 border-b border-gray-200/80 dark:border-gray-800"
+    >
+      {/* Desktop: sticky one-at-a-time scroll stage */}
+      {!prefersReducedMotion ? (
+        <div ref={trackRef} className="relative hidden md:block md:h-[260vh]">
+          <div className="sticky top-0 flex h-screen flex-col justify-center py-16">
+            <div className="flex items-center justify-between gap-6">
+              <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
+                Brief
+              </h2>
+              <div className="flex items-center gap-4">
+                <span className="text-xs font-medium tabular-nums text-gray-500 dark:text-gray-400">
+                  {String(activeIdx + 1).padStart(2, "0")} /{" "}
+                  {String(items.length).padStart(2, "0")}
+                </span>
+                <div
+                  className="flex items-center gap-1.5"
+                  role="tablist"
+                  aria-label="Brief highlights"
+                >
+                  {items.map((item, i) => {
+                    const isCurrent = i === activeIdx;
+                    return (
+                      <button
+                        key={item.title}
+                        type="button"
+                        role="tab"
+                        aria-selected={isCurrent}
+                        aria-label={`Jump to brief ${i + 1}: ${item.title}`}
+                        onClick={() => scrollToStep(i)}
+                        className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
+                          isCurrent
+                            ? "w-8 bg-blue-900 dark:bg-blue-400"
+                            : "w-2.5 bg-gray-300 hover:bg-gray-400 dark:bg-gray-700 dark:hover:bg-gray-600"
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-10 min-h-[210px] border-t border-gray-200/80 pt-10 dark:border-gray-800">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{
+                    duration: 0.28,
+                    ease: CHART_ANIMATION_BEZIER,
+                  }}
+                  className="grid grid-cols-12 items-start gap-8"
+                >
+                  <div className="col-span-5">
+                    <h3 className="text-2xl leading-snug font-semibold tracking-tight text-gray-900 dark:text-gray-100">
+                      {active.title}
+                    </h3>
+                    <a
+                      href={active.href}
+                      onClick={() => onJump(active.href)}
+                      className="mt-3 inline-block text-xs font-medium text-blue-900 transition-colors hover:underline dark:text-blue-400"
+                    >
+                      {active.linkLabel}
+                    </a>
+                  </div>
+                  <p className="col-span-7 text-base leading-relaxed text-gray-600 dark:text-gray-300">
+                    {renderFormattedText(active.body)}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            <div className="mt-8 flex items-center justify-between text-xs text-gray-400 dark:text-gray-500">
+              <span>
+                {activeIdx < items.length - 1
+                  ? "Scroll to continue ↓"
+                  : "Continue to full report ↓"}
+              </span>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  disabled={activeIdx === 0}
+                  onClick={() => scrollToStep(activeIdx - 1)}
+                  className="cursor-pointer transition-colors hover:text-gray-700 disabled:cursor-default disabled:opacity-30 dark:hover:text-gray-300"
+                >
+                  ← Prev
+                </button>
+                <button
+                  type="button"
+                  disabled={activeIdx === items.length - 1}
+                  onClick={() => scrollToStep(activeIdx + 1)}
+                  className="cursor-pointer transition-colors hover:text-gray-700 disabled:cursor-default disabled:opacity-30 dark:hover:text-gray-300"
+                >
+                  Next →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Mobile & reduced-motion: one-by-one reveal as each item enters view */}
+      <div
+        className={`py-20 sm:py-28 ${!prefersReducedMotion ? "md:hidden" : ""}`}
+      >
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
+          Brief
+        </h2>
+        <div className="mt-10 divide-y divide-gray-200/80 dark:divide-gray-800">
+          {items.map((item) => (
+            <motion.div
+              key={item.title}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 0.35, ease: CHART_ANIMATION_BEZIER }}
+              className="grid grid-cols-1 gap-1.5 py-7 first:pt-0 last:pb-0 sm:grid-cols-12 sm:items-baseline sm:gap-8"
+            >
+              <div className="sm:col-span-5">
+                <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">
+                  {item.title}
+                </h3>
+                <a
+                  href={item.href}
+                  onClick={() => onJump(item.href)}
+                  className="mt-1 inline-block text-xs font-medium text-blue-900 transition-colors hover:underline dark:text-blue-400"
+                >
+                  {item.linkLabel}
+                </a>
+              </div>
+              <p className="text-[15px] leading-relaxed text-gray-600 sm:col-span-7 dark:text-gray-400">
+                {renderFormattedText(item.body)}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function MonthlyReportClient() {
   const [bed, setBed] = useState<1 | 2>(1);
   const [rentTier, setRentTier] = useState<RentUnitTier>("5_50");
@@ -812,47 +1142,15 @@ export function MonthlyReportClient() {
       {/* Main Editorial Flow */}
       <main className="mx-auto max-w-4xl px-6 sm:px-10">
         {/* 01 · EXECUTIVE SUMMARY */}
-        <section
-          id="brief"
-          className="scroll-mt-20 border-b border-gray-200/80 py-20 sm:py-28 dark:border-gray-800"
-        >
-          <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-            Brief
-          </h2>
-
-          <div className="mt-12 divide-y divide-gray-200/80 dark:divide-gray-800">
-            {BRIEF_SHIFTS.map((item) => (
-              <div
-                key={item.title}
-                className="grid grid-cols-1 gap-1.5 py-6 first:pt-0 last:pb-0 sm:grid-cols-12 sm:items-baseline sm:gap-8"
-              >
-                <div className="sm:col-span-5">
-                  <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">
-                    {item.title}
-                  </h3>
-                  <a
-                    href={item.href}
-                    onClick={() => {
-                      if (item.href === "#supply") setSupplyMode("inv");
-                      if (
-                        item.href === "#policy" ||
-                        item.href === "#redwood-city-measure-e"
-                      ) {
-                        setPolicyTab("ballot");
-                      }
-                    }}
-                    className="mt-1 inline-block text-xs font-medium text-blue-900 transition-colors hover:underline dark:text-blue-400"
-                  >
-                    {item.linkLabel}
-                  </a>
-                </div>
-                <p className="text-[15px] leading-relaxed text-gray-600 sm:col-span-7 dark:text-gray-400">
-                  {renderFormattedText(item.body)}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <BriefScrollSpotlight
+          items={BRIEF_SHIFTS}
+          onJump={(href) => {
+            if (href === "#supply") setSupplyMode("inv");
+            if (href === "#policy" || href === "#redwood-city-measure-e") {
+              setPolicyTab("ballot");
+            }
+          }}
+        />
 
         {/* 02 · RENTAL MARKET & SUPPLY */}
         <section
@@ -938,52 +1236,7 @@ export function MonthlyReportClient() {
                   ? "Median asking rent · all bath counts · 5–50 unit apartments · unfurnished."
                   : "Median asking rent · all bath counts · 50+ unit (REIT) apartments · unfurnished."}
             </p>
-            <div className="border-t border-gray-200/70 pt-5 dark:border-gray-800">
-              <p className="text-xs font-semibold tracking-[0.12em] text-gray-500 uppercase dark:text-gray-400">
-                Key takeaways
-              </p>
-              <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-                <li>
-                  <span className="font-medium text-gray-900 dark:text-gray-100">
-                    SF hit a rent-to-income ceiling in Q4.
-                  </span>{" "}
-                  Return-to-office mandates and AI hiring absorbed core
-                  submarkets fast, but asking rents stalled once 1BRs crossed
-                  ~$4,000/mo—stretching days-on-market and forcing operators to
-                  trim ask prices.
-                </li>
-                <li>
-                  <span className="font-medium text-gray-900 dark:text-gray-100">
-                    Spillover tightened non-SF submarkets, with growth shifting
-                    to 2BRs.
-                  </span>{" "}
-                  Priced-out SF commuters kept outer-county occupancy high,
-                  while softer legacy-tech hiring capped 1BR pricing power and
-                  pushed demand into 2BR roommate and family layouts.
-                </li>
-                <li>
-                  <span className="font-medium text-gray-900 dark:text-gray-100">
-                    Class A REITs widened the spread over mid-market stock.
-                  </span>{" "}
-                  Amenity-rich 50+ unit communities captured high-earner
-                  relocations at a steep premium, leaving 2–50u walk-ups room to
-                  backfill value-conscious renters without matching Class A
-                  concessions.
-                </li>
-                <li>
-                  <span className="font-medium text-gray-900 dark:text-gray-100">
-                    City leaders and laggards diverged sharply within the same
-                    counties.
-                  </span>{" "}
-                  On a same-building basis (Mar–Nov ’26), transit-linked hubs
-                  led the Bay Area—Emeryville (+16.6% 1BR), San Francisco
-                  (+13.4% 1BR, +16.8% 2BR), and Mountain View (+11.3% 1BR)—while
-                  Berkeley lagged at the bottom (+0.9% 1BR, flat on 2BRs)
-                  alongside Tri-Valley suburbs Dublin (+1.7%) and Pleasanton
-                  (+2.0%).
-                </li>
-              </ul>
-            </div>
+            <ExpandableTakeaways items={RENT_TREND_TAKEAWAYS} />
           </div>
 
           {/* Visual 2: Supply / Cuts */}
@@ -1039,40 +1292,7 @@ export function MonthlyReportClient() {
                 ? "All apartment listings (REIT & non-REIT) · Mar–Nov ’26 (complete weekly snapshots)."
                 : "Share of all apartment listings (REIT & non-REIT) active 7+ days that cut asking rent by ≥2% during the month (excludes <2% algorithmic tweaks; Aug & Oct reflect non-REIT listings active 7+ days)."}
             </p>
-            <div className="border-t border-gray-200/70 pt-5 dark:border-gray-800">
-              <p className="text-xs font-semibold tracking-[0.12em] text-gray-500 uppercase dark:text-gray-400">
-                Key takeaways
-              </p>
-              <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-                <li>
-                  <span className="font-medium text-gray-900 dark:text-gray-100">
-                    SF’s inventory build is concentrated above $4,000/mo, not
-                    across the board.
-                  </span>{" "}
-                  Sub-$4k SF units absorbed at the same pace as outer counties,
-                  while $4k+ non-REIT listings and Class A REIT availabilities
-                  stacked up as landlords tested pricing ahead of demand.
-                </li>
-                <li>
-                  <span className="font-medium text-gray-900 dark:text-gray-100">
-                    Seasonality lifted cuts Bay-wide; SF over-pricing pushed
-                    cuts to 45.4%.
-                  </span>{" "}
-                  Winter leasing slowdown lifted ≥2% price cuts to 25.8%–33.7%
-                  across the East Bay, Peninsula, and South Bay—while SF reached
-                  45.4% across all apartments (32% non-REIT, led by $4k+ units).
-                </li>
-                <li>
-                  <span className="font-medium text-gray-900 dark:text-gray-100">
-                    Outer counties drained inventory via spillover without
-                    matching SF concessions.
-                  </span>{" "}
-                  With face rents well below SF’s rent-to-income ceiling,
-                  priced-out SF commuters and steady local absorption kept
-                  available stock tight and preserved renewal pricing power.
-                </li>
-              </ul>
-            </div>
+            <ExpandableTakeaways items={SUPPLY_TAKEAWAYS} />
           </div>
         </section>
 
@@ -1196,21 +1416,10 @@ export function MonthlyReportClient() {
               Mateo–Redwood City MD, San Jose–Sunnyvale–Santa Clara MSA, and
               Oakland–Fremont–Berkeley MD. Source: CA EDD / BLS.
             </p>
-            <div className="mt-5 border-t border-gray-200/70 pt-5 dark:border-gray-800">
-              <p className="text-xs font-semibold tracking-[0.12em] text-gray-500 uppercase dark:text-gray-400">
-                Key takeaways
-              </p>
-              <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-                {EMPLOYMENT_TAKEAWAYS.map((item) => (
-                  <li key={item.lead}>
-                    <span className="font-medium text-gray-900 dark:text-gray-100">
-                      {item.lead}
-                    </span>{" "}
-                    {item.body}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ExpandableTakeaways
+              items={EMPLOYMENT_TAKEAWAYS}
+              className="mt-5"
+            />
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
