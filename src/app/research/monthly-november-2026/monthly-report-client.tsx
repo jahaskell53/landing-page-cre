@@ -19,7 +19,6 @@ import { RESEARCH_HUB_PATH } from "@/lib/research/bay-area-report";
 import {
   BALLOT_ITEMS,
   BRIEF_SHIFTS,
-  CITY_MOVERS,
   COUNTIES,
   CREXI_MONTHS,
   CREXI_TOOLTIP_MONTHS,
@@ -48,7 +47,6 @@ import {
   ZONING_ITEMS,
   type CountyKey,
   type EmployerLogoId,
-  type MoverWindow,
   type RentUnitTier,
 } from "@/lib/research/monthly-november-2026";
 
@@ -641,105 +639,6 @@ function SmoothCountyChart({
   );
 }
 
-type MoverEntry = {
-  city: string;
-  rent: string;
-  change: number;
-};
-
-function CityMoversGrid({
-  groups,
-  maxMoverAbs,
-  animationKey,
-}: {
-  groups: readonly {
-    title: string;
-    items: readonly MoverEntry[];
-    kind: "rising" | "softening" | "slowest";
-  }[];
-  maxMoverAbs: number;
-  animationKey: string;
-}) {
-  const gridRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(gridRef, { once: true, amount: 0.25 });
-  const { isAnimationActive, animationDuration } = useChartAnimation();
-
-  return (
-    <div ref={gridRef} className="grid grid-cols-1 gap-10 md:grid-cols-2">
-      {groups.map((group) => (
-        <div key={group.title} className="space-y-4">
-          <p
-            className={`text-xs font-semibold tracking-[0.12em] uppercase ${
-              group.kind === "rising"
-                ? "text-emerald-700 dark:text-emerald-400"
-                : group.kind === "softening"
-                  ? "text-red-600 dark:text-red-400"
-                  : "text-gray-500 dark:text-gray-400"
-            }`}
-          >
-            {group.title}
-          </p>
-          <div className="space-y-4">
-            {group.items.map((r) => {
-              const pct = Math.max(
-                10,
-                Math.round((Math.abs(r.change) / maxMoverAbs) * 100),
-              );
-              const valColor =
-                group.kind === "rising"
-                  ? "text-emerald-700 dark:text-emerald-400"
-                  : r.change < 0
-                    ? "text-red-600 dark:text-red-400"
-                    : "text-gray-600 dark:text-gray-300";
-              const barColor =
-                group.kind === "rising"
-                  ? "bg-emerald-600 dark:bg-emerald-400"
-                  : r.change < 0
-                    ? "bg-red-500 dark:bg-red-400"
-                    : "bg-gray-400 dark:bg-gray-500";
-              return (
-                <div key={r.city} className="space-y-1.5">
-                  <div className="flex items-baseline justify-between text-sm tabular-nums">
-                    <span className="font-medium text-gray-900 dark:text-gray-100">
-                      {r.city}{" "}
-                      <span className="ml-1.5 text-xs font-normal text-gray-500 dark:text-gray-400">
-                        {r.rent}
-                      </span>
-                    </span>
-                    <span className={`font-semibold ${valColor}`}>
-                      {r.change > 0 ? "+" : ""}
-                      {r.change.toFixed(1)}%
-                    </span>
-                  </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-200/80 dark:bg-gray-800">
-                    {isAnimationActive ? (
-                      <motion.div
-                        key={`${animationKey}-${r.city}`}
-                        className={`h-full rounded-full ${barColor}`}
-                        initial={{ width: 0 }}
-                        animate={{ width: isInView ? `${pct}%` : 0 }}
-                        transition={{
-                          duration: animationDuration / 1000,
-                          ease: CHART_ANIMATION_BEZIER,
-                        }}
-                      />
-                    ) : (
-                      <div
-                        className={`h-full rounded-full ${barColor}`}
-                        style={{ width: `${pct}%` }}
-                      />
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 const EMPLOYER_LOGO_SRC: Record<EmployerLogoId, string> = {
   nvidia: "/images/employers/nvidia.svg",
   anthropic: "/images/employers/anthropic.svg",
@@ -781,7 +680,6 @@ export function MonthlyReportClient() {
   const [rentScale, setRentScale] = useState<RentScale>("rel");
   const [supplyMode, setSupplyMode] = useState<SupplyMode>("inv");
   const [supplyScale, setSupplyScale] = useState<RentScale>("abs");
-  const [moverWindow, setMoverWindow] = useState<MoverWindow>("ytd");
   const [empView, setEmpView] = useState<EmploymentView>("unemp");
   const [unempAdj, setUnempAdj] = useState<UnemploymentAdj>("sa");
   const [empScale, setEmpScale] = useState<EmploymentScale>("pct");
@@ -896,13 +794,6 @@ export function MonthlyReportClient() {
         ? JOB_GROWTH_SERIES[c.key]
         : JOB_GROWTH_COUNT_SERIES[c.key],
   }));
-
-  const movers = CITY_MOVERS[moverWindow][bed];
-  const maxMoverAbs = Math.max(
-    ...movers.rising.map((m) => Math.abs(m.change)),
-    ...movers.lagging.map((m) => Math.abs(m.change)),
-    moverWindow === "ytd" ? 20 : 7,
-  );
 
   const policyRows = policyTab === "ballot" ? BALLOT_ITEMS : ZONING_ITEMS;
 
@@ -1131,6 +1022,18 @@ export function MonthlyReportClient() {
                   backfill value-conscious renters without matching Class A
                   concessions.
                 </li>
+                <li>
+                  <span className="font-medium text-gray-900 dark:text-gray-100">
+                    City leaders and laggards diverged sharply within the same
+                    counties.
+                  </span>{" "}
+                  On a same-building basis (Mar–Nov ’26), transit-linked hubs
+                  led the Bay Area—Emeryville (+16.6% 1BR), San Francisco
+                  (+13.4% 1BR, +16.8% 2BR), and Mountain View (+11.3% 1BR)—while
+                  Berkeley lagged at the bottom (+0.9% 1BR, flat on 2BRs)
+                  alongside Tri-Valley suburbs Dublin (+1.7%) and Pleasanton
+                  (+2.0%).
+                </li>
               </ul>
             </div>
           </div>
@@ -1273,50 +1176,6 @@ export function MonthlyReportClient() {
                 </li>
               </ul>
             </div>
-          </div>
-
-          {/* Visual 3: City Spotlight */}
-          <div>
-            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <h3 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-gray-100">
-                  City Movers
-                </h3>
-                <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-                  {moverWindow === "mom"
-                    ? "All unfurnished apartments (REIT & non-REIT) · same-building change, Oct–Nov ’26"
-                    : "All unfurnished apartments (REIT & non-REIT) · same-building median change, Mar–Nov ’26"}
-                </p>
-              </div>
-              <div className="shrink-0">
-                <SegmentedSwitch
-                  ariaLabel="City movers timeframe"
-                  value={moverWindow}
-                  onChange={setMoverWindow}
-                  options={[
-                    { value: "ytd", label: "YTD" },
-                    { value: "mom", label: "This Month" },
-                  ]}
-                />
-              </div>
-            </div>
-
-            <CityMoversGrid
-              groups={[
-                {
-                  title: "Fastest Rising",
-                  items: movers.rising,
-                  kind: "rising",
-                },
-                {
-                  title: moverWindow === "mom" ? "Softening" : "Slowest Growth",
-                  items: movers.lagging,
-                  kind: moverWindow === "mom" ? "softening" : "slowest",
-                },
-              ]}
-              maxMoverAbs={maxMoverAbs}
-              animationKey={`${moverWindow}-${bed}`}
-            />
           </div>
         </section>
 
@@ -1736,13 +1595,13 @@ export function MonthlyReportClient() {
                   Crexi-chained using building-level medians and each tier’s
                   median overlap ratio across all pooled months). Weekly
                   inventory, price cuts (≥2% reductions across listings active
-                  7+ days), and City Movers cover Zillow REIT &amp; non-REIT
-                  apartments (Mar–Nov ’26 for combined/REIT series; Feb–Nov ’26
-                  for 2–4u and 5–50u; $500–$25,000/mo; single-family homes and
-                  townhomes excluded; September had a collection gap). City
-                  Movers requires ≥50 active Nov units and ≥10 matched buildings
-                  (≥12 for Oct–Nov), comparing unfurnished units within the same
-                  building.
+                  7+ days), and same-building city comparisons cover Zillow REIT
+                  &amp; non-REIT apartments (Mar–Nov ’26 for combined/REIT
+                  series; Feb–Nov ’26 for 2–4u and 5–50u; $500–$25,000/mo;
+                  single-family homes and townhomes excluded; September had a
+                  collection gap). Same-building city comparisons require ≥50
+                  active Nov units and ≥10 matched buildings, comparing
+                  unfurnished units within the same building.
                 </p>
                 <p>
                   <strong className="text-gray-900 dark:text-gray-100">
