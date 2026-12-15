@@ -1491,7 +1491,7 @@ export function MonthlyReportClient() {
                   <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                     Top Expansions
                   </h3>
-                  <span className="text-xs text-gray-500 dark:text-gray-400">
+                  <span className="text-sm font-medium text-gray-600 dark:text-gray-300">
                     Net-new sq ft
                   </span>
                 </div>
@@ -1536,7 +1536,7 @@ export function MonthlyReportClient() {
                   <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                     Top Layoffs
                   </h3>
-                  <span className="text-xs text-gray-500 dark:text-gray-400">
+                  <span className="text-sm font-medium text-gray-600 dark:text-gray-300">
                     Job cuts
                   </span>
                 </div>
