@@ -1512,7 +1512,7 @@ export function MonthlyReportClient() {
                               {item.county}
                             </span>
                           </div>
-                          <p className="mt-0.5 text-xs leading-snug text-gray-600 dark:text-gray-400">
+                          <p className="mt-0.5 text-sm leading-snug text-gray-600 dark:text-gray-300">
                             {item.detail}
                           </p>
                         </div>
@@ -1524,7 +1524,7 @@ export function MonthlyReportClient() {
                   ))}
                 </ul>
               </div>
-              <p className="mt-4 text-xs text-gray-400 dark:text-gray-500">
+              <p className="mt-4 border-t border-gray-200/70 pt-3 text-xs text-gray-400 dark:border-gray-800 dark:text-gray-500">
                 2026 YTD (Jan–Nov) · Source: Cushman &amp; Wakefield, Savills
                 &amp; Kidder Mathews.
               </p>
@@ -1557,7 +1557,7 @@ export function MonthlyReportClient() {
                               {item.county}
                             </span>
                           </div>
-                          <p className="mt-0.5 text-xs leading-snug text-gray-600 dark:text-gray-400">
+                          <p className="mt-0.5 text-sm leading-snug text-gray-600 dark:text-gray-300">
                             {item.detail}
                           </p>
                         </div>
@@ -1569,7 +1569,7 @@ export function MonthlyReportClient() {
                   ))}
                 </ul>
               </div>
-              <p className="mt-4 text-xs text-gray-400 dark:text-gray-500">
+              <p className="mt-4 border-t border-gray-200/70 pt-3 text-xs text-gray-400 dark:border-gray-800 dark:text-gray-500">
                 2026 YTD (Jan–Nov) · Source: CA EDD WARN Act filings.
               </p>
             </div>
