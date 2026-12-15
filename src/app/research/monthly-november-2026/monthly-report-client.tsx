@@ -37,12 +37,6 @@ import {
   TOOLTIP_MONTHS,
   TOP_HIRING_EMPLOYERS,
   TOP_WARN_LAYOFFS,
-  UNEMPLOYMENT_GAP_INDEX,
-  UNEMPLOYMENT_MONTHS,
-  UNEMPLOYMENT_SA_SERIES,
-  UNEMPLOYMENT_SERIES,
-  UNEMPLOYMENT_TOOLTIP_MONTHS,
-  UNEMPLOYMENT_VISIBLE_MONTH_INDICES,
   VISIBLE_MONTH_INDICES,
   ZONING_ITEMS,
   type CountyKey,
@@ -52,8 +46,6 @@ import {
 
 type RentScale = "abs" | "rel";
 type SupplyMode = "inv" | "cuts";
-type EmploymentView = "unemp" | "jobs";
-type UnemploymentAdj = "sa" | "nsa";
 type EmploymentScale = "pct" | "abs";
 type PolicyTab = "ballot" | "zoning";
 
@@ -680,8 +672,6 @@ export function MonthlyReportClient() {
   const [rentScale, setRentScale] = useState<RentScale>("rel");
   const [supplyMode, setSupplyMode] = useState<SupplyMode>("inv");
   const [supplyScale, setSupplyScale] = useState<RentScale>("abs");
-  const [empView, setEmpView] = useState<EmploymentView>("unemp");
-  const [unempAdj, setUnempAdj] = useState<UnemploymentAdj>("sa");
   const [empScale, setEmpScale] = useState<EmploymentScale>("pct");
   const [policyTab, setPolicyTab] = useState<PolicyTab>("ballot");
   const [scrollPct, setScrollPct] = useState(0);
@@ -771,9 +761,7 @@ export function MonthlyReportClient() {
         relSupplyStep
       : 10;
 
-  const isUnempView = empView === "unemp";
-  const isUnempSa = isUnempView && unempAdj === "sa";
-  const isJobCountView = empView === "jobs" && empScale === "abs";
+  const isJobCountView = empScale === "abs";
   const fmtJobPct = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
   const fmtJobCount = (v: number) =>
     `${v > 0 ? "+" : ""}${Math.round(v).toLocaleString()}`;
@@ -781,18 +769,12 @@ export function MonthlyReportClient() {
     v === 0 ? "0" : `${v > 0 ? "+" : ""}${Math.round(v / 1000)}K`;
   const employmentSeries: LineSeries[] = COUNTIES.map((c) => ({
     ...c,
-    values: isUnempView
-      ? isUnempSa
-        ? UNEMPLOYMENT_SA_SERIES[c.key]
-        : UNEMPLOYMENT_SERIES[c.key]
-      : isJobCountView
-        ? JOB_GROWTH_COUNT_SERIES[c.key]
-        : JOB_GROWTH_SERIES[c.key],
-    rawValues: isUnempView
-      ? undefined
-      : isJobCountView
-        ? JOB_GROWTH_SERIES[c.key]
-        : JOB_GROWTH_COUNT_SERIES[c.key],
+    values: isJobCountView
+      ? JOB_GROWTH_COUNT_SERIES[c.key]
+      : JOB_GROWTH_SERIES[c.key],
+    rawValues: isJobCountView
+      ? JOB_GROWTH_SERIES[c.key]
+      : JOB_GROWTH_COUNT_SERIES[c.key],
   }));
 
   const policyRows = policyTab === "ballot" ? BALLOT_ITEMS : ZONING_ITEMS;
@@ -1242,125 +1224,59 @@ export function MonthlyReportClient() {
           <div className="rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-10 dark:border-gray-800 dark:bg-gray-900/50">
             <div className="flex flex-col gap-5 pb-6 sm:flex-row sm:items-center sm:justify-between">
               <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-                {isUnempView
-                  ? isUnempSa
-                    ? "County Unemployment Rate (Seasonally Adjusted)"
-                    : "County Unemployment Rate (Unadjusted)"
-                  : isJobCountView
-                    ? "County Net Jobs Added (YoY)"
-                    : "County Net Jobs Growth (YoY)"}
+                {isJobCountView
+                  ? "County Net Jobs Added (YoY)"
+                  : "County Net Jobs Growth (YoY)"}
               </h3>
               <div className="flex flex-wrap gap-2">
                 <SegmentedSwitch
-                  ariaLabel="Employment chart metric"
-                  value={empView}
-                  onChange={setEmpView}
+                  ariaLabel="Net jobs scale"
+                  value={empScale}
+                  onChange={setEmpScale}
                   options={[
-                    { value: "unemp", label: "Unemployment" },
-                    { value: "jobs", label: "Net Jobs (YoY)" },
+                    { value: "pct", label: "% YoY" },
+                    { value: "abs", label: "Jobs" },
                   ]}
                 />
-                {isUnempView ? (
-                  <SegmentedSwitch
-                    ariaLabel="Unemployment seasonal adjustment"
-                    value={unempAdj}
-                    onChange={setUnempAdj}
-                    options={[
-                      { value: "sa", label: "Seasonally Adj." },
-                      { value: "nsa", label: "Unadjusted" },
-                    ]}
-                  />
-                ) : (
-                  <SegmentedSwitch
-                    ariaLabel="Net jobs scale"
-                    value={empScale}
-                    onChange={setEmpScale}
-                    options={[
-                      { value: "pct", label: "% YoY" },
-                      { value: "abs", label: "Jobs" },
-                    ]}
-                  />
-                )}
               </div>
             </div>
 
             <SmoothCountyChart
               series={employmentSeries}
-              labels={isUnempView ? UNEMPLOYMENT_MONTHS : EMPLOYMENT_MONTHS}
-              tooltipLabels={
-                isUnempView
-                  ? UNEMPLOYMENT_TOOLTIP_MONTHS
-                  : EMPLOYMENT_TOOLTIP_MONTHS
-              }
-              visibleIndices={
-                isUnempView
-                  ? UNEMPLOYMENT_VISIBLE_MONTH_INDICES
-                  : EMPLOYMENT_VISIBLE_MONTH_INDICES
-              }
-              gapIndex={isUnempView ? UNEMPLOYMENT_GAP_INDEX : null}
+              labels={EMPLOYMENT_MONTHS}
+              tooltipLabels={EMPLOYMENT_TOOLTIP_MONTHS}
+              visibleIndices={EMPLOYMENT_VISIBLE_MONTH_INDICES}
+              gapIndex={null}
               height={235}
-              yMinOverride={
-                isUnempView
-                  ? isUnempSa
-                    ? 3.0
-                    : 2.5
-                  : isJobCountView
-                    ? -5000
-                    : -0.5
-              }
-              yMaxOverride={
-                isUnempView
-                  ? isUnempSa
-                    ? 5.0
-                    : 5.5
-                  : isJobCountView
-                    ? 25000
-                    : 2.5
-              }
+              yMinOverride={isJobCountView ? -5000 : -0.5}
+              yMaxOverride={isJobCountView ? 25000 : 2.5}
               step={isJobCountView ? 5000 : 0.5}
-              formatY={(v) =>
-                isUnempView
-                  ? `${v.toFixed(1)}%`
-                  : isJobCountView
-                    ? fmtJobAxisK(v)
-                    : fmtJobPct(v)
-              }
+              formatY={(v) => (isJobCountView ? fmtJobAxisK(v) : fmtJobPct(v))}
               formatEnd={(v) =>
-                isUnempView
-                  ? `${v.toFixed(1)}%`
-                  : isJobCountView
-                    ? fmtJobCount(v)
-                    : fmtJobPct(v)
+                isJobCountView ? fmtJobCount(v) : fmtJobPct(v)
               }
               formatTooltip={(v, raw) =>
-                isUnempView
-                  ? `${v.toFixed(1)}%`
-                  : isJobCountView
-                    ? raw !== null && raw !== undefined
-                      ? `${fmtJobCount(v)} (${fmtJobPct(raw)})`
-                      : fmtJobCount(v)
-                    : raw !== null && raw !== undefined
-                      ? `${fmtJobPct(v)} (${fmtJobCount(raw)})`
-                      : fmtJobPct(v)
+                isJobCountView
+                  ? raw !== null && raw !== undefined
+                    ? `${fmtJobCount(v)} (${fmtJobPct(raw)})`
+                    : fmtJobCount(v)
+                  : raw !== null && raw !== undefined
+                    ? `${fmtJobPct(v)} (${fmtJobCount(raw)})`
+                    : fmtJobPct(v)
               }
-              animationKey={`${empView}-${isUnempView ? unempAdj : empScale}`}
+              animationKey={`jobs-${empScale}`}
               ariaLabel={
-                isUnempView
-                  ? isUnempSa
-                    ? "Monthly seasonally adjusted metro unemployment rate chart across Bay Area areas, November 2024 to October 2026"
-                    : "Monthly unadjusted county unemployment rate chart across four Bay Area counties, November 2024 to October 2026"
-                  : isJobCountView
-                    ? "Monthly nonfarm payroll year-over-year net jobs added chart across Bay Area metro areas, January to October 2026"
-                    : "Monthly nonfarm payroll year-over-year growth chart across Bay Area metro areas, January to October 2026"
+                isJobCountView
+                  ? "Monthly nonfarm payroll year-over-year net jobs added chart across Bay Area metro areas, January to October 2026"
+                  : "Monthly nonfarm payroll year-over-year growth chart across Bay Area metro areas, January to October 2026"
               }
             />
 
             <p className="mt-5 text-xs text-gray-400 dark:text-gray-500">
-              {isUnempView
-                ? isUnempSa
-                  ? "LAUS monthly unemployment rate (seasonally adjusted, Nov 2024–Oct 2026; dashed gap marks Oct 2025 when no BLS/EDD print was published). CA EDD / BLS publish seasonally adjusted LAUS by metro area: SF & San Mateo share SF–San Mateo–Redwood City MD; Santa Clara tracks San Jose–Sunnyvale–Santa Clara MSA; Alameda tracks Oakland–Fremont–Berkeley MD."
-                  : "LAUS monthly county unemployment rate (not seasonally adjusted, Nov 2024–Oct 2026; dashed gap marks Oct 2025 when no BLS/EDD print was published · Nov county print releases Dec 18). Source: CA EDD / BLS."
-                : "CES Total Nonfarm payroll YoY change (not seasonally adjusted, Jan–Oct 2026). SF & San Mateo share SF–San Mateo–Redwood City MD; Alameda tracks Oakland–Fremont–Berkeley MD; Santa Clara tracks San Jose–Sunnyvale–Santa Clara MSA. Source: CA EDD / BLS."}
+              CES Total Nonfarm payroll YoY change (not seasonally adjusted,
+              Jan–Oct 2026). SF &amp; San Mateo share SF–San Mateo–Redwood City
+              MD; Alameda tracks Oakland–Fremont–Berkeley MD; Santa Clara tracks
+              San Jose–Sunnyvale–Santa Clara MSA. Source: CA EDD / BLS.
             </p>
             <div className="mt-5 border-t border-gray-200/70 pt-5 dark:border-gray-800">
               <p className="text-xs font-semibold tracking-[0.12em] text-gray-500 uppercase dark:text-gray-400">
