@@ -87,34 +87,40 @@ const HEADER_MONTHS = [
   "Nov 2026",
 ];
 
+// 5–50u 1BR median asking rents, Nov '25 – Nov '26.
+// Feb–Nov '26: MERGED_RENT_SERIES["5_50"][1] from src/lib/research/monthly-november-2026.ts
+// (pooled Crexi + Zillow, Sep '26 anchored bridge).
+// Nov '25 – Jan '26: CREXI_RENT_SERIES["5_50"][1] scaled by each county's median
+// pool/Crexi ratio over pooled months (Sep excluded). Note: the report itself
+// only publishes Feb–Nov '26; these three lead-in months are video-only.
 const RAW_RENT_SERIES = [
   {
     key: "SF",
     name: "San Francisco",
     color: IS_LIGHT ? "#0f1f4b" : "#3b82f6",
     strokeWidth: 4.0,
-    rents: [3274, 3174, 3331, 3295, 3495, 3595, 3598, 3795, 3995, 4350, 4279, 4200, 4295],
+    rents: [3268, 3169, 3325, 3300, 3300, 3495, 3600, 3795, 3995, 4295, 4249, 4200, 4095],
   },
   {
     key: "SC",
     name: "Santa Clara",
     color: IS_LIGHT ? "#0d9488" : "#14b8a6",
     strokeWidth: 3.2,
-    rents: [2317, 2424, 2340, 2250, 2400, 2425, 2402, 2428, 2442, 2532, 2478, 2500, 2595],
+    rents: [2219, 2322, 2241, 2262, 2295, 2295, 2295, 2300, 2370, 2395, 2447, 2495, 2450],
   },
   {
     key: "SM",
     name: "San Mateo",
     color: IS_LIGHT ? "#0284c7" : "#0ea5e9",
     strokeWidth: 3.2,
-    rents: [2592, 2545, 2488, 2500, 2718, 2700, 2695, 2850, 2800, 2798, 2769, 2750, 2800],
+    rents: [2495, 2450, 2395, 2500, 2548, 2525, 2550, 2595, 2712, 2750, 2732, 2700, 2695],
   },
   {
     key: "AL",
     name: "Alameda",
     color: IS_LIGHT ? "#d97706" : "#f59e0b",
     strokeWidth: 3.2,
-    rents: [1990, 1990, 2095, 1950, 2100, 2150, 2125, 2100, 2095, 2095, 2048, 2095, 2050],
+    rents: [1919, 1919, 2021, 1945, 1975, 1975, 1999, 2000, 2000, 2050, 2031, 2095, 2075],
   },
 ];
 
