@@ -13,7 +13,7 @@ const args = process.argv.slice(2);
 const smoothArg = args.find((a) => a.startsWith("--smooth="));
 const SMOOTH_PASSES = smoothArg ? Math.max(0, parseInt(smoothArg.split("=")[1], 10) || 0) : 2;
 const IS_YTD = args.includes("--ytd");
-const SHOW_PEAK = !args.includes("--no-peak");
+const SHOW_PEAK = args.includes("--peak");
 const DYNAMIC_Y = args.includes("--dynamic-y");
 const IS_LIGHT = args.includes("--light");
 const IS_4K = args.includes("--4k");
