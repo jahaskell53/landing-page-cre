@@ -1702,15 +1702,15 @@ export function MonthlyReportClient() {
                   combined (e.g., 2/1 and 2/2 together). County Rent Trends
                   tracks unfurnished apartment listings in OpenMidmarket’s
                   deduplicated Bay Area rental dataset across 2–4, 5–50 (Feb–Nov
-                  ’26), and 50+ REIT (Mar–Nov ’26) building tiers (September had
-                  a collection gap). Weekly inventory, price cuts (≥2%
-                  reductions across listings active 7+ days), and same-building
-                  city comparisons cover REIT &amp; non-REIT apartments (Mar–Nov
-                  ’26; $500–$25,000/mo; single-family homes and townhomes
-                  excluded; September had a collection gap). Same-building city
-                  comparisons require ≥50 active Nov units and ≥10 matched
-                  buildings, comparing unfurnished units within the same
-                  building.
+                  ’26), and 50+ REIT (Mar–Nov ’26) building tiers (September
+                  filled in from secondary listing records). Weekly inventory,
+                  price cuts (≥2% reductions across listings active 7+ days),
+                  and same-building city comparisons cover REIT &amp; non-REIT
+                  apartments (Mar–Nov ’26; $500–$25,000/mo; single-family homes
+                  and townhomes excluded; September had a collection gap).
+                  Same-building city comparisons require ≥50 active Nov units
+                  and ≥10 matched buildings, comparing unfurnished units within
+                  the same building.
                 </p>
                 <p>
                   <strong className="text-gray-900 dark:text-gray-100">
