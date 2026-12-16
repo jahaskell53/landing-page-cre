@@ -103,18 +103,6 @@ export const COUNTIES: readonly CountyMeta[] = [
   { key: "al", name: "Alameda", lightColor: "#d97706", darkColor: "#fbbf24" },
 ];
 
-export const HERO_KPIS = [
-  { label: "1BR Asking Rent", value: "$2,600", accent: false },
-  { label: "2BR Asking Rent", value: "$3,200", accent: false },
-  { label: "Cap Rate", value: "5.5%", accent: true },
-  { label: "Net Jobs Added", value: "+44,000", accent: false },
-] as const;
-
-export const CREXI_RENT_YOY: Record<1 | 2, string> = {
-  1: "Crexi 2–50u YoY (Nov ’25–Nov ’26): SF +26.9% · San Mateo +8.1% · Santa Clara +7.0% · Alameda +5.3%",
-  2: "Crexi 2–50u YoY (Nov ’25–Nov ’26): SF +29.4% · San Mateo +14.6% · Santa Clara +1.6% · Alameda +4.3%",
-};
-
 export const BRIEF_SHIFTS = [
   {
     title: "SF rents hit a wall",
@@ -815,21 +803,6 @@ export const CITY_MOVERS: Record<
     },
   },
 };
-
-export const RENT_TAKEAWAYS = [
-  {
-    lead: "Price SF vacancies sharply.",
-    body: "San Francisco 1BR rents stalled near $4,200 in November. Asking above that level in winter adds weeks of vacancy.",
-  },
-  {
-    lead: "Watch price cuts, not free months.",
-    body: "Only 1.4% of SF listings advertise free months, while 32% cut asking rent directly.",
-  },
-  {
-    lead: "Hold firm on East Bay and Peninsula renewals.",
-    body: "Weekly 1BR supply outside SF fell 26%–28% since February, giving landlords leverage to hold renewal rents.",
-  },
-] as const;
 
 export const ECONOMY_SIGNALS = [
   {
