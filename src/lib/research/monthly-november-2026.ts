@@ -857,7 +857,7 @@ export const ECONOMY_SIGNALS = [
     summary:
       "Fastest job growth in the Bay Area, concentrated in north Santa Clara county.",
     detail:
-      "Healthcare, hardware manufacturing, and professional services added 24k jobs (fastest in Bay Area) alongside Nvidia’s 690K sq ft HQ expansion. Like-for-like rents jumped 10% this year in Mountain View and stayed firm in Palo Alto and Santa Clara, while San Jose grew just 2%.",
+      "Healthcare, hardware manufacturing, and professional services added 24k jobs (fastest in Bay Area) alongside Nvidia’s 690K sq ft HQ expansion. Like-for-like rents jumped 11% this year in Mountain View and stayed firm in Palo Alto and Santa Clara, while San Jose grew just 2%.",
   },
   {
     county: "Oakland–East Bay",

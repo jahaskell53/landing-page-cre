@@ -694,8 +694,8 @@ const RENT_TREND_TAKEAWAYS: readonly TakeawayItem[] = [
     body: "Priced-out SF commuters kept occupancy high in the Peninsula (San Mateo).",
   },
   {
-    lead: "Class A REITs widened their spread over mid-market.",
-    body: "50+ unit communities with lots of amenities outperformed the mid-market in relative performance as they captured high-earner tech relocations while value-conscious renters choose the midmarket.",
+    lead: "Class A REITs outperformed outside SF.",
+    body: "Since March, 50+ unit REIT 1BR rents rose 11% in San Mateo and Alameda vs. 5%–6% for 5–50 unit buildings. SF flipped: mid-market 1BRs jumped 24% while REITs rose 14%.",
   },
   {
     lead: "Within the same county, growth from city to city varies wildly.",
