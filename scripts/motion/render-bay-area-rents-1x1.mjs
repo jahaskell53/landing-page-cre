@@ -12,7 +12,8 @@ const { chromium } = require("playwright");
 const args = process.argv.slice(2);
 const smoothArg = args.find((a) => a.startsWith("--smooth="));
 const SMOOTH_PASSES = smoothArg ? Math.max(0, parseInt(smoothArg.split("=")[1], 10) || 0) : 2;
-const SHOW_Q3_PEAK = !args.includes("--no-peak") && SMOOTH_PASSES < 2;
+const IS_YTD = args.includes("--ytd");
+const SHOW_PEAK = !args.includes("--no-peak");
 const DYNAMIC_Y = args.includes("--dynamic-y");
 const IS_LIGHT = args.includes("--light");
 const IS_4K = args.includes("--4k");
@@ -25,7 +26,7 @@ const OUT_MP4 =
   outArg ||
   path.resolve(
     __dirname,
-    IS_4K ? "openmidmarket-bay-area-rents-yoy-4k-1x1.mp4" : "openmidmarket-bay-area-rents-yoy-1x1.mp4"
+    `openmidmarket-bay-area-rents-${IS_YTD ? "ytd" : "yoy"}${IS_4K ? "-4k" : ""}-1x1.mp4`
   );
 
 // Find OpenMidmarket's bundled InterVariable woff2 in landing/.next
@@ -55,7 +56,7 @@ const fontBase64 = fs.readFileSync(findInterFont()).toString("base64");
  * Source: OpenMidmarket Monthly November 2026 dataset (median overlap ratio splice,
  * continuous 13-month series with no September gap).
  */
-const MONTHS = [
+const ALL_MONTHS = [
   "Nov ’25",
   "Dec",
   "Jan ’26",
@@ -71,7 +72,7 @@ const MONTHS = [
   "Nov",
 ];
 
-const HEADER_MONTHS = [
+const ALL_HEADER_MONTHS = [
   "Nov 2025",
   "Dec 2025",
   "Jan 2026",
@@ -86,6 +87,15 @@ const HEADER_MONTHS = [
   "Oct 2026",
   "Nov 2026",
 ];
+
+const START_IDX = IS_YTD ? 3 : 0;
+const MONTHS = IS_YTD
+  ? ["Feb ’26", ...ALL_MONTHS.slice(4)]
+  : ALL_MONTHS;
+const HEADER_MONTHS = ALL_HEADER_MONTHS.slice(START_IDX);
+const SUBTITLE = IS_YTD
+  ? "1-bedroom median asking rent, YTD % change"
+  : "1-bedroom median asking rent, YoY % change";
 
 // 5–50u 1BR median asking rents, Nov '25 – Nov '26.
 // Feb–Nov '26: MERGED_RENT_SERIES["5_50"][1] from src/lib/research/monthly-november-2026.ts
@@ -187,7 +197,8 @@ function smoothInterior(arr, passes) {
 }
 
 const SERIES_DATA = RAW_RENT_SERIES.map((s) => {
-  const rawPcts = s.rents.map((r) => ((r - s.rents[0]) / s.rents[0]) * 100);
+  const sliced = s.rents.slice(START_IDX);
+  const rawPcts = sliced.map((r) => ((r - sliced[0]) / sliced[0]) * 100);
   return {
     key: s.key,
     name: s.name,
@@ -230,11 +241,13 @@ const HTML = `<!DOCTYPE html>
 <script>
 const MONTHS = ${JSON.stringify(MONTHS)};
 const HEADER_MONTHS = ${JSON.stringify(HEADER_MONTHS)};
+const SUBTITLE = ${JSON.stringify(SUBTITLE)};
 const SERIES_DATA = ${JSON.stringify(SERIES_DATA)};
 const THEME = ${JSON.stringify(THEME)};
-const SHOW_Q3_PEAK = ${JSON.stringify(SHOW_Q3_PEAK)};
+const IS_YTD = ${JSON.stringify(IS_YTD)};
+const SHOW_PEAK = ${JSON.stringify(SHOW_PEAK)};
 const DYNAMIC_Y = ${JSON.stringify(DYNAMIC_Y)};
-const MAX_M = MONTHS.length - 1; // 12 (Nov '25 = 0 -> Nov '26 = 12)
+const MAX_M = MONTHS.length - 1;
 
 // Fritsch-Carlson monotone cubic Hermite spline (matches D3 curveMonotoneX / Recharts monotone)
 // Guarantees smooth, natural curves through every monthly point with zero artificial overshoot.
@@ -304,7 +317,7 @@ const PLOT_BOTTOM = 852;
 const PLOT_W = PLOT_RIGHT - PLOT_LEFT;
 const PLOT_H = PLOT_BOTTOM - PLOT_TOP;
 
-const Y_MIN = -5;
+const Y_MIN = IS_YTD ? 0 : -5;
 const Y_MAX_FINAL = 35;
 let currentYMax = DYNAMIC_Y ? 10 : Y_MAX_FINAL;
 const pctToY = pct => PLOT_BOTTOM - ((pct - Y_MIN) / (currentYMax - Y_MIN)) * PLOT_H;
@@ -449,7 +462,7 @@ window.renderFrame = function(frameIdx, fps) {
 
   ctx.fillStyle = THEME.subtitle;
   ctx.font = "400 18px Inter";
-  ctx.fillText("1-bedroom median asking rent, YoY % change", 64, 122);
+  ctx.fillText(SUBTITLE, 64, 122);
 
   // Top-right quiet current month indicator
   const monthIdx = Math.min(MAX_M, Math.floor(currentM + 0.001));
@@ -458,8 +471,8 @@ window.renderFrame = function(frameIdx, fps) {
   ctx.textAlign = "right";
   ctx.fillText(HEADER_MONTHS[monthIdx], 1016, 88);
 
-  // --- 2. Y-Axis (-5% to dynamic/fixed top) & Hairline Horizontal Grid ---
-  const yTicks = [-5, 0, 5, 10, 15, 20, 25, 30, 35];
+  // --- 2. Y-Axis (Y_MIN to dynamic/fixed top) & Hairline Horizontal Grid ---
+  const yTicks = IS_YTD ? [0, 5, 10, 15, 20, 25, 30, 35] : [-5, 0, 5, 10, 15, 20, 25, 30, 35];
   for (const tick of yTicks) {
     if (tick > currentYMax + 0.05) continue;
     const y = Math.round(pctToY(tick)) + 0.5;
@@ -534,19 +547,20 @@ window.renderFrame = function(frameIdx, fps) {
     ctx.restore();
   }
 
-  // --- 3b. Subtle vertical dashed Q3 peak marker (only when curve has a real Q3 local peak) ---
-  if (SHOW_Q3_PEAK) {
+  // --- 3b. Subtle vertical dashed "2026 peak" marker (when SF has a real interior peak before Nov) ---
+  if (SHOW_PEAK) {
     const sfSeries = SERIES.find(item => item.key === "SF");
-    let peakM = 9;
+    const finalVal = sfSeries.sample(MAX_M);
+    let peakM = 0;
     let peakVal = -Infinity;
-    for (let m = 7; m <= 10; m += 0.05) {
+    for (let m = 1; m <= MAX_M - 0.5; m += 0.05) {
       const v = sfSeries.sample(m);
       if (v > peakVal) {
         peakVal = v;
         peakM = m;
       }
     }
-    if (currentM > peakM + 0.12) {
+    if (peakVal > finalVal + 0.5 && currentM > peakM + 0.12) {
       const peakX = Math.round(PLOT_LEFT + (peakM / currentM) * PLOT_W) + 0.5;
       const markerAlpha = Math.min(1, (currentM - (peakM + 0.12)) / 0.45);
       ctx.save();
@@ -564,7 +578,7 @@ window.renderFrame = function(frameIdx, fps) {
       ctx.font = "500 13px Inter";
       ctx.textAlign = "center";
       ctx.textBaseline = "bottom";
-      ctx.fillText("Q3 peak", peakX, PLOT_TOP - 8);
+      ctx.fillText("2026 peak", peakX, PLOT_TOP - 8);
       ctx.restore();
     }
   }
