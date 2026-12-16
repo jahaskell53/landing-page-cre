@@ -1265,7 +1265,7 @@ export function MonthlyReportClient() {
               labels={MONTHS}
               tooltipLabels={TOOLTIP_MONTHS}
               visibleIndices={VISIBLE_MONTH_INDICES}
-              gapIndex={7}
+              gapIndex={null}
               height={245}
               yMinOverride={isRelativeRent ? relYMin : undefined}
               yMaxOverride={isRelativeRent ? relYMax : undefined}
