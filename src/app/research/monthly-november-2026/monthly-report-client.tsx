@@ -43,11 +43,13 @@ import {
   MONTHS,
   MSA_JOB_GROWTH_COUNT_SERIES,
   MSA_JOB_GROWTH_SERIES,
+  POLICY_INTRO,
   RENT_CUTS_SERIES,
   TOOLTIP_MONTHS,
   TOP_OFFICE_LEASES,
   TOP_WARN_LAYOFFS,
   VISIBLE_MONTH_INDICES,
+  ZONING_INTRO,
   ZONING_ITEMS,
   type EmployerLogoId,
   type RentUnitTier,
@@ -687,35 +689,31 @@ type TakeawayItem = {
 
 const RENT_TREND_TAKEAWAYS: readonly TakeawayItem[] = [
   {
-    lead: "SF hit a rent-to-income ceiling in Q4.",
-    body: "Return-to-office mandates and AI hiring absorbed core submarkets fast, but asking rents stalled once 1BRs crossed ~$4,000/mo—stretching days-on-market and forcing operators to trim ask prices.",
+    lead: "SF rents hit a ceiling in Q4.",
+    body: "Return-to-office mandates and AI hiring absorbed core submarkets fast, but asking rents stalled once 1BRs crossed $4k/mo. Listings are staying on market for longer and owners are cutting prices to adjust.",
   },
   {
-    lead: "Spillover tightened non-SF submarkets, with growth shifting to 2BRs.",
-    body: "Priced-out SF commuters kept outer-county occupancy high, while softer legacy-tech hiring capped 1BR pricing power and pushed demand into 2BR roommate and family layouts.",
+    lead: "Renters priced out of SF are moving to the Peninsula.",
+    body: "Priced-out SF commuters kept occupancy high in the Peninsula (San Mateo).",
   },
   {
-    lead: "Class A REITs widened the spread over mid-market stock.",
-    body: "Amenity-rich 50+ unit communities captured high-earner relocations at a steep premium, leaving 2–50 unit walk-ups room to backfill value-conscious renters without matching Class A concessions.",
+    lead: "Class A REITs widened their spread over mid-market.",
+    body: "50+ unit communities with lots of amenities outperformed the mid-market in relative performance as they captured high-earner tech relocations while value-conscious renters choose the midmarket.",
   },
   {
-    lead: "City leaders and laggards diverged sharply within the same counties.",
-    body: "On a same-building basis (Mar–Nov ’26), transit-linked hubs led the Bay Area—Emeryville (+16.6% 1BR), San Francisco (+13.4% 1BR, +16.8% 2BR), and Mountain View (+11.3% 1BR)—while Berkeley lagged at the bottom (+0.9% 1BR, flat on 2BRs) alongside Tri-Valley suburbs Dublin (+1.7%) and Pleasanton (+2.0%).",
+    lead: "Within the same county, growth from city to city varies wildly.",
+    body: "In Alameda County, for instance, Emeryville is up 17% while Dublin/Pleasanton are up only 2%, and Berkeley is break-even. You can see this in Santa Clara too: Mountain View is up 11% while San Jose only 2%.",
   },
 ];
 
 const SUPPLY_TAKEAWAYS: readonly TakeawayItem[] = [
   {
-    lead: "SF’s inventory build is concentrated above $4,000/mo, not across the board.",
-    body: "Sub-$4k SF units absorbed at the same pace as outer counties, while $4k+ non-REIT listings and Class A REIT availabilities stacked up as landlords tested pricing ahead of demand.",
+    lead: "Vacancies in SF are highest in units with $4k+ rents.",
+    body: "Units under $4k are leasing as quickly as the metro area, while $4k+ listings have highest volume of vacancies as landlords test pricing above demand.",
   },
   {
-    lead: "Seasonality lifted cuts Bay-wide; SF over-pricing pushed cuts to 45.4%.",
-    body: "Winter leasing slowdown lifted ≥2% price cuts to 25.8%–33.7% across the East Bay, Peninsula, and South Bay—while SF reached 45.4% across all apartments (32% non-REIT, led by $4k+ units).",
-  },
-  {
-    lead: "Outer counties drained inventory via spillover without matching SF concessions.",
-    body: "With face rents well below SF’s rent-to-income ceiling, priced-out SF commuters and steady local absorption kept available stock tight and preserved renewal pricing power.",
+    lead: "Winter pushed price cuts up everywhere.",
+    body: "Winter leasing slowdown pushed price cuts to 30% of listings across the East Bay, Peninsula, and South Bay.",
   },
 ];
 
@@ -987,7 +985,7 @@ function BriefScrollSpotlight({
                       {active.linkLabel}
                     </a>
                   </div>
-                  <p className="col-span-7 text-base leading-relaxed text-gray-600 dark:text-gray-300">
+                  <p className="col-span-7 whitespace-pre-line text-base leading-relaxed text-gray-600 dark:text-gray-300">
                     {renderFormattedText(active.body)}
                   </p>
                 </motion.div>
@@ -1052,7 +1050,7 @@ function BriefScrollSpotlight({
                   {item.linkLabel}
                 </a>
               </div>
-              <p className="text-[15px] leading-relaxed text-gray-600 sm:col-span-7 dark:text-gray-400">
+              <p className="whitespace-pre-line text-[15px] leading-relaxed text-gray-600 sm:col-span-7 dark:text-gray-400">
                 {renderFormattedText(item.body)}
               </p>
             </motion.div>
@@ -1595,6 +1593,10 @@ export function MonthlyReportClient() {
               ]}
             />
           </div>
+
+          <p className="-mt-6 max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+            {policyTab === "ballot" ? POLICY_INTRO : ZONING_INTRO}
+          </p>
 
           <div className="divide-y divide-gray-200/80 border-y border-gray-200/80 text-sm dark:divide-gray-800 dark:border-gray-800">
             {policyRows.map((item) => {

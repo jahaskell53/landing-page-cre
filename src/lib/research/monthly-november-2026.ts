@@ -118,25 +118,25 @@ export const CREXI_RENT_YOY: Record<1 | 2, string> = {
 export const BRIEF_SHIFTS = [
   {
     title: "SF rents hit a wall",
-    body: "San Francisco 1-bedroom asking rents cooled from $4,700 to $4,550 across all apartments (and stalled near $4,200 for non-REIT buildings), while 45% of listings active over a week cut rent by 2% or more. After a big jump this year, renters are pushing back—asking too much now just leaves apartments sitting empty longer.",
+    body: "San Francisco 1-bedroom rents cooled from $4,700 to $4,550 across all apartments, while around half of active listings cut rent by 2% or more. After a big jump this year, renters are pushing back.",
     href: "#rents",
     linkLabel: "See rent trends →",
   },
   {
     title: "Fewer rentals on the market outside SF",
-    body: "Weekly 1-bedroom apartment listings fell 13%–24% since March across San Mateo, Santa Clara, and Alameda as renters priced out of SF moved there and local hiring stayed steady. With fewer open units to choose from, landlords outside SF can hold their ground on renewal rents.",
+    body: "Across San Mateo, Santa Clara, and Alameda, weekly 1-bedroom apartment listings fell 20% since March.\nRenters priced out of SF moved there and local hiring stayed steady. With fewer open units to choose from, landlords outside SF can hold their ground on renewal rents.",
     href: "#supply",
     linkLabel: "See available units →",
   },
   {
     title: "East Bay transfer taxes rise January 1",
-    body: "Berkeley Measures W and X and Oakland Measure FF take effect January 1, raising transfer taxes and tightening rent rules. Higher selling costs and stricter rent limits mean East Bay sellers have a reason to close before year-end, and buyers will likely offer less in 2027.",
+    body: "Berkeley Measures W and X and Oakland Measure FF take effect January 1. These measures raise transfer taxes and restrict rent increases.\n\nEast Bay sellers have more urgency to close before end-of-year as buyers will offer less in 2027.",
     href: "#policy",
     linkLabel: "See East Bay rules →",
   },
   {
-    title: "Peninsula rent control failed",
-    body: "Redwood City voters rejected Measure E with 53.7% voting No, keeping the Peninsula under California’s statewide rent cap. That avoids strict local rent limits and big tenant buyout rules, making the Peninsula more predictable for owners than the East Bay.",
+    title: "Redwood City rent control failed",
+    body: "Measure E in Redwood City would have issued rent control and mandatory relocation payouts. Voters rejected this measure with 54% voting No, keeping the Peninsula less restrictive for owners than the East Bay.",
     href: "#redwood-city-measure-e",
     linkLabel: "See Measure E →",
   },
@@ -922,9 +922,9 @@ export const ECONOMY_SIGNALS = [
     metric3: "3.8%",
     label3: "Unemployment (SA)",
     summary:
-      "AI office demand lifts SF’s top end and spills south into San Mateo.",
+      "High AI office demand in SF and expanding south into San Mateo.",
     detail:
-      "AI firms lease 13.6% of San Francisco’s occupied offices, while robotics and AI demand spills south into San Mateo—highlighted by Hadrian’s 1.0M sq ft South San Francisco campus and new Peninsula leases from Replit and Sunday AI. Anthropic’s $81.3B IPO minted new local wealth, and the metro added 13,200 jobs over the past year—yet mid-market renters push back on SF 1BRs above $4,200 and follow lower rents down Caltrain into San Mateo.",
+      "AI firms lease 14% of San Francisco’s occupied offices, while robotics and AI demand are hitting San Mateo: highlighted by Hadrian’s 1M sq ft South San Francisco campus and new leases from Replit and Sunday AI. Anthropic’s $81B IPO minted new local wealth, and the metro added 13k jobs over the past year.",
   },
   {
     county: "San Jose–Santa Clara",
@@ -936,9 +936,9 @@ export const ECONOMY_SIGNALS = [
     metric3: "4.0%",
     label3: "Unemployment (SA)",
     summary:
-      "Fastest job growth in the Bay Area, concentrated in north county.",
+      "Fastest job growth in the Bay Area, concentrated in north Santa Clara county.",
     detail:
-      "Healthcare, hardware manufacturing, and professional services added 23,700 jobs—the Bay Area’s fastest pace—alongside Nvidia’s 690K sq ft HQ expansion. Like-for-like rents jumped 9%–11% this year in Mountain View and stayed firm in Palo Alto and Santa Clara, while San Jose grew just 2%–3%.",
+      "Healthcare, hardware manufacturing, and professional services added 24k jobs (fastest in Bay Area) alongside Nvidia’s 690K sq ft HQ expansion. Like-for-like rents jumped 10% this year in Mountain View and stayed firm in Palo Alto and Santa Clara, while San Jose grew just 2%.",
   },
   {
     county: "Oakland–East Bay",
@@ -949,10 +949,9 @@ export const ECONOMY_SIGNALS = [
     label2: "Absolute net jobs added",
     metric3: "4.5%",
     label3: "Unemployment (SA)",
-    summary:
-      "Slow local hiring, offset by renters priced out of San Francisco.",
+    summary: "Slow local economy in East Bay.",
     detail:
-      "East Bay employers added 5,500 jobs over the past year as government and healthcare offset manufacturing and construction cuts, and warehouse rents fell 3.6%. Still, a ~$2,000/month 1-bedroom discount vs. San Francisco keeps Oakland and Berkeley apartments near BART full.",
+      "East Bay employers added 5,500 jobs over the past year as government and healthcare offset manufacturing and construction cuts, and warehouse rents fell 4%.",
   },
 ] as const;
 
@@ -1348,16 +1347,8 @@ export const JOB_GROWTH_COUNT_SERIES: Record<CountyKey, readonly number[]> = {
 
 export const EMPLOYMENT_TAKEAWAYS = [
   {
-    lead: "AI and South Bay hiring carry Bay Area job growth.",
-    body: "San Jose–Santa Clara (+23,700, +2.0% YoY) and SF–San Mateo (+13,200, +1.2%) accelerated through October on major AI, hardware, and robotics office expansions.",
-  },
-  {
     lead: "Narrow hiring drives a split rental market.",
-    body: "Growth is concentrated in specialized AI and healthcare roles while legacy firms trim headcount via WARN notices—lifting high-end demand without expanding the renter pool for $4,000+ SF 1BRs.",
-  },
-  {
-    lead: "Oakland–East Bay relies on commuter spillover rather than local hiring.",
-    body: "After near-flat summer payrolls, East Bay net job growth remains modest at +0.5% (+5,500), keeping Oakland and Berkeley absorption tied to renters priced out of SF and the Peninsula.",
+    body: "Growth is concentrated in specialized AI and healthcare roles while legacy firms lose headcount, limiting the mid-tier rental market.",
   },
 ] as const;
 
@@ -1495,28 +1486,33 @@ export type PolicyItem = {
   points?: readonly PolicyPoint[];
 };
 
+export const POLICY_INTRO =
+  "East Bay and SF are raising transfer taxes and tightening landlord rules in early 2027.";
+
+export const ZONING_INTRO =
+  "Across the Bay Area, new zoning laws will increase housing density and add long-term supply.";
+
 export const BALLOT_ITEMS: readonly PolicyItem[] = [
   {
     name: "Berkeley Measure W",
     status: "Jan 1, 2027",
     tone: "accent",
-    summary:
-      "Higher city transfer taxes hit $1.9M+ sales across the full price.",
+    summary: "Higher city transfer taxes on sales above $1.9M+ (cliff).",
     detail:
-      "Raises the city transfer tax on the full sale price from 2.5% to 3.0% at $1.9M and 3.5% at $3.0M. Crossing $1.9M adds ~$9,500 in tax, and crossing $3.0M adds ~$15,000—hitting over 80% of Berkeley multifamily listings.",
+      "Raises the city transfer tax on the full sale price from 2.5% to 3.0% at $1.9M and 3.5% at $3.0M. Crossing $1.9M adds ~$10k in tax, and crossing $3.0M adds ~$15k. This affects over 80% of Berkeley multifamily listings.",
     impact:
-      "Higher closing costs eat straight into seller proceeds and push buyers to lower their offers on almost every multifamily deal in Berkeley. Expect a rush of deals trying to close before January 1, followed by tighter pricing and fewer listings in early 2027.",
+      "Higher closing costs eat straight into seller proceeds and push buyers to lower their offers on almost every multifamily deal in Berkeley. Expect a rush of deals trying to close before January 1, followed by lower pricing and fewer listings in early 2027.",
   },
   {
     name: "Berkeley Measure X",
     status: "Jan 1, 2027",
     tone: "accent",
     summary:
-      "Annual catch-up rent hikes cap at 10%, and 5+ unit buildings can unionize.",
+      "Catch-up rent hikes capped at 10% annually, and 5+ unit buildings can unionize.",
     detail:
-      "Stops landlords from stacking unused past rent hikes above 10% in any 12 months. Also lowers the size needed for tenants in self-managed buildings to form a union from 10 units to 5, and moves the Rent Board fee deadline to September 30.",
+      "Stops landlords from stacking unused past rent hikes above 10% in the last year. Also lowers the size needed for tenants in self-managed buildings to form a union from 10 units to 5.",
     impact:
-      "Owners who held rents below market for years can no longer catch up quickly, which permanently trims upside on older buildings. Letting 5-unit buildings unionize also brings rent-strike risk and legal headaches down to small mom-and-pop owners for the first time.",
+      "Owners who held rents below market for years can no longer catch up quickly, which permanently trims upside on older buildings. Letting 5-unit buildings unionize also brings rent-strike risk and legal headaches to mom-and-pop owners for the first time.",
   },
   {
     name: "Oakland Measure FF",
@@ -1524,9 +1520,9 @@ export const BALLOT_ITEMS: readonly PolicyItem[] = [
     tone: "accent",
     summary: "Lenders now owe city transfer tax on 5+ unit foreclosures.",
     detail:
-      "Ends Oakland’s transfer-tax break when banks take back 5+ unit buildings in foreclosure. The city now taxes full market value—up to 2.5% above $5M—instead of the loan balance. Exempts 1–4 unit homes, community banks under $10B, and affordable-housing conversions.",
+      "Ends Oakland’s transfer-tax break when banks take back 5+ unit buildings in foreclosure. The city now taxes full market value (up to 2.5% above $5M) instead of the loan balance. Exempts 1–4 unit homes, community banks under $10B, and affordable-housing conversions.",
     impact:
-      "Taking back a distressed Oakland apartment building just got tens of thousands of dollars more expensive for banks. Lenders will likely push harder for loan workouts or short sales instead of foreclosing—and price tighter terms into new Oakland loans.",
+      "Taking back a distressed Oakland apartment building just got tens of thousands of dollars more expensive for banks. Lenders will likely push harder for loan workouts or short sales instead of foreclosing. They will also price lower terms into new Oakland loans.",
   },
   {
     name: "San Francisco Proposition J",
@@ -1546,9 +1542,9 @@ export const BALLOT_ITEMS: readonly PolicyItem[] = [
     summary:
       "Voters rejected local rent control, keeping Redwood City under California’s state cap.",
     detail:
-      "Measure E would have capped rent hikes at 60% of inflation—up to 5% max—and required four months’ rent or $12,000+ to displace a tenant. Instead, the Peninsula stays under California’s AB 1482 cap of up to 8.8% through July 2027.",
+      "Measure E would have capped rent hikes at 60% of inflation (up to 5% max) and required four months’ rent or $12,000+ to displace a tenant. Instead, the Peninsula stays under California’s AB 1482 cap of up to 8.8% through July 2027.",
     impact:
-      "A major relief for Peninsula owners—keeping the state rent cap preserves predictable rent growth and avoids costly tenant-buyout rules. Expect buyers priced out of stricter East Bay cities to look even more favorably at San Mateo County.",
+      "A major relief for Peninsula owners: keeping the state rent cap preserves predictable rent growth and avoids costly tenant-buyout rules. Expect buyers priced out of stricter East Bay cities to look even more favorably at the Peninsula.",
   },
   {
     name: "2027 California Landlord Laws",
@@ -1576,7 +1572,7 @@ export const BALLOT_ITEMS: readonly PolicyItem[] = [
       },
     ],
     impact:
-      "Small slip-ups in leasing ads, pet disclosures, or eviction paperwork will now delay turnovers and trigger easy legal challenges. Owners and property managers need to update ad templates, application packets, and process-server checklists before January 1—and keep balcony repairs on schedule to avoid fines.",
+      "Small slip-ups in leasing ads, pet disclosures, or eviction paperwork will now delay turnovers and trigger easy legal challenges. Owners and property managers need to update ad templates, application packets, and process-server checklists before January 1 to avoid fines.",
   },
 ];
 
@@ -1590,7 +1586,7 @@ export const ZONING_ITEMS: readonly PolicyItem[] = [
     detail:
       "Lets developers build 5+ unit apartments up to 6–7 stories within half a mile of BART and Caltrain without a local rezoning vote. Existing rent-controlled buildings cannot be torn down to use it.",
     impact:
-      "Non-rent-controlled older buildings and underused lots near BART and Caltrain just gained real land value because developers can build taller without fighting a city rezoning vote. Existing rent-controlled apartments stay protected from teardown, keeping older neighborhood supply intact.",
+      "Non-rent-controlled older buildings and underused lots near BART and Caltrain just gained real land value because developers can build taller without fighting a city rezoning vote. Existing rent-controlled apartments are excluded, however, so buildings with this upside are limited.",
   },
   {
     name: "San Mateo Plan 2040",
@@ -1612,7 +1608,7 @@ export const ZONING_ITEMS: readonly PolicyItem[] = [
     detail:
       "Raises building density along transit and commercial corridors, giving owners of older mid-market buildings more long-term redevelopment upside.",
     impact:
-      "Already approved, this raises the ceiling on what can be built on aging corridor properties—giving current owners a stronger future exit to developers. New supply will still take years to deliver, so near-term rents stay driven by North County tech hiring.",
+      "Already approved, this raises the ceiling on what can be built on aging corridor properties. This gives current owners a stronger future exit to developers. New supply will still take years to deliver, so near-term rents stay driven by North County tech hiring.",
   },
   {
     name: "San Jose & Backyard Units",
@@ -1621,9 +1617,9 @@ export const ZONING_ITEMS: readonly PolicyItem[] = [
     summary:
       "San Jose locked in construction tax breaks as backyard-unit upside spreads.",
     detail:
-      "San Jose made construction tax breaks permanent for new apartments. Across the Bay Area, over 21% of listings now pitch adding backyard units to boost income.",
+      "San Jose made construction tax breaks permanent for new apartments. Across the Bay Area, over 29% of listings now pitch adding backyard units to boost income.",
     impact:
-      "Permanent tax breaks make new San Jose apartment projects pencil more easily, which should bring steadier new supply there than in neighboring cities. For smaller 2–4 unit owners across the Bay Area, adding a backyard unit is increasingly the clearest way to boost cash flow without buying another building.",
+      "Permanent construction tax breaks lower construction costs, making new San Jose apartment projects cheaper to fund. This should bring steadier new supply there compared to neighboring cities. For smaller 2–4 unit owners, adding a backyard unit is increasingly the clearest way to boost cash flow.",
   },
 ];
 
