@@ -29,9 +29,6 @@ import {
   BALLOT_ITEMS,
   BRIEF_SHIFTS,
   COUNTIES,
-  CREXI_MONTHS,
-  CREXI_TOOLTIP_MONTHS,
-  CREXI_VISIBLE_MONTH_INDICES,
   ECONOMY_SIGNALS,
   EMPLOYMENT_MONTHS,
   EMPLOYMENT_MSAS,
@@ -1229,7 +1226,7 @@ export function MonthlyReportClient() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                 {isRelativeRent
-                  ? "County Rent Trends (YoY)"
+                  ? "County Rent Trends (YTD)"
                   : "County Median Asking Rent"}
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -1265,10 +1262,10 @@ export function MonthlyReportClient() {
             </div>
             <SmoothCountyChart
               series={rentSeries}
-              labels={CREXI_MONTHS}
-              tooltipLabels={CREXI_TOOLTIP_MONTHS}
-              visibleIndices={CREXI_VISIBLE_MONTH_INDICES}
-              gapIndex={null}
+              labels={MONTHS}
+              tooltipLabels={TOOLTIP_MONTHS}
+              visibleIndices={VISIBLE_MONTH_INDICES}
+              gapIndex={7}
               height={245}
               yMinOverride={isRelativeRent ? relYMin : undefined}
               yMaxOverride={isRelativeRent ? relYMax : undefined}
@@ -1292,10 +1289,10 @@ export function MonthlyReportClient() {
             />
             <p className="text-xs text-gray-500 dark:text-gray-400">
               {rentTier === "2_4"
-                ? "Median asking rent · all bath counts · 2–4 unit apartments · unfurnished."
+                ? "Median asking rent · all bath counts · 2–4 unit apartments · unfurnished · Feb–Nov ’26."
                 : rentTier === "5_50"
-                  ? "Median asking rent · all bath counts · 5–50 unit apartments · unfurnished."
-                  : "Median asking rent · all bath counts · 50+ unit (REIT) apartments · unfurnished."}
+                  ? "Median asking rent · all bath counts · 5–50 unit apartments · unfurnished · Feb–Nov ’26."
+                  : "Median asking rent · all bath counts · 50+ unit (REIT) apartments · unfurnished · Mar–Nov ’26."}
             </p>
             <ExpandableTakeaways items={RENT_TREND_TAKEAWAYS} />
           </div>
@@ -1703,16 +1700,17 @@ export function MonthlyReportClient() {
                   </strong>{" "}
                   Median asking rent (not average) across all bath counts
                   combined (e.g., 2/1 and 2/2 together). County Rent Trends
-                  tracks unfurnished apartment listings (Nov ’25–Nov ’26) in
-                  OpenMidmarket’s deduplicated Bay Area rental dataset across
-                  2–4, 5–50, and 50+ REIT building tiers. Weekly inventory,
-                  price cuts (≥2% reductions across listings active 7+ days),
-                  and same-building city comparisons cover REIT &amp; non-REIT
-                  apartments (Mar–Nov ’26; $500–$25,000/mo; single-family homes
-                  and townhomes excluded; September had a collection gap).
-                  Same-building city comparisons require ≥50 active Nov units
-                  and ≥10 matched buildings, comparing unfurnished units within
-                  the same building.
+                  tracks unfurnished apartment listings in OpenMidmarket’s
+                  deduplicated Bay Area rental dataset across 2–4, 5–50 (Feb–Nov
+                  ’26), and 50+ REIT (Mar–Nov ’26) building tiers (September had
+                  a collection gap). Weekly inventory, price cuts (≥2%
+                  reductions across listings active 7+ days), and same-building
+                  city comparisons cover REIT &amp; non-REIT apartments (Mar–Nov
+                  ’26; $500–$25,000/mo; single-family homes and townhomes
+                  excluded; September had a collection gap). Same-building city
+                  comparisons require ≥50 active Nov units and ≥10 matched
+                  buildings, comparing unfurnished units within the same
+                  building.
                 </p>
                 <p>
                   <strong className="text-gray-900 dark:text-gray-100">
