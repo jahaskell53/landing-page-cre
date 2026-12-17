@@ -107,50 +107,58 @@ export function homepageJsonLd(): Record<string, unknown> {
     };
 }
 
-/** Audience page JSON-LD graph: WebPage + BreadcrumbList + FAQPage matching visible content. */
-export function audiencePageJsonLd(page: AudiencePageConfig): Record<string, unknown> {
+/** Audience page JSON-LD graph: WebPage + BreadcrumbList + optional FAQPage matching visible content. */
+export function audiencePageJsonLd(
+    page: AudiencePageConfig,
+    { includeFaq = true }: { includeFaq?: boolean } = {},
+): Record<string, unknown> {
     const url = canonicalUrl(`/${page.slug}`);
+    const graph: Record<string, unknown>[] = [
+        {
+            "@type": "WebPage",
+            "@id": `${url}#webpage`,
+            url,
+            name: page.seo.title,
+            description: page.seo.description,
+            isPartOf: { "@id": WEBSITE_ID },
+            publisher: { "@id": ORGANIZATION_ID },
+        },
+        {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+                {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: ORGANIZATION_NAME,
+                    item: `${SITE_ORIGIN}/`,
+                },
+                {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: page.label,
+                    item: url,
+                },
+            ],
+        },
+    ];
+
+    if (includeFaq && page.faqs.length > 0) {
+        graph.push({
+            "@type": "FAQPage",
+            url,
+            mainEntity: page.faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: faq.answer,
+                },
+            })),
+        });
+    }
+
     return {
         "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "WebPage",
-                "@id": `${url}#webpage`,
-                url,
-                name: page.seo.title,
-                description: page.seo.description,
-                isPartOf: { "@id": WEBSITE_ID },
-                publisher: { "@id": ORGANIZATION_ID },
-            },
-            {
-                "@type": "BreadcrumbList",
-                itemListElement: [
-                    {
-                        "@type": "ListItem",
-                        position: 1,
-                        name: ORGANIZATION_NAME,
-                        item: `${SITE_ORIGIN}/`,
-                    },
-                    {
-                        "@type": "ListItem",
-                        position: 2,
-                        name: page.label,
-                        item: url,
-                    },
-                ],
-            },
-            {
-                "@type": "FAQPage",
-                url,
-                mainEntity: page.faqs.map((faq) => ({
-                    "@type": "Question",
-                    name: faq.question,
-                    acceptedAnswer: {
-                        "@type": "Answer",
-                        text: faq.answer,
-                    },
-                })),
-            },
-        ],
+        "@graph": graph,
     };
 }
