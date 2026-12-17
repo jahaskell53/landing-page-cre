@@ -56,6 +56,8 @@ interface MapProps {
     addressPin?: [number, number] | null;
     onBoundsChange?: (bounds: MapBounds) => void;
     onViewChange?: (lat: number, lng: number, zoom: number) => void;
+    /** Called when the user clicks "View details" on a property popup. */
+    onOpenProperty?: (property: Property) => void;
     /** When true, popups are not links — used by the landing-page listings mockup. */
     disableLinks?: boolean;
 }
@@ -103,6 +105,7 @@ export const PropertyMap = ({
     addressPin,
     onBoundsChange,
     onViewChange,
+    onOpenProperty,
     disableLinks = false,
 }: MapProps) => {
     const mapStyle = useMapboxStyle("standard");
@@ -114,6 +117,7 @@ export const PropertyMap = ({
     const addressMarker = useRef<mapboxgl.Marker | null>(null);
     const onBoundsChangeRef = useRef(onBoundsChange);
     const onViewChangeRef = useRef(onViewChange);
+    const onOpenPropertyRef = useRef(onOpenProperty);
     const propertiesRef = useRef(properties);
     const disableLinksRef = useRef(disableLinks);
 
@@ -124,11 +128,47 @@ export const PropertyMap = ({
         onViewChangeRef.current = onViewChange;
     });
     useEffect(() => {
+        onOpenPropertyRef.current = onOpenProperty;
+    });
+    useEffect(() => {
         propertiesRef.current = properties;
     });
     useEffect(() => {
         disableLinksRef.current = disableLinks;
     });
+
+    const showPropertyPopup = (m: mapboxgl.Map, property: Property, coords: [number, number]) => {
+        if (!popupContainer.current) {
+            popupContainer.current = document.createElement("div");
+        }
+        if (!popupRoot.current) {
+            popupRoot.current = createRoot(popupContainer.current);
+        }
+
+        const popupHref = disableLinksRef.current ? undefined : getPropertyListingHref(property);
+
+        popupRoot.current.render(
+            <PropertyPopupContent
+                name={property.name}
+                address={property.address}
+                price={property.price}
+                units={property.units}
+                capRate={property.capRate}
+                squareFootage={property.squareFootage}
+                thumbnailUrl={property.thumbnailUrl}
+                isReit={property.isReit}
+                unitMix={property.unitMix}
+                href={popupHref}
+                onOpen={onOpenPropertyRef.current ? () => onOpenPropertyRef.current?.(property) : undefined}
+            />,
+        );
+
+        if (popup.current) popup.current.remove();
+        popup.current = new mapboxgl.Popup({ offset: 12, className: "property-popup", closeButton: false })
+            .setLngLat(coords)
+            .setDOMContent(popupContainer.current)
+            .addTo(m);
+    };
 
     // fitBounds
     useEffect(() => {
@@ -313,12 +353,10 @@ export const PropertyMap = ({
                 const props = feature.properties!;
                 const coords = (feature.geometry as GeoJSON.Point).coordinates as [number, number];
 
-                // Reuse or create popup container & React root
-                if (!popupContainer.current) {
-                    popupContainer.current = document.createElement("div");
-                }
-                if (!popupRoot.current) {
-                    popupRoot.current = createRoot(popupContainer.current);
+                const matched = propertiesRef.current.find((p) => String(p.id) === String(props.id));
+                if (matched) {
+                    showPropertyPopup(m, matched, coords);
+                    return;
                 }
 
                 let unitMix: UnitMixRow[] = [];
@@ -326,34 +364,25 @@ export const PropertyMap = ({
                     unitMix = JSON.parse(props.unitMix ?? "[]");
                 } catch {}
 
-                const popupHref = disableLinksRef.current
-                    ? undefined
-                    : getPropertyListingHref({
-                          id: props.id,
-                          isReit: props.isReit,
-                          buildingZpid: props.buildingZpid,
-                      });
-
-                popupRoot.current.render(
-                    <PropertyPopupContent
-                        name={props.name}
-                        address={props.address}
-                        price={props.price}
-                        units={props.units}
-                        capRate={props.capRate}
-                        squareFootage={props.squareFootage}
-                        thumbnailUrl={props.thumbnailUrl}
-                        isReit={props.isReit}
-                        unitMix={unitMix}
-                        href={popupHref}
-                    />,
+                showPropertyPopup(
+                    m,
+                    {
+                        id: props.id,
+                        name: props.name,
+                        address: props.address,
+                        price: props.price,
+                        coordinates: coords,
+                        units: props.units,
+                        capRate: props.capRate,
+                        squareFootage: props.squareFootage,
+                        thumbnailUrl: props.thumbnailUrl,
+                        listingSource: props.listingSource,
+                        isReit: props.isReit,
+                        unitMix,
+                        buildingZpid: props.buildingZpid,
+                    },
+                    coords,
                 );
-
-                if (popup.current) popup.current.remove();
-                popup.current = new mapboxgl.Popup({ offset: 12, className: "property-popup", closeButton: false })
-                    .setLngLat(coords)
-                    .setDOMContent(popupContainer.current)
-                    .addTo(m);
             });
 
             // Pointer cursor changes
@@ -387,49 +416,24 @@ export const PropertyMap = ({
 
     // Handle external selection (fly to + open popup)
     useEffect(() => {
-        if (!map.current || !selectedId) return;
+        const m = map.current;
+        if (!m || !selectedId) return;
 
         const property = properties.find((p) => p.id === selectedId);
         if (!property) return;
 
-        map.current.flyTo({ center: property.coordinates, zoom: 14, essential: true });
+        m.flyTo({ center: property.coordinates, zoom: 14, essential: true });
 
         // Show popup after fly
         const showSelectedPopup = () => {
             if (!map.current) return;
-
-            if (!popupContainer.current) {
-                popupContainer.current = document.createElement("div");
-            }
-            if (!popupRoot.current) {
-                popupRoot.current = createRoot(popupContainer.current);
-            }
-
-            const selectedPopupHref = disableLinksRef.current ? undefined : getPropertyListingHref(property);
-
-            popupRoot.current.render(
-                <PropertyPopupContent
-                    name={property.name}
-                    address={property.address}
-                    price={property.price}
-                    units={property.units}
-                    capRate={property.capRate}
-                    squareFootage={property.squareFootage}
-                    thumbnailUrl={property.thumbnailUrl}
-                    isReit={property.isReit}
-                    unitMix={property.unitMix}
-                    href={selectedPopupHref}
-                />,
-            );
-
-            if (popup.current) popup.current.remove();
-            popup.current = new mapboxgl.Popup({ offset: 12, className: "property-popup", closeButton: false })
-                .setLngLat(property.coordinates)
-                .setDOMContent(popupContainer.current)
-                .addTo(map.current);
+            showPropertyPopup(map.current, property, property.coordinates);
         };
 
-        map.current.once("moveend", showSelectedPopup);
+        m.once("moveend", showSelectedPopup);
+        return () => {
+            m.off("moveend", showSelectedPopup);
+        };
     }, [selectedId, properties]);
 
     return (
