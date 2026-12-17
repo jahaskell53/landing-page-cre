@@ -525,7 +525,7 @@ function GradeRowWithTooltip({ item, subjectLabel }: { item: GradeRowItem; subje
                 <button
                     type="button"
                     aria-label={`${item.label} ${item.value} for ${subjectLabel}`}
-                    className="inline-flex w-fit items-center gap-1.5 rounded-sm text-left leading-4 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+                    className="group/grade inline-flex w-fit items-center gap-1.5 rounded-sm text-left leading-4 transition-colors hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none dark:hover:text-gray-100"
                     onPointerDown={(event: PointerEvent<HTMLButtonElement>) => {
                         pointerRef.current = { type: event.pointerType, wasOpen: open };
                     }}
@@ -538,8 +538,12 @@ function GradeRowWithTooltip({ item, subjectLabel }: { item: GradeRowItem; subje
                         else setOpen(!(pointer ? pointer.wasOpen : open));
                     }}
                 >
-                    <span className="w-[62px] shrink-0 text-gray-500 dark:text-gray-400">{item.label}</span>
-                    <span className="whitespace-nowrap tabular-nums">{item.value}</span>
+                    <span className="w-[62px] shrink-0 text-gray-500 underline decoration-current/40 decoration-dotted underline-offset-2 transition-colors group-hover/grade:text-gray-900 group-hover/grade:decoration-current dark:text-gray-400 dark:group-hover/grade:text-gray-100">
+                        {item.label}
+                    </span>
+                    <span className="whitespace-nowrap underline decoration-current/40 decoration-dotted underline-offset-2 tabular-nums transition-colors group-hover/grade:decoration-current">
+                        {item.value}
+                    </span>
                 </button>
             </TooltipTrigger>
             <TooltipContent
