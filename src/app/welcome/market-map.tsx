@@ -130,7 +130,7 @@ export function MarketMap() {
     isDarkRef.current = style !== getMapboxStyle(false, "welcome");
 
     useEffect(() => {
-        if (!containerRef.current || mapRef.current) return;
+        if (!containerRef.current || mapRef.current || !MAPBOX_TOKEN) return;
 
         const container = containerRef.current;
         const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

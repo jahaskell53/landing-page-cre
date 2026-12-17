@@ -257,7 +257,7 @@ export const PropertyMap = ({
 
     // Map initialisation (recreate when theme style changes)
     useEffect(() => {
-        if (!mapContainer.current) return;
+        if (!mapContainer.current || !MAPBOX_TOKEN) return;
 
         const previousCenter = map.current?.getCenter();
         const previousZoom = map.current?.getZoom();

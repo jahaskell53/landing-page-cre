@@ -263,35 +263,37 @@ const COMP_CARDS: readonly {
 }[] = [
     {
         rank: 1,
-        address: "1280 Oak Grove Ave",
-        city: "Burlingame, CA",
-        rent: "$3,195",
-        specs: "1 bd · 1.0 ba · 710 sf · 0.2 mi",
+        address: "3081 N Main St",
+        city: "Walnut Creek, CA",
+        rent: "$2,129",
+        specs: "1 bd · 1.0 ba · 654 sf · 0.0 mi",
         grades: [
             {
                 label: "Condition",
-                value: "5 / 6 ★",
-                rationale: "Interiors show fresh paint, new flooring, and zero visible wear; exterior freshly finished. Like-new C2 condition (5/6).",
+                value: "4 / 6 ★",
+                rationale:
+                    "Interiors fully renovated (new kitchens, baths, LVP flooring, paint, mini-splits) in an older low-rise building; exterior siding/carport and site are older but maintained. Renovation appears unit-level rather than full to-the-studs building rebuild, so C3 rather than C2.",
             },
             {
                 label: "Quality",
-                value: "4 / 6 ★",
+                value: "3 / 6 ★",
                 rationale:
-                    "Quartz counters and island, stainless appliances, marble-look shower tile, and recessed lighting on a standard multifamily layout. Rated Q3 (4/6).",
+                    "Standard garden-style apartment plans, simple rectangular massing; interiors use widely available standard-grade finishes with some upgraded touches (quartz counters, barn door).",
             },
             {
                 label: "Amenities",
-                value: "4 / 5 ★",
-                rationale: "In-unit washer/dryer, dishwasher, assigned covered parking, and landscaped courtyard. Rated A2 (4/5).",
+                value: "3 / 5 ★",
+                rationale:
+                    "The unit has a wall-mounted AC and a modern kitchen, but the listing provides no evidence of laundry, parking, or shared amenities.",
             },
             {
                 label: "Location",
-                value: "1 / 18",
-                rationale: "Quiet residential Oak Grove block steps from Burlingame Ave shops, grocery, and Caltrain; top walkability in this comps pack.",
+                value: "3 / 41",
+                rationale: "Next door on N Main St, walkable to Pleasant Hill BART, Iron Horse Trail, and Treat Blvd retail.",
             },
         ],
-        lead: "710 sf off Burlingame Ave,",
-        why: " quartz counters and in-unit laundry.",
+        lead: "Same street, 1 bed / 1 bath, 654 sf vs. 658 sf.",
+        why: " Renovated kitchen and bath with plank flooring, and a similar garden-style building. Lists at $2,129, and its mini-split heating and cooling is a modest edge over the subject.",
         photos: [
             "/mockups/rent-comps/el-camino-1.webp",
             "/mockups/rent-comps/el-camino-2.webp",
@@ -303,35 +305,37 @@ const COMP_CARDS: readonly {
     },
     {
         rank: 2,
-        address: "845 Bellevue Ave",
-        city: "Burlingame, CA",
-        rent: "$3,275",
-        specs: "1 bd · 1.0 ba · 760 sf · 0.4 mi",
+        address: "1445 Treat Blvd",
+        city: "Walnut Creek, CA",
+        rent: "$2,088",
+        specs: "1 bd · 1.0 ba · 730 sf · 0.5 mi",
         grades: [
             {
                 label: "Condition",
-                value: "5 / 6 ★",
+                value: "4 / 6 ★",
                 rationale:
-                    "Comprehensively remodeled interior with new quartz kitchen, updated baths, new plank flooring, and fresh paint throughout. Rated C2 (5/6).",
+                    "Older garden-style complex, well maintained; some units show renovated kitchens/baths (white shaker cabinets, quartz, stainless) while other photos show dated laminate counters and oak-trim vanities. Overall well-kept with partial updating.",
             },
             {
                 label: "Quality",
-                value: "4 / 6 ★",
-                rationale: "Upgraded finishes including quartz island, custom wood cabinets, stainless appliances, and marble-tiled double-vanity bath. Rated Q3 (4/6).",
+                value: "3 / 6 ★",
+                rationale:
+                    "Standard-plan garden apartments, widely available finishes; amenities (pools, fitness) typical. Mix of standard and economy elements.",
             },
             {
                 label: "Amenities",
-                value: "4 / 5 ★",
-                rationale: "Central A/C, private balcony, in-unit washer/dryer, and covered garage parking. Rated A2 (4/5).",
+                value: "3 / 5 ★",
+                rationale:
+                    "The photo shows a modern kitchen with a dishwasher, plus in-unit washer/dryer and community pools listed in the garden complex.",
             },
             {
                 label: "Location",
-                value: "3 / 18",
-                rationale: "Peaceful residential street across from Washington Park and two blocks off Burlingame Ave retail, with minimal through-traffic.",
+                value: "5 / 41",
+                rationale: "Treat Blvd corridor half a mile from N Main St with quick access to Pleasant Hill BART and grocery.",
             },
         ],
-        lead: "Remodeled 760 sf with A/C;",
-        why: " -$125 adj. puts it near $3,150.",
+        lead: "1 bed / 1 bath, 730 sf vs. 658 sf",
+        why: " in a nearby garden community. Renovated white shaker kitchen with stainless appliances looks much like the subject's. Adds in-unit washer/dryer and pools. Lists at $2,088.",
         photos: [
             "/mockups/rent-comps/oak-rwc-1.webp",
             "/mockups/rent-comps/oak-rwc-2.webp",
@@ -343,34 +347,37 @@ const COMP_CARDS: readonly {
     },
     {
         rank: 3,
-        address: "1120 Howard Ave",
-        city: "Burlingame, CA",
-        rent: "$3,095",
-        specs: "1 bd · 1.0 ba · 695 sf · 0.3 mi",
+        address: "1478 Pico Ct",
+        city: "Walnut Creek, CA",
+        rent: "$2,299",
+        specs: "1 bd · 1.0 ba · 650 sf · 1.4 mi",
         grades: [
             {
                 label: "Condition",
                 value: "4 / 6 ★",
-                rationale: "Well-maintained interior with updated flooring and kitchen counters; light wear on bath fixtures. Rated C3 (4/6).",
+                rationale:
+                    "Renovated kitchens (shaker cabinets, quartz-look counters, stainless appliances) and updated bath vanity in an older garden-style complex; well maintained with minimal wear. Update is partial, not full to-the-studs, so C3 rather than C2.",
             },
             {
                 label: "Quality",
-                value: "4 / 6 ★",
-                rationale: "Stone countertops, stainless appliances, and clean modern cabinetry on a classic Burlingame floor plan. Rated Q3 (4/6).",
+                value: "3 / 6 ★",
+                rationale:
+                    "Standard-plan multifamily building with standard-grade materials and modest upgrades; no custom design complexity.",
             },
             {
                 label: "Amenities",
                 value: "3 / 5 ★",
-                rationale: "Shared laundry, dedicated covered parking, and private storage locker. Rated A3 (3/5).",
+                rationale:
+                    "The unit has in-home washer and dryer and central air conditioning, but the listing provides no evidence of covered parking or shared amenities.",
             },
             {
                 label: "Location",
-                value: "4 / 18",
-                rationale: "Walkable Howard Ave block near Burlingame Ave dining and Caltrain station.",
+                value: "7 / 41",
+                rationale: "Quiet Pico Ct cul-de-sac pocket near Larkey Park and I-680 access.",
             },
         ],
-        lead: "695 sf with updated kitchen;",
-        why: " similar amenities, slightly smaller layout.",
+        lead: "1 bed / 1 bath, 650 sf, nearly identical size.",
+        why: " Freshly renovated with shaker cabinets, stainless appliances and plank flooring. Includes in-home washer/dryer. Lists at $2,299, and the extra amenities place it above the subject.",
         photos: [
             "/mockups/rent-comps/oak-rwc-4.webp",
             "/mockups/rent-comps/el-camino-3.webp",
@@ -382,34 +389,37 @@ const COMP_CARDS: readonly {
     },
     {
         rank: 4,
-        address: "1520 Ralston Ave",
-        city: "Burlingame, CA",
-        rent: "$3,150",
-        specs: "1 bd · 1.0 ba · 725 sf · 0.5 mi",
+        address: "1601 Sunnyvale Ave",
+        city: "Walnut Creek, CA",
+        rent: "$1,995",
+        specs: "1 bd · 1.0 ba · 750 sf · 0.2 mi",
         grades: [
             {
                 label: "Condition",
                 value: "4 / 6 ★",
-                rationale: "Clean modern repaint and updated flooring throughout; kitchen cabinets slightly older. Rated C3 (4/6).",
+                rationale:
+                    "Older garden-style complex with updated interiors: refreshed gray kitchen cabinets, stainless/newer appliances, remodeled baths, newer LVP flooring and crown moulding. Exterior dated but maintained. Partial-update level fits C3.",
             },
             {
                 label: "Quality",
-                value: "4 / 6 ★",
-                rationale: "Quartz counters, stainless appliances, and recessed lighting on a bright corner plan. Rated Q3 (4/6).",
+                value: "3 / 6 ★",
+                rationale:
+                    "Standard-plan multifamily with widely available, standard-grade materials; laminate counters, stock cabinetry, wall AC units, flat ceilings.",
             },
             {
                 label: "Amenities",
                 value: "3 / 5 ★",
-                rationale: "Shared laundry on-site, covered parking stall, and private storage closet. Rated A3 (3/5).",
+                rationale:
+                    "The listing offers on-site shared laundry, parking close to the apartments, and a community pool, but does not specify in-unit laundry or AC.",
             },
             {
                 label: "Location",
-                value: "5 / 18",
-                rationale: "Quiet Ralston block south of Floribunda with quick access to Caltrain and neighborhood parks.",
+                value: "6 / 41",
+                rationale: "Residential Sunnyvale Ave block 0.2 mi off N Main St, near Iron Horse Trail and BART.",
             },
         ],
-        lead: "725 sf, closest match on size",
-        why: " and amenities; sets a clean midpoint right at $3,150.",
+        lead: "1 bed / 1 bath, 750 sf, about 90 sf larger.",
+        why: " Updated kitchen, remodeled bath and plank flooring, with a pool on site. Laundry is shared and the building is more basic. Lists at $1,995.",
         photos: [
             "/mockups/rent-comps/el-camino-2.webp",
             "/mockups/rent-comps/oak-rwc-3.webp",
@@ -421,34 +431,37 @@ const COMP_CARDS: readonly {
     },
     {
         rank: 5,
-        address: "930 Laguna Ave",
-        city: "Burlingame, CA",
-        rent: "$3,050",
-        specs: "1 bd · 1.0 ba · 680 sf · 0.4 mi",
+        address: "1476 Pico Ct",
+        city: "Walnut Creek, CA",
+        rent: "$2,325",
+        specs: "1 bd · 1.0 ba · 650 sf · 1.4 mi",
         grades: [
             {
                 label: "Condition",
                 value: "4 / 6 ★",
-                rationale: "Well-kept remodeled interior with minor wear on kitchen hardware and bath vanity. Rated C3 (4/6).",
+                rationale:
+                    "Renovated interior: new shaker cabinets, quartz counters, stainless appliances, new LVP flooring, fresh paint. Older shell retained (dated tub surround, worn carpet in bedroom, weathered balcony deck), so gut-remodel C2 not supported.",
             },
             {
                 label: "Quality",
                 value: "3 / 6 ★",
-                rationale: "Solid mid-tier finishes with granite counters and tiled bath enclosure. Rated Q4 (3/6).",
+                rationale:
+                    "Standard multifamily plan with builder-grade finishes upgraded modestly; wainscoting, crown moulding and quartz counters are pleasant but materials remain widely available standard grade.",
             },
             {
                 label: "Amenities",
                 value: "3 / 5 ★",
-                rationale: "Shared laundry, off-street carport, and small patio area. Rated A3 (3/5).",
+                rationale:
+                    "The unit has in-home laundry and wall-unit cooling, plus a community pool and detached parking, though its wall-furnace heat and lack of higher-end shared services keep it at standard modernized.",
             },
             {
                 label: "Location",
-                value: "6 / 18",
-                rationale: "Residential Laguna Ave block near Broadway retail and freeway access.",
+                value: "8 / 41",
+                rationale: "Quiet Pico Ct cul-de-sac pocket near Larkey Park and freeway access.",
             },
         ],
-        lead: "680 sf with older Q4 finishes;",
-        why: " anchors the low end of the range at $3,050.",
+        lead: "1 bed / 1 bath, 650 sf.",
+        why: " Renovated kitchen with quartz counters, stainless appliances and plank floors, and in-home washer/dryer. Lists at $2,325, at the top of the group. Its older tub surround and worn bedroom carpet limit the premium.",
         photos: [
             "/mockups/rent-comps/oak-rwc-2.webp",
             "/mockups/rent-comps/el-camino-5.webp",
@@ -472,35 +485,34 @@ const SUBJECT_PHOTOS = [
 const SUBJECT_GRADES: readonly GradeRowItem[] = [
     {
         label: "Condition",
-        value: "5 / 6 ★",
-        rationale: "Recently updated units and common areas show no visible wear, with clean finishes, appliances, and wide-plank flooring. Rated C2 (5/6).",
+        value: "4 / 6 ★",
+        rationale:
+            "Older mid-century garden complex with renovated interiors: new shaker cabinets, quartz counters, stainless appliances, wood-style plank flooring. Exterior siding, stairs and windows are original but well maintained. Renovation of major components short of full-to-studs remodel supports C3.",
     },
     {
         label: "Quality",
-        value: "4 / 6 ★",
-        rationale: "Upgraded materials with quartz counters, stainless appliances, tile backsplash, and modern cabinetry on a standard floor plan. Rated Q3 (4/6).",
+        value: "3 / 6 ★",
+        rationale:
+            "Standard-plan two-story walk-up apartments, simple rectangular massing, standard-grade finishes and stock appliances/cabinetry; widely reproducible materials.",
     },
     {
         label: "Amenities",
         value: "3 / 5 ★",
-        rationale: "Shared laundry, assigned carport parking, and updated kitchen appliances; no central A/C or private balcony. Rated A3 (3/5).",
+        rationale: "Wall heat and window A/C, on-site shared laundry, covered parking, and community pool.",
     },
     {
         label: "Location",
-        value: "2 / 18",
-        rationale: "Tree-lined Floribunda Ave block two blocks south of Burlingame Ave dining and Caltrain, buffered from El Camino traffic.",
+        value: "4 / 41",
+        rationale: "N Main St residential corridor minutes from Pleasant Hill BART, Iron Horse Trail, and downtown Walnut Creek.",
     },
 ];
 
-const ESTIMATE_RANGE = "$3,100 - $3,200/mo";
-const ESTIMATE_OVERVIEW_LEAD = "Updated finishes and walkable Floribunda location";
-const ESTIMATE_OVERVIEW_BODY =
-    " support pricing near $3,150, with a small discount to top comps that include central A/C and private balconies.";
+const ESTIMATE_RANGE = "$2,000 - $2,100/mo";
 
 const RENT_BREAKDOWN_ITEMS = [
-    { label: "Size & layout", detail: "720 sf vs. 735 sf avg", amount: "-$40", tone: "negative" as const },
-    { label: "Central A/C & balcony", detail: "absent on subject", amount: "-$65", tone: "negative" as const },
-    { label: "Floribunda location", detail: "#2 of 18 comps", amount: "+$20", tone: "positive" as const },
+    { label: "Renovated kitchen & flooring", detail: "quartz counters, plank floors", amount: "+$200", tone: "positive" as const },
+    { label: "Wall heat & window A/C", detail: "vs. mini-split / central", amount: "-$50", tone: "negative" as const },
+    { label: "N Main St location", detail: "#4 of 41 comps", amount: "+$50", tone: "positive" as const },
 ] as const;
 
 function GradeRowWithTooltip({ item, subjectLabel }: { item: GradeRowItem; subjectLabel: string }) {
@@ -513,7 +525,7 @@ function GradeRowWithTooltip({ item, subjectLabel }: { item: GradeRowItem; subje
                 <button
                     type="button"
                     aria-label={`${item.label} ${item.value} for ${subjectLabel}`}
-                    className="inline-flex w-fit cursor-help items-center gap-1.5 rounded-sm text-left leading-4 transition-colors hover:text-gray-900 hover:underline hover:decoration-dotted hover:underline-offset-2 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none dark:hover:text-gray-100"
+                    className="inline-flex w-fit items-center gap-1.5 rounded-sm text-left leading-4 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
                     onPointerDown={(event: PointerEvent<HTMLButtonElement>) => {
                         pointerRef.current = { type: event.pointerType, wasOpen: open };
                     }}
@@ -639,7 +651,7 @@ function RentCompsMockup() {
             <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xs dark:border-gray-800 dark:bg-[#14181e]">
                 {/* CompsResultsPanel header */}
                 <div className="flex items-center justify-between gap-2 border-b border-gray-100 px-4 py-2.5 dark:border-white/10">
-                    <h3 className="text-sm font-semibold tracking-tight text-gray-900 dark:text-gray-50">18 comps found</h3>
+                    <h3 className="text-sm font-semibold tracking-tight text-gray-900 dark:text-gray-50">41 comps found</h3>
                     <div className="relative flex items-center gap-1.5">
                         <button
                             type="button"
@@ -691,9 +703,9 @@ function RentCompsMockup() {
                             <div className="flex items-baseline justify-between gap-2">
                                 <dt className="truncate text-gray-600 dark:text-gray-300">
                                     <span className="font-medium text-gray-900 dark:text-gray-100">Base rent</span>
-                                    <span className="ml-1.5 text-gray-500 dark:text-gray-400">Top 5 avg (1 bd / 1 ba)</span>
+                                    <span className="ml-1.5 text-gray-500 dark:text-gray-400">1 bd · 1 ba · 658 sf · basic unit</span>
                                 </dt>
-                                <dd className="shrink-0 font-medium text-gray-900 tabular-nums dark:text-gray-100">$3,235</dd>
+                                <dd className="shrink-0 font-medium text-gray-900 tabular-nums dark:text-gray-100">$1,850</dd>
                             </div>
                             {RENT_BREAKDOWN_ITEMS.map((row) => (
                                 <div key={row.label} className="flex items-baseline justify-between gap-2">
@@ -715,9 +727,14 @@ function RentCompsMockup() {
                             ))}
                         </dl>
                     </details>
-                    <p className="text-xs leading-snug text-gray-600 dark:text-gray-300">
-                        <span className="font-semibold text-gray-900 dark:text-gray-100">{ESTIMATE_OVERVIEW_LEAD}</span>
-                        {ESTIMATE_OVERVIEW_BODY}
+                    <p className="text-xs leading-relaxed text-pretty text-gray-700 dark:text-gray-200">
+                        <strong className="font-semibold text-gray-900 dark:text-white">
+                            Advertised base rent for a renovated 1 bed / 1 bath near N Main St
+                        </strong>{" "}
+                        (utilities and parking separate). Nearby renovated units ask{" "}
+                        <strong className="font-semibold text-gray-900 dark:text-white">$2,000–$2,325</strong>, with the closest matches near{" "}
+                        <strong className="font-semibold text-gray-900 dark:text-white">$2,100</strong> — placing this unit right in the middle given
+                        its quartz kitchen and window A/C.
                     </p>
                 </div>
 
@@ -756,7 +773,7 @@ function RentCompsMockup() {
                     <li className="group/card flex min-w-0 flex-col overflow-hidden rounded-xl border border-blue-200/80 bg-blue-50/60 shadow-2xs dark:border-blue-500/30 dark:bg-blue-500/10">
                         <CompPhotoCarousel
                             photos={SUBJECT_PHOTOS}
-                            label="1450 Floribunda Ave"
+                            label="3065 N Main St"
                             badge={
                                 <span className="rounded-full bg-blue-600/95 px-2 py-0.5 text-[10px] font-semibold text-white shadow-xs backdrop-blur-sm">
                                     Subject
@@ -767,21 +784,21 @@ function RentCompsMockup() {
                             <div className="flex items-start justify-between gap-2">
                                 <div className="min-w-0">
                                     <p className="truncate text-[13px] leading-tight font-semibold text-blue-950 dark:text-blue-100">
-                                        1450 Floribunda Ave
+                                        3065 N Main St
                                     </p>
-                                    <p className="mt-0.5 truncate text-[11px] text-blue-700/75 dark:text-blue-300/75">Burlingame, CA</p>
+                                    <p className="mt-0.5 truncate text-[11px] text-blue-700/75 dark:text-blue-300/75">Walnut Creek, CA</p>
                                 </div>
                                 <p className="shrink-0 text-[13px] leading-tight font-semibold text-blue-950 tabular-nums dark:text-blue-100">
-                                    $2,475
+                                    $1,795
                                 </p>
                             </div>
                             <div className="mt-2 flex flex-col items-start gap-0.5 text-[11px] text-blue-900/85 dark:text-blue-200/90">
                                 {SUBJECT_GRADES.map((g) => (
-                                    <GradeRowWithTooltip key={g.label} item={g} subjectLabel="1450 Floribunda Ave" />
+                                    <GradeRowWithTooltip key={g.label} item={g} subjectLabel="3065 N Main St" />
                                 ))}
                             </div>
                             <p className="mt-2 truncate text-[11px] text-blue-800/85 tabular-nums dark:text-blue-200/85">
-                                1 bd · 1.0 ba · 720 sf · 0 mi
+                                1 bd · 1.0 ba · 658 sf · 0 mi
                             </p>
                         </div>
                     </li>
@@ -814,8 +831,8 @@ function RentCompsMockup() {
                                     ))}
                                 </div>
                                 <p className="mt-2 truncate text-[11px] text-gray-500 tabular-nums dark:text-gray-400">{pick.specs}</p>
-                                <p className="mt-1.5 text-[11px] leading-snug text-gray-600 dark:text-gray-300">
-                                    <span className="font-semibold text-gray-800 dark:text-gray-100">{pick.lead}</span>
+                                <p className="mt-1.5 text-[11px] leading-relaxed text-pretty text-gray-600 dark:text-gray-300">
+                                    <span className="font-semibold text-gray-900 dark:text-gray-100">{pick.lead}</span>
                                     {pick.why}
                                 </p>
                             </div>
