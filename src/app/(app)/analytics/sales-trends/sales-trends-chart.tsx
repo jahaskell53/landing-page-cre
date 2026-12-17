@@ -315,9 +315,9 @@ export function SalesTrendsChart({
 
             <p className="mt-3 text-xs text-gray-400 dark:text-gray-500">
                 {metric === "cap_rate" &&
-                    `${displayType === "Average" ? "Average" : displayType === "Candle" ? (isClosed ? "Min-max range with median" : "Median") : "Median"} cap rate from ${isClosed ? "Crexi closed sales comps" : "LoopNet for-sale listings"}. Period: ${period}${isClosed ? `, Sample: ${sampleComps}` : ""}.${unitFilter !== "All" && isClosed ? ` Units: ${unitFilter}.` : ""}`}
+                    `${displayType === "Average" ? "Average" : displayType === "Candle" ? (isClosed ? "Min-max range with median" : "Median") : "Median"} cap rate from ${isClosed ? "Crexi closed sales comps" : "active for-sale listings"}. Period: ${period}${isClosed ? `, Sample: ${sampleComps}` : ""}.${unitFilter !== "All" && isClosed ? ` Units: ${unitFilter}.` : ""}`}
                 {metric === "cost_per_unit" &&
-                    `${displayType === "Average" ? "Average" : displayType === "Candle" ? (isClosed ? "P25-P75 range with median" : "Median") : "Median"} ${isClosed ? "closed-sale price per door" : "asking price per door from LoopNet for-sale listings"}. Period: ${period}${isClosed ? `, Sample: ${sampleComps}` : ""}.${unitFilter !== "All" && isClosed ? ` Units: ${unitFilter}.` : ""}`}
+                    `${displayType === "Average" ? "Average" : displayType === "Candle" ? (isClosed ? "P25-P75 range with median" : "Median") : "Median"} ${isClosed ? "closed-sale price per door" : "asking price per door from active for-sale listings"}. Period: ${period}${isClosed ? `, Sample: ${sampleComps}` : ""}.${unitFilter !== "All" && isClosed ? ` Units: ${unitFilter}.` : ""}`}
             </p>
         </>
     );

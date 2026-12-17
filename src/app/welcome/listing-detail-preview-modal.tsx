@@ -114,7 +114,7 @@ export function ListingDetailPreviewModal({ listing, onClose }: { listing: Previ
                                             : "bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300",
                                     )}
                                 >
-                                    {isSales ? "LoopNet Sale" : "Zillow Rental"}
+                                    {isSales ? "For Sale" : "For Rent"}
                                 </span>
                                 {isSales && (listing.capRateInPlace || listing.capRate) && (
                                     <div className="rounded-lg bg-gray-100 px-3 py-1.5 dark:bg-gray-800">
