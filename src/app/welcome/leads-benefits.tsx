@@ -1,6 +1,26 @@
 "use client";
 
-import { ArrowUpRight, ChevronLeft, ChevronRight, DollarSign, ExternalLink, FileText, Home, MapPin, Users, X } from "lucide-react";
+import {
+    ArrowDownUp,
+    ArrowUpRight,
+    ChevronDown,
+    ChevronLeft,
+    ChevronRight,
+    DollarSign,
+    Download,
+    ExternalLink,
+    FileSpreadsheet,
+    FileText,
+    Home,
+    LayoutGrid,
+    Link2,
+    ListFilter,
+    MapPin,
+    Rows3,
+    Table2,
+    Users,
+    X,
+} from "lucide-react";
 import Image from "next/image";
 import { type KeyboardEvent, type MouseEvent, type PointerEvent, useEffect, useRef, useState } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -214,7 +234,7 @@ function BenefitsShowcase({
 
 function MockupFrame({ item }: { item: Benefit }) {
     return (
-        <BrowserWindow url={item.url} className="flex w-full flex-col">
+        <BrowserWindow url={item.url} className="flex max-h-full w-full flex-col">
             <div className="flex min-h-0 flex-1 flex-col bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100">
                 <item.Mockup />
             </div>
@@ -222,16 +242,7 @@ function MockupFrame({ item }: { item: Benefit }) {
     );
 }
 
-function PageHeader({ title, children }: { title: string; children?: React.ReactNode }) {
-    return (
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-gray-200 bg-white px-4 py-2.5 dark:border-gray-800 dark:bg-gray-900">
-            <p className="text-sm font-semibold">{title}</p>
-            <div className="flex items-center gap-2">{children}</div>
-        </div>
-    );
-}
-
-/* 1. Rent comps: matches app/src/lib/analytics/rent-comps-broker-export.ts document style */
+/* 1. Rent comps: matches app/src/app/(app)/analytics/rent-comps/ CompsResultsPanel + CompsResultsCards */
 
 type GradeRowItem = {
     label: string;
@@ -242,7 +253,9 @@ type GradeRowItem = {
 const COMP_CARDS: readonly {
     rank: number;
     address: string;
-    facts: string;
+    city: string;
+    rent: string;
+    specs: string;
     grades: readonly GradeRowItem[];
     lead: string;
     why: string;
@@ -251,7 +264,9 @@ const COMP_CARDS: readonly {
     {
         rank: 1,
         address: "1280 Oak Grove Ave",
-        facts: "$3,195/mo · 1 bd · 1.0 ba · 710 sqft · 0.2 mi",
+        city: "Burlingame, CA",
+        rent: "$3,195",
+        specs: "1 bd · 1.0 ba · 710 sf · 0.2 mi",
         grades: [
             {
                 label: "Condition",
@@ -265,13 +280,18 @@ const COMP_CARDS: readonly {
                     "Quartz counters and island, stainless appliances, marble-look shower tile, and recessed lighting on a standard multifamily layout. Rated Q3 (4/6).",
             },
             {
+                label: "Amenities",
+                value: "4 / 5 ★",
+                rationale: "In-unit washer/dryer, dishwasher, assigned covered parking, and landscaped courtyard. Rated A2 (4/5).",
+            },
+            {
                 label: "Location",
                 value: "1 / 18",
                 rationale: "Quiet residential Oak Grove block steps from Burlingame Ave shops, grocery, and Caltrain; top walkability in this comps pack.",
             },
         ],
-        lead: "1 bed / 1 bath, 710 sf vs. 720 sf,",
-        why: " steps off Burlingame Ave with open kitchen-living layout, quartz counters, and in-unit laundry. Lists at $3,195.",
+        lead: "710 sf off Burlingame Ave,",
+        why: " quartz counters and in-unit laundry.",
         photos: [
             "/mockups/rent-comps/el-camino-1.webp",
             "/mockups/rent-comps/el-camino-2.webp",
@@ -284,7 +304,9 @@ const COMP_CARDS: readonly {
     {
         rank: 2,
         address: "845 Bellevue Ave",
-        facts: "$3,275/mo · 1 bd · 1.0 ba · 760 sqft · 0.4 mi",
+        city: "Burlingame, CA",
+        rent: "$3,275",
+        specs: "1 bd · 1.0 ba · 760 sf · 0.4 mi",
         grades: [
             {
                 label: "Condition",
@@ -298,13 +320,18 @@ const COMP_CARDS: readonly {
                 rationale: "Upgraded finishes including quartz island, custom wood cabinets, stainless appliances, and marble-tiled double-vanity bath. Rated Q3 (4/6).",
             },
             {
+                label: "Amenities",
+                value: "4 / 5 ★",
+                rationale: "Central A/C, private balcony, in-unit washer/dryer, and covered garage parking. Rated A2 (4/5).",
+            },
+            {
                 label: "Location",
                 value: "3 / 18",
                 rationale: "Peaceful residential street across from Washington Park and two blocks off Burlingame Ave retail, with minimal through-traffic.",
             },
         ],
-        lead: "Remodeled 1 bed / 1 bath, 760 sf vs. 720 sf,",
-        why: " with central A/C, private balcony, and in-unit washer/dryer; adjusting -$125 for size and A/C puts it near $3,150.",
+        lead: "Remodeled 760 sf with A/C;",
+        why: " -$125 adj. puts it near $3,150.",
         photos: [
             "/mockups/rent-comps/oak-rwc-1.webp",
             "/mockups/rent-comps/oak-rwc-2.webp",
@@ -312,6 +339,123 @@ const COMP_CARDS: readonly {
             "/mockups/rent-comps/oak-rwc-4.webp",
             "/mockups/rent-comps/oak-rwc-5.webp",
             "/mockups/rent-comps/oak-rwc-6.webp",
+        ],
+    },
+    {
+        rank: 3,
+        address: "1120 Howard Ave",
+        city: "Burlingame, CA",
+        rent: "$3,095",
+        specs: "1 bd · 1.0 ba · 695 sf · 0.3 mi",
+        grades: [
+            {
+                label: "Condition",
+                value: "4 / 6 ★",
+                rationale: "Well-maintained interior with updated flooring and kitchen counters; light wear on bath fixtures. Rated C3 (4/6).",
+            },
+            {
+                label: "Quality",
+                value: "4 / 6 ★",
+                rationale: "Stone countertops, stainless appliances, and clean modern cabinetry on a classic Burlingame floor plan. Rated Q3 (4/6).",
+            },
+            {
+                label: "Amenities",
+                value: "3 / 5 ★",
+                rationale: "Shared laundry, dedicated covered parking, and private storage locker. Rated A3 (3/5).",
+            },
+            {
+                label: "Location",
+                value: "4 / 18",
+                rationale: "Walkable Howard Ave block near Burlingame Ave dining and Caltrain station.",
+            },
+        ],
+        lead: "695 sf with updated kitchen;",
+        why: " similar amenities, slightly smaller layout.",
+        photos: [
+            "/mockups/rent-comps/oak-rwc-4.webp",
+            "/mockups/rent-comps/el-camino-3.webp",
+            "/mockups/rent-comps/oak-rwc-2.webp",
+            "/mockups/rent-comps/el-camino-5.webp",
+            "/mockups/rent-comps/oak-rwc-5.webp",
+            "/mockups/rent-comps/el-camino-6.webp",
+        ],
+    },
+    {
+        rank: 4,
+        address: "1520 Ralston Ave",
+        city: "Burlingame, CA",
+        rent: "$3,150",
+        specs: "1 bd · 1.0 ba · 725 sf · 0.5 mi",
+        grades: [
+            {
+                label: "Condition",
+                value: "4 / 6 ★",
+                rationale: "Clean modern repaint and updated flooring throughout; kitchen cabinets slightly older. Rated C3 (4/6).",
+            },
+            {
+                label: "Quality",
+                value: "4 / 6 ★",
+                rationale: "Quartz counters, stainless appliances, and recessed lighting on a bright corner plan. Rated Q3 (4/6).",
+            },
+            {
+                label: "Amenities",
+                value: "3 / 5 ★",
+                rationale: "Shared laundry on-site, covered parking stall, and private storage closet. Rated A3 (3/5).",
+            },
+            {
+                label: "Location",
+                value: "5 / 18",
+                rationale: "Quiet Ralston block south of Floribunda with quick access to Caltrain and neighborhood parks.",
+            },
+        ],
+        lead: "725 sf, closest match on size",
+        why: " and amenities; sets a clean midpoint right at $3,150.",
+        photos: [
+            "/mockups/rent-comps/el-camino-2.webp",
+            "/mockups/rent-comps/oak-rwc-3.webp",
+            "/mockups/rent-comps/el-camino-4.webp",
+            "/mockups/rent-comps/oak-rwc-6.webp",
+            "/mockups/rent-comps/el-camino-1.webp",
+            "/mockups/rent-comps/oak-rwc-1.webp",
+        ],
+    },
+    {
+        rank: 5,
+        address: "930 Laguna Ave",
+        city: "Burlingame, CA",
+        rent: "$3,050",
+        specs: "1 bd · 1.0 ba · 680 sf · 0.4 mi",
+        grades: [
+            {
+                label: "Condition",
+                value: "4 / 6 ★",
+                rationale: "Well-kept remodeled interior with minor wear on kitchen hardware and bath vanity. Rated C3 (4/6).",
+            },
+            {
+                label: "Quality",
+                value: "3 / 6 ★",
+                rationale: "Solid mid-tier finishes with granite counters and tiled bath enclosure. Rated Q4 (3/6).",
+            },
+            {
+                label: "Amenities",
+                value: "3 / 5 ★",
+                rationale: "Shared laundry, off-street carport, and small patio area. Rated A3 (3/5).",
+            },
+            {
+                label: "Location",
+                value: "6 / 18",
+                rationale: "Residential Laguna Ave block near Broadway retail and freeway access.",
+            },
+        ],
+        lead: "680 sf with older Q4 finishes;",
+        why: " anchors the low end of the range at $3,050.",
+        photos: [
+            "/mockups/rent-comps/oak-rwc-2.webp",
+            "/mockups/rent-comps/el-camino-5.webp",
+            "/mockups/rent-comps/oak-rwc-5.webp",
+            "/mockups/rent-comps/el-camino-6.webp",
+            "/mockups/rent-comps/oak-rwc-1.webp",
+            "/mockups/rent-comps/el-camino-1.webp",
         ],
     },
 ];
@@ -337,6 +481,11 @@ const SUBJECT_GRADES: readonly GradeRowItem[] = [
         rationale: "Upgraded materials with quartz counters, stainless appliances, tile backsplash, and modern cabinetry on a standard floor plan. Rated Q3 (4/6).",
     },
     {
+        label: "Amenities",
+        value: "3 / 5 ★",
+        rationale: "Shared laundry, assigned carport parking, and updated kitchen appliances; no central A/C or private balcony. Rated A3 (3/5).",
+    },
+    {
         label: "Location",
         value: "2 / 18",
         rationale: "Tree-lined Floribunda Ave block two blocks south of Burlingame Ave dining and Caltrain, buffered from El Camino traffic.",
@@ -348,6 +497,12 @@ const ESTIMATE_OVERVIEW_LEAD = "Updated finishes and walkable Floribunda locatio
 const ESTIMATE_OVERVIEW_BODY =
     " support pricing near $3,150, with a small discount to top comps that include central A/C and private balconies.";
 
+const RENT_BREAKDOWN_ITEMS = [
+    { label: "Size & layout", detail: "720 sf vs. 735 sf avg", amount: "-$40", tone: "negative" as const },
+    { label: "Central A/C & balcony", detail: "absent on subject", amount: "-$65", tone: "negative" as const },
+    { label: "Floribunda location", detail: "#2 of 18 comps", amount: "+$20", tone: "positive" as const },
+] as const;
+
 function GradeRowWithTooltip({ item, subjectLabel }: { item: GradeRowItem; subjectLabel: string }) {
     const [open, setOpen] = useState(false);
     const pointerRef = useRef<{ type: string; wasOpen: boolean } | null>(null);
@@ -358,7 +513,7 @@ function GradeRowWithTooltip({ item, subjectLabel }: { item: GradeRowItem; subje
                 <button
                     type="button"
                     aria-label={`${item.label} ${item.value} for ${subjectLabel}`}
-                    className="inline-flex w-fit cursor-help items-center gap-2 rounded-sm text-left leading-tight transition-colors hover:text-gray-900 hover:underline hover:decoration-dotted hover:underline-offset-2 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none dark:hover:text-gray-100"
+                    className="inline-flex w-fit cursor-help items-center gap-1.5 rounded-sm text-left leading-4 transition-colors hover:text-gray-900 hover:underline hover:decoration-dotted hover:underline-offset-2 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none dark:hover:text-gray-100"
                     onPointerDown={(event: PointerEvent<HTMLButtonElement>) => {
                         pointerRef.current = { type: event.pointerType, wasOpen: open };
                     }}
@@ -371,8 +526,8 @@ function GradeRowWithTooltip({ item, subjectLabel }: { item: GradeRowItem; subje
                         else setOpen(!(pointer ? pointer.wasOpen : open));
                     }}
                 >
-                    <span className="w-[60px] shrink-0 text-gray-500 dark:text-gray-400">{item.label}</span>
-                    <span className="tabular-nums">{item.value}</span>
+                    <span className="w-[62px] shrink-0 text-gray-500 dark:text-gray-400">{item.label}</span>
+                    <span className="whitespace-nowrap tabular-nums">{item.value}</span>
                 </button>
             </TooltipTrigger>
             <TooltipContent
@@ -392,7 +547,15 @@ const GALLERY_NAV_BUTTON =
 const GALLERY_NAV_REVEAL =
     "opacity-0 pointer-events-none group-hover/gallery:pointer-events-auto group-hover/gallery:opacity-100 group-focus-within/gallery:pointer-events-auto group-focus-within/gallery:opacity-100 group-hover/card:pointer-events-auto group-hover/card:opacity-100 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100";
 
-function CompPhotoCarousel({ photos, label }: { photos: readonly string[]; label: string }) {
+function CompPhotoCarousel({
+    photos,
+    label,
+    badge,
+}: {
+    photos: readonly string[];
+    label: string;
+    badge?: React.ReactNode;
+}) {
     const [index, setIndex] = useState(0);
     const count = photos.length;
     const goPrev = () => setIndex((i) => (i === 0 ? count - 1 : i - 1));
@@ -418,7 +581,7 @@ function CompPhotoCarousel({ photos, label }: { photos: readonly string[]; label
 
     return (
         <div
-            className="group/gallery relative isolate h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-gray-100 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-gray-700"
+            className="group/gallery relative isolate h-28 w-full shrink-0 overflow-hidden bg-gray-100 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-gray-800"
             tabIndex={0}
             role="group"
             aria-label={`Photos of ${label}`}
@@ -427,89 +590,232 @@ function CompPhotoCarousel({ photos, label }: { photos: readonly string[]; label
             <Image
                 src={photos[index]}
                 alt=""
-                width={96}
-                height={64}
-                className="size-full object-cover outline outline-1 -outline-offset-1 outline-black/10 transition duration-150 group-hover/card:scale-105 dark:outline-white/10"
+                fill
+                sizes="(min-width: 640px) 300px, 100vw"
+                className="object-cover transition-transform duration-300 group-hover/card:scale-[1.03]"
             />
+            {badge ? <div className="pointer-events-none absolute top-2 left-2 z-10">{badge}</div> : null}
             <button
                 type="button"
                 aria-label={`Previous photo for ${label}`}
-                className={cn(GALLERY_NAV_BUTTON, GALLERY_NAV_REVEAL, "left-1")}
+                className={cn(GALLERY_NAV_BUTTON, GALLERY_NAV_REVEAL, "left-2 size-6")}
                 onPointerDown={(event) => event.stopPropagation()}
                 onClick={(event) => onArrow(event, goPrev)}
             >
-                <ChevronLeft className="size-3" />
+                <ChevronLeft className="size-3.5" />
             </button>
             <button
                 type="button"
                 aria-label={`Next photo for ${label}`}
-                className={cn(GALLERY_NAV_BUTTON, GALLERY_NAV_REVEAL, "right-1")}
+                className={cn(GALLERY_NAV_BUTTON, GALLERY_NAV_REVEAL, "right-2 size-6")}
                 onPointerDown={(event) => event.stopPropagation()}
                 onClick={(event) => onArrow(event, goNext)}
             >
-                <ChevronRight className="size-3" />
+                <ChevronRight className="size-3.5" />
             </button>
-            <div className="pointer-events-none absolute right-1 bottom-1 z-10 rounded-full bg-gray-950/60 px-1.5 py-px text-[9px] font-medium text-white tabular-nums backdrop-blur-md">
+            <div className="pointer-events-none absolute right-2 bottom-2 z-10 rounded-full bg-gray-950/65 px-2 py-0.5 text-[10px] font-medium text-white tabular-nums backdrop-blur-md">
                 {index + 1} / {count}
             </div>
         </div>
     );
 }
 
-function RentCompsMockup() {
+function ShortlistRankBadge({ rank }: { rank: number }) {
     return (
-        <>
-            <PageHeader title="Rent comps" />
-            <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-gray-50 p-3.5 text-gray-900 dark:bg-gray-900 dark:text-gray-100">
-                <div className={cn(PANEL, "group/card flex gap-3 px-3 py-2")}>
-                    <CompPhotoCarousel photos={SUBJECT_PHOTOS} label="1450 Floribunda Ave" />
-                    <div className="min-w-0 flex-1">
-                        <div className="flex items-start justify-between gap-3">
-                            <div className="min-w-0">
-                                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-                                    <p className="text-sm leading-tight font-semibold tracking-tight text-gray-900 dark:text-gray-100">1450 Floribunda Ave</p>
-                                    <span className="shrink-0 rounded bg-blue-50 px-1.5 py-px text-[9px] font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
-                                        Subject
-                                    </span>
-                                </div>
-                                <p className="mt-0.5 text-[10px] text-gray-600 dark:text-gray-300">1 bd · 1.0 ba · 720 sqft · 24 units</p>
+        <span className="inline-flex shrink-0 items-center gap-2">
+            <span className="inline-flex h-5.5 min-w-5.5 items-center justify-center rounded-[4px] bg-gray-900 px-1 text-[11px] font-bold text-white tabular-nums dark:bg-gray-100 dark:text-gray-900">
+                #{rank}
+            </span>
+            <span aria-hidden="true" className="h-5 w-px shrink-0 bg-gray-200 dark:bg-gray-600" />
+        </span>
+    );
+}
+
+function RentCompsMockup() {
+    const [exportOpen, setExportOpen] = useState(false);
+
+    return (
+        <div className="h-[34.75rem] overflow-y-auto overscroll-contain bg-gray-50 p-3 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+            <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xs dark:border-gray-800 dark:bg-[#14181e]">
+                {/* CompsResultsPanel header */}
+                <div className="flex items-center justify-between gap-2 border-b border-gray-100 px-4 py-2.5 dark:border-white/10">
+                    <h3 className="text-sm font-semibold tracking-tight text-gray-900 dark:text-gray-50">18 comps found</h3>
+                    <div className="relative flex items-center gap-1.5">
+                        <button
+                            type="button"
+                            aria-expanded={exportOpen}
+                            onClick={() => setExportOpen((v) => !v)}
+                            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-700 transition-colors hover:bg-gray-50 dark:border-white/15 dark:bg-white/5 dark:text-gray-200 dark:hover:bg-white/10"
+                        >
+                            <Download className="size-3.5" aria-hidden="true" />
+                            Export
+                            <ChevronDown className="size-3.5 opacity-70" aria-hidden="true" />
+                        </button>
+                        {exportOpen ? (
+                            <div
+                                role="menu"
+                                className="absolute top-full right-0 z-30 mt-1 w-44 rounded-lg border border-gray-200 bg-white p-1 shadow-lg dark:border-gray-700 dark:bg-gray-900"
+                            >
+                                {[
+                                    { label: "Comps PDF", icon: FileText },
+                                    { label: "Excel (.xlsx)", icon: FileSpreadsheet },
+                                    { label: "Copy share link", icon: Link2 },
+                                ].map(({ label, icon: Icon }) => (
+                                    <button
+                                        key={label}
+                                        type="button"
+                                        role="menuitem"
+                                        onClick={() => setExportOpen(false)}
+                                        className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs font-medium text-gray-700 transition-colors hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/10"
+                                    >
+                                        <Icon className="size-3.5 text-gray-500 dark:text-gray-400" aria-hidden="true" />
+                                        {label}
+                                    </button>
+                                ))}
                             </div>
-                            <div className="shrink-0 text-right tabular-nums">
-                                <p className="text-[9px] font-semibold tracking-wide text-gray-500 uppercase dark:text-gray-400">In-place avg</p>
-                                <p className="text-xs font-semibold text-gray-900 dark:text-gray-100">$2,475/mo</p>
-                            </div>
-                        </div>
-                        <div className="mt-1 flex flex-col items-start gap-0.5 text-[10px] text-gray-600 dark:text-gray-300">
-                            {SUBJECT_GRADES.map((g) => (
-                                <GradeRowWithTooltip key={g.label} item={g} subjectLabel="1450 Floribunda Ave" />
-                            ))}
-                        </div>
+                        ) : null}
                     </div>
                 </div>
 
-                <p className="mt-2.5 text-xs font-semibold text-gray-900 dark:text-gray-100">Top 5 comps</p>
-                <p className="mt-1 text-base font-bold tracking-tight text-emerald-600 tabular-nums dark:text-emerald-400">{ESTIMATE_RANGE}</p>
-                <p className="mt-0.5 mb-1.5 text-[10.5px] leading-snug text-gray-700 dark:text-gray-200">
-                    <span className="font-semibold text-gray-900 dark:text-gray-100">{ESTIMATE_OVERVIEW_LEAD}</span>
-                    {ESTIMATE_OVERVIEW_BODY}
-                </p>
+                {/* CompShortlistNarrationCard (embedded) */}
+                <div className="space-y-1.5 border-b border-gray-100 px-4 py-2.5 dark:border-white/10">
+                    <p className="text-xl leading-tight font-bold tracking-tight text-emerald-600 tabular-nums dark:text-emerald-400">
+                        {ESTIMATE_RANGE}
+                    </p>
+                    <details className="group border-y border-gray-100 py-1.5 dark:border-white/10">
+                        <summary className="flex cursor-pointer list-none items-center gap-1.5 text-xs font-medium text-gray-600 select-none hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100 [&::-webkit-details-marker]:hidden">
+                            <ChevronRight className="size-3.5 transition-transform group-open:rotate-90" aria-hidden="true" />
+                            <span>Rent breakdown</span>
+                        </summary>
+                        <dl className="mt-2 space-y-1 text-xs">
+                            <div className="flex items-baseline justify-between gap-2">
+                                <dt className="truncate text-gray-600 dark:text-gray-300">
+                                    <span className="font-medium text-gray-900 dark:text-gray-100">Base rent</span>
+                                    <span className="ml-1.5 text-gray-500 dark:text-gray-400">Top 5 avg (1 bd / 1 ba)</span>
+                                </dt>
+                                <dd className="shrink-0 font-medium text-gray-900 tabular-nums dark:text-gray-100">$3,235</dd>
+                            </div>
+                            {RENT_BREAKDOWN_ITEMS.map((row) => (
+                                <div key={row.label} className="flex items-baseline justify-between gap-2">
+                                    <dt className="truncate text-gray-600 dark:text-gray-300">
+                                        <span className="font-medium text-gray-800 dark:text-gray-200">{row.label}</span>
+                                        <span className="ml-1.5 text-gray-500 dark:text-gray-400">{row.detail}</span>
+                                    </dt>
+                                    <dd
+                                        className={cn(
+                                            "shrink-0 font-medium tabular-nums",
+                                            row.tone === "positive"
+                                                ? "text-emerald-700 dark:text-emerald-400"
+                                                : "text-amber-700 dark:text-amber-400",
+                                        )}
+                                    >
+                                        {row.amount}
+                                    </dd>
+                                </div>
+                            ))}
+                        </dl>
+                    </details>
+                    <p className="text-xs leading-snug text-gray-600 dark:text-gray-300">
+                        <span className="font-semibold text-gray-900 dark:text-gray-100">{ESTIMATE_OVERVIEW_LEAD}</span>
+                        {ESTIMATE_OVERVIEW_BODY}
+                    </p>
+                </div>
 
-                <ul className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-hidden">
-                    {COMP_CARDS.map((pick) => (
-                        <li key={pick.rank} className={cn(PANEL, "group/card flex gap-3 px-3 py-1.5")}>
-                            <CompPhotoCarousel photos={pick.photos} label={pick.address} />
-                            <div className="min-w-0 flex-1">
-                                <p className="text-xs leading-tight font-semibold text-gray-900 dark:text-gray-100">
-                                    {pick.rank}. {pick.address}
+                {/* CompsViewToolbar */}
+                <div className="flex flex-wrap items-center gap-2 border-b border-gray-100 px-4 py-2 dark:border-white/10">
+                    <div className="inline-flex items-center rounded-lg bg-gray-100 p-0.5 text-[11px] font-medium dark:bg-white/5">
+                        <span className="inline-flex items-center gap-1 rounded-md bg-white px-2.5 py-0.5 text-gray-900 shadow-2xs dark:bg-gray-800 dark:text-gray-50">
+                            <LayoutGrid className="size-3" aria-hidden="true" />
+                            Cards
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 text-gray-500 dark:text-gray-400">
+                            <Rows3 className="size-3" aria-hidden="true" />
+                            Feed
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 text-gray-500 dark:text-gray-400">
+                            <Table2 className="size-3" aria-hidden="true" />
+                            Table
+                        </span>
+                    </div>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-gray-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-gray-600 dark:border-white/15 dark:bg-white/5 dark:text-gray-300">
+                        <ListFilter className="size-3" aria-hidden="true" />
+                        Filter
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-gray-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-gray-600 dark:border-white/15 dark:bg-white/5 dark:text-gray-300">
+                        <ArrowDownUp className="size-3" aria-hidden="true" />
+                        Sort
+                    </span>
+                    <span className="inline-flex items-center rounded-full border border-blue-300 bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 dark:border-blue-400/40 dark:bg-blue-500/15 dark:text-blue-300">
+                        Top 5
+                    </span>
+                </div>
+
+                {/* CompsResultsCards (2-column grid; Row 1 fits cleanly at rest, scroll inside window for #2–#5) */}
+                <ul className="grid grid-cols-1 gap-4 p-3 sm:grid-cols-2">
+                    {/* Subject card */}
+                    <li className="group/card flex min-w-0 flex-col overflow-hidden rounded-xl border border-blue-200/80 bg-blue-50/60 shadow-2xs dark:border-blue-500/30 dark:bg-blue-500/10">
+                        <CompPhotoCarousel
+                            photos={SUBJECT_PHOTOS}
+                            label="1450 Floribunda Ave"
+                            badge={
+                                <span className="rounded-full bg-blue-600/95 px-2 py-0.5 text-[10px] font-semibold text-white shadow-xs backdrop-blur-sm">
+                                    Subject
+                                </span>
+                            }
+                        />
+                        <div className="flex min-w-0 flex-1 flex-col p-3">
+                            <div className="flex items-start justify-between gap-2">
+                                <div className="min-w-0">
+                                    <p className="truncate text-[13px] leading-tight font-semibold text-blue-950 dark:text-blue-100">
+                                        1450 Floribunda Ave
+                                    </p>
+                                    <p className="mt-0.5 truncate text-[11px] text-blue-700/75 dark:text-blue-300/75">Burlingame, CA</p>
+                                </div>
+                                <p className="shrink-0 text-[13px] leading-tight font-semibold text-blue-950 tabular-nums dark:text-blue-100">
+                                    $2,475
                                 </p>
-                                <p className="mt-0.5 text-[10px] text-gray-500 tabular-nums dark:text-gray-400">{pick.facts}</p>
-                                <div className="mt-1 flex flex-col items-start gap-0.5 text-[10px] text-gray-600 dark:text-gray-300">
+                            </div>
+                            <div className="mt-2 flex flex-col items-start gap-0.5 text-[11px] text-blue-900/85 dark:text-blue-200/90">
+                                {SUBJECT_GRADES.map((g) => (
+                                    <GradeRowWithTooltip key={g.label} item={g} subjectLabel="1450 Floribunda Ave" />
+                                ))}
+                            </div>
+                            <p className="mt-2 truncate text-[11px] text-blue-800/85 tabular-nums dark:text-blue-200/85">
+                                1 bd · 1.0 ba · 720 sf · 0 mi
+                            </p>
+                        </div>
+                    </li>
+
+                    {/* Top 5 shortlist comp cards (#1–#5) */}
+                    {COMP_CARDS.map((pick) => (
+                        <li
+                            key={pick.rank}
+                            className="group/card flex min-w-0 flex-col overflow-hidden rounded-xl border border-gray-200/90 bg-white shadow-2xs transition-colors hover:bg-gray-50/60 dark:border-gray-700/80 dark:bg-gray-900/60 dark:hover:bg-white/[0.04]"
+                        >
+                            <CompPhotoCarousel photos={pick.photos} label={pick.address} />
+                            <div className="flex min-w-0 flex-1 flex-col p-3">
+                                <div className="flex items-start justify-between gap-2">
+                                    <div className="min-w-0">
+                                        <div className="flex items-center gap-2">
+                                            <ShortlistRankBadge rank={pick.rank} />
+                                            <p className="min-w-0 truncate text-[13px] leading-tight font-semibold text-gray-900 dark:text-gray-50">
+                                                {pick.address}
+                                            </p>
+                                        </div>
+                                        <p className="mt-0.5 truncate text-[11px] text-gray-500 dark:text-gray-400">{pick.city}</p>
+                                    </div>
+                                    <p className="shrink-0 text-[13px] leading-tight font-semibold text-gray-900 tabular-nums dark:text-gray-50">
+                                        {pick.rent}
+                                    </p>
+                                </div>
+                                <div className="mt-2 flex flex-col items-start gap-0.5 text-[11px] text-gray-600 dark:text-gray-300">
                                     {pick.grades.map((g) => (
                                         <GradeRowWithTooltip key={g.label} item={g} subjectLabel={pick.address} />
                                     ))}
                                 </div>
-                                <p className="mt-1 text-[10.5px] leading-snug text-gray-700 dark:text-gray-200">
-                                    <span className="font-semibold text-gray-900 dark:text-gray-100">{pick.lead}</span>
+                                <p className="mt-2 truncate text-[11px] text-gray-500 tabular-nums dark:text-gray-400">{pick.specs}</p>
+                                <p className="mt-1.5 text-[11px] leading-snug text-gray-600 dark:text-gray-300">
+                                    <span className="font-semibold text-gray-800 dark:text-gray-100">{pick.lead}</span>
                                     {pick.why}
                                 </p>
                             </div>
@@ -517,7 +823,7 @@ function RentCompsMockup() {
                     ))}
                 </ul>
             </div>
-        </>
+        </div>
     );
 }
 
