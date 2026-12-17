@@ -15,15 +15,8 @@ interface PropertyPopupContentProps {
     isReit?: boolean;
     unitMix?: UnitMixRow[];
     href?: string;
-    /** When set, clicking the popup opens the detail modal; cmd/ctrl-click still follows href when present. */
     onOpen?: () => void;
 }
-
-const VIEW_DETAILS_FOOTER = (
-    <div className="border-t border-gray-100 px-3 py-2 text-xs font-medium text-blue-600 group-hover:underline dark:border-gray-800 dark:text-blue-400">
-        View details →
-    </div>
-);
 
 export function PropertyPopupContent({
     name,
@@ -38,10 +31,11 @@ export function PropertyPopupContent({
     href,
     onOpen,
 }: PropertyPopupContentProps) {
-    const cardBody = (
+    const content = (
         <>
             {thumbnailUrl && (
                 <div className="h-24 w-full overflow-hidden border-b border-gray-100 bg-gray-100 dark:border-gray-800 dark:bg-gray-800">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={thumbnailUrl} alt={name} width={240} height={96} loading="lazy" className="h-full w-full object-cover" />
                 </div>
             )}
@@ -117,8 +111,10 @@ export function PropertyPopupContent({
                 }}
                 className="group block w-[240px] cursor-pointer overflow-hidden rounded-lg border border-gray-200 bg-white p-0 shadow-lg transition-colors hover:border-blue-400 dark:border-gray-800 dark:bg-gray-900"
             >
-                {cardBody}
-                {VIEW_DETAILS_FOOTER}
+                {content}
+                <div className="border-t border-gray-100 px-3 py-2 text-xs font-medium text-blue-600 group-hover:underline dark:border-gray-800 dark:text-blue-400">
+                    View details →
+                </div>
             </a>
         );
     }
@@ -130,15 +126,17 @@ export function PropertyPopupContent({
                 onClick={onOpen}
                 className="group block w-[240px] cursor-pointer overflow-hidden rounded-lg border border-gray-200 bg-white p-0 text-left shadow-lg transition-colors hover:border-blue-400 dark:border-gray-800 dark:bg-gray-900"
             >
-                {cardBody}
-                {VIEW_DETAILS_FOOTER}
+                {content}
+                <div className="border-t border-gray-100 px-3 py-2 text-xs font-medium text-blue-600 group-hover:underline dark:border-gray-800 dark:text-blue-400">
+                    View details →
+                </div>
             </button>
         );
     }
 
     return (
         <div className="w-[240px] overflow-hidden rounded-lg border border-gray-200 bg-white p-0 shadow-lg dark:border-gray-800 dark:bg-gray-900">
-            {cardBody}
+            {content}
         </div>
     );
 }
