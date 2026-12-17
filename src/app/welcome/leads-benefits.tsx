@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, FileText } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, DollarSign, ExternalLink, FileText, Home, MapPin, Users, X } from "lucide-react";
 import Image from "next/image";
 import { type KeyboardEvent, type MouseEvent, type PointerEvent, useEffect, useRef, useState } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -27,6 +27,7 @@ type Benefit = {
 const SHOWCASE_MOCKUPS: Record<ShowcaseMockupId, React.ComponentType> = {
     "rent-comps": RentCompsMockup,
     "market-trends": MarketUpdateMockup,
+    "sales-listing": SalesListingModalMockup,
     "broker-alerts": BrokerListingAlertsMockup,
     "investor-alerts": InvestorDealAlertsMockup,
 };
@@ -47,11 +48,11 @@ const LEADS_BENEFITS: readonly Benefit[] = [
         Mockup: MarketUpdateMockup,
     },
     {
-        feature: "Listing alerts",
-        title: "Find buildings and buyers for your clients",
-        body: "Agents monitor your submarkets for new listings that fit a price range, unit count, or vintage, then name the buyers most likely to want them based on what they have bought before.",
-        url: "app.openmidmarket.com/alerts",
-        Mockup: BrokerListingAlertsMockup,
+        feature: "Sales listings",
+        title: "Size up any active listing in one view",
+        body: "Open any Bay Area multifamily listing to see asking price, price per door, cap rate, NOI, broker contacts, and the Offering Memorandum, then check rent upside in one click.",
+        url: "app.openmidmarket.com/analytics/listings?listing=441-s-5th-st",
+        Mockup: SalesListingModalMockup,
     },
 ];
 
@@ -526,7 +527,167 @@ function MarketUpdateMockup() {
     return <ShowcaseRentTrendsCard preset="sf-neighborhoods" />;
 }
 
-/* 3. Listing & deal alerts: sleek quiet-deal-brief layout (Figma 116:3447 for investors, 117:2 for brokers) */
+/* 3a. Sales listing detail modal: mirrors PropertyDetailModal + CrexiActiveListingDetail */
+
+const SALES_MODAL_OVERVIEW = [
+    { label: "Asking Price", value: "$4,150,000" },
+    { label: "Units", value: "12" },
+    { label: "Price / Door", value: "$346K" },
+    { label: "Square Footage", value: "9,420 sq ft" },
+    { label: "Year Built", value: "1957" },
+] as const;
+
+const SALES_MODAL_FINANCIALS = [
+    { label: "Cap Rate", value: "5.40%" },
+    { label: "Pro-Forma Cap Rate", value: "6.65%" },
+    { label: "NOI", value: "$224,100" },
+    { label: "Occupancy", value: "91.7%" },
+    { label: "Price / Sq Ft", value: "$441" },
+] as const;
+
+function SalesListingModalMockup() {
+    return (
+        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-gray-100 p-3 sm:p-4 dark:bg-gray-950">
+            {/* Subtle dimmed listings-page backdrop so the foreground reads as a modal */}
+            <div aria-hidden className="pointer-events-none absolute inset-0 flex flex-col opacity-40">
+                <div className="flex items-center justify-between border-b border-gray-200 bg-white px-4 py-2.5 dark:border-gray-800 dark:bg-gray-900">
+                    <span className="text-xs font-semibold text-gray-500">Sales Listings</span>
+                    <div className="flex gap-1.5">
+                        <span className="h-5 w-16 rounded-md bg-gray-200 dark:bg-gray-800" />
+                        <span className="h-5 w-14 rounded-md bg-gray-200 dark:bg-gray-800" />
+                    </div>
+                </div>
+                <div className="grid flex-1 grid-cols-12 gap-3 p-3">
+                    <div className="col-span-5 space-y-2">
+                        <div className="h-16 rounded-lg bg-white dark:bg-gray-900" />
+                        <div className="h-16 rounded-lg bg-white dark:bg-gray-900" />
+                        <div className="h-16 rounded-lg bg-white dark:bg-gray-900" />
+                    </div>
+                    <div className="col-span-7 rounded-lg bg-gray-200/80 dark:bg-gray-800/80" />
+                </div>
+            </div>
+            <div aria-hidden className="pointer-events-none absolute inset-0 bg-gray-950/35 backdrop-blur-[1.5px]" />
+
+            {/* Modal dialog */}
+            <div className="relative z-10 flex w-full max-w-[34rem] flex-col overflow-hidden rounded-2xl border border-gray-200/90 bg-gray-50 text-gray-900 shadow-2xl dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100">
+                {/* Sticky modal header */}
+                <div className="relative border-b border-gray-200/80 bg-white/95 px-4 py-3 pr-10 backdrop-blur-sm dark:border-gray-800 dark:bg-gray-900/95">
+                    <span
+                        aria-hidden
+                        className="absolute top-2.5 right-2.5 flex size-6 items-center justify-center rounded-md text-gray-400 dark:text-gray-500"
+                    >
+                        <X className="size-3.5" />
+                    </span>
+
+                    <div className="mb-1 flex items-center gap-1 text-[10px] font-medium text-gray-500 dark:text-gray-400">
+                        <ExternalLink className="size-2.5" />
+                        Open full page
+                    </div>
+
+                    <p className="text-sm font-semibold tracking-tight text-gray-900 sm:text-[15px] dark:text-gray-50">441 S. 5th Street</p>
+                    <p className="mt-0.5 flex items-center gap-1 text-[11px] text-gray-500 dark:text-gray-400">
+                        <MapPin className="size-3 shrink-0" />
+                        San Jose, CA · Downtown San Jose
+                    </p>
+
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-medium text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300">
+                            For Sale
+                        </span>
+                        <div className="rounded-md bg-gray-100 px-2 py-0.5 tabular-nums dark:bg-gray-800">
+                            <span className="text-[11px] font-bold text-gray-900 dark:text-gray-100">5.40%</span>
+                            <span className="ml-1 text-[10px] text-gray-500 dark:text-gray-400">Cap Rate</span>
+                        </div>
+                        <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-blue-700 dark:text-blue-400">
+                            Check rent upside
+                            <ArrowUpRight className="size-3" />
+                        </span>
+                    </div>
+                </div>
+
+                {/* Modal body */}
+                <div className="flex flex-col gap-2.5 p-3">
+                    {/* Hero photo */}
+                    <div className="relative h-28 w-full overflow-hidden rounded-xl bg-gray-200 shadow-xs sm:h-32 dark:bg-gray-800">
+                        <Image
+                            src="/mockups/veridian.jpg"
+                            alt="441 S. 5th Street multifamily building"
+                            fill
+                            sizes="(min-width: 640px) 520px, 100vw"
+                            className="object-cover"
+                        />
+                        <div className="pointer-events-none absolute right-2 bottom-2 rounded-full bg-gray-950/65 px-2 py-0.5 text-[9px] font-medium text-white tabular-nums backdrop-blur-sm">
+                            1 / 12
+                        </div>
+                    </div>
+
+                    {/* Overview + Financials 2-column grid */}
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                        <section className={cn(PANEL, "p-3")}>
+                            <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-gray-900 dark:text-gray-100">
+                                <Home className="size-3 text-gray-500 dark:text-gray-400" />
+                                Overview
+                            </p>
+                            <dl className="space-y-1.5 text-[11px] tabular-nums">
+                                {SALES_MODAL_OVERVIEW.map((row) => (
+                                    <div key={row.label} className="flex justify-between gap-2">
+                                        <dt className="text-gray-500 dark:text-gray-400">{row.label}</dt>
+                                        <dd className="font-medium text-gray-900 dark:text-gray-100">{row.value}</dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </section>
+
+                        <section className={cn(PANEL, "p-3")}>
+                            <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-gray-900 dark:text-gray-100">
+                                <DollarSign className="size-3 text-gray-500 dark:text-gray-400" />
+                                Financials &amp; Details
+                            </p>
+                            <dl className="space-y-1.5 text-[11px] tabular-nums">
+                                {SALES_MODAL_FINANCIALS.map((row) => (
+                                    <div key={row.label} className="flex justify-between gap-2">
+                                        <dt className="text-gray-500 dark:text-gray-400">{row.label}</dt>
+                                        <dd className="font-medium text-gray-900 dark:text-gray-100">{row.value}</dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </section>
+                    </div>
+
+                    {/* Brokers + Offering Memorandum compact row */}
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                        <section className={cn(PANEL, "flex items-center justify-between gap-2 px-3 py-2")}>
+                            <div className="min-w-0">
+                                <p className="flex items-center gap-1.5 text-[10px] font-semibold text-gray-500 dark:text-gray-400">
+                                    <Users className="size-3" />
+                                    Listing Brokers
+                                </p>
+                                <p className="mt-0.5 truncate text-[11px] font-medium text-gray-900 dark:text-gray-100">
+                                    Marcus Chen · Bayline Realty
+                                </p>
+                            </div>
+                        </section>
+
+                        <section className={cn(PANEL, "flex items-center justify-between gap-2 px-3 py-2")}>
+                            <div className="min-w-0">
+                                <p className="flex items-center gap-1.5 text-[10px] font-semibold text-gray-500 dark:text-gray-400">
+                                    <FileText className="size-3" />
+                                    Offering Memorandum
+                                </p>
+                                <p className="mt-0.5 truncate text-[11px] font-medium text-gray-900 dark:text-gray-100">19 pages · PDF attached</p>
+                            </div>
+                            <span className="shrink-0 rounded-md border border-gray-200 bg-gray-50 px-2 py-0.5 text-[10px] font-medium text-gray-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300">
+                                View OM
+                            </span>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+/* 3b. Listing & deal alerts: sleek quiet-deal-brief layout (Figma 116:3447 for investors, 117:2 for brokers) */
 
 const WATCH = ["San Jose", "$3M-$6M", "10-25 units", "Built 1950-1980"] as const;
 

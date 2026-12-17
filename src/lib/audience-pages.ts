@@ -14,7 +14,7 @@ export const AUDIENCE_SLUGS = [
 
 export type AudienceSlug = (typeof AUDIENCE_SLUGS)[number];
 
-export type ShowcaseMockupId = "rent-comps" | "market-trends" | "broker-alerts" | "investor-alerts";
+export type ShowcaseMockupId = "rent-comps" | "market-trends" | "sales-listing" | "broker-alerts" | "investor-alerts";
 
 export type ShowcaseStep = {
     feature: string;
@@ -94,11 +94,11 @@ export const AUDIENCE_PAGES: Record<AudienceSlug, AudiencePageConfig> = {
                     mockup: "market-trends",
                 },
                 {
-                    feature: "Listing alerts",
-                    title: "Match new listings with the buyers most likely to transact",
-                    body: "Agents monitor your Bay Area submarkets for new 5–100 unit listings by price, unit count, or vintage, then name the local buyers most likely to want them based on past purchases.",
-                    url: "app.openmidmarket.com/alerts",
-                    mockup: "broker-alerts",
+                    feature: "Sales listings",
+                    title: "Size up any active listing in one view",
+                    body: "Open any Bay Area multifamily listing to see asking price, price per door, cap rate, NOI, broker contacts, and the Offering Memorandum, then check rent upside in one click.",
+                    url: "app.openmidmarket.com/analytics/listings?listing=441-s-5th-st",
+                    mockup: "sales-listing",
                 },
             ],
         },
