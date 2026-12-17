@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { HERO_PAGE_TITLES, type HeroVariant } from "@/lib/hero-copy";
 import { buildPageMetadata, DEFAULT_LANDING_DESCRIPTION } from "@/lib/seo";
 import { AudienceCards } from "./audience-cards";
-import { BrokerOrLeadsOnly, HeroCopy, HeroVariantProvider, HideOnBovHero, HideOnLeadsHero, InvestorOnly, LeadsOnly } from "./hero-copy";
+import { BrokerOrLeadsOnly, HeroCopy, HeroVariantProvider, HideOnBovHero, HideOnLeadsHero, InvestorOnly, LeadsOnly, ShowOnBovHero } from "./hero-copy";
 import { HeroRentChart } from "./hero-rent-chart";
 import { HeroRentUpsideCard } from "./hero-rent-upside-card";
 import { InvestorBenefits, LeadsBenefits } from "./leads-benefits";
@@ -231,6 +231,10 @@ export function LandingHome({
                     </section>
 
                     <QuickStatsSection />
+
+                    <ShowOnBovHero>
+                        <MarketDataStrip className={SECTION_WHITE} />
+                    </ShowOnBovHero>
 
                     <HideOnBovHero>
                         <section id="audiences" className={SECTION_WHITE}>

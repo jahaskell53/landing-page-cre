@@ -104,6 +104,13 @@ export function HideOnBovHero({ children }: { children: ReactNode }) {
     return children;
 }
 
+/** Show only when the active hero variant is `bov`, `leads`, or `investor`. */
+export function ShowOnBovHero({ children }: { children: ReactNode }) {
+    const variant = useHeroVariant();
+    if (!hidesHomepageSections(variant)) return null;
+    return children;
+}
+
 export function HideOnLeadsHero({ children, as: Comp }: { children: ReactNode; as?: "div" | "span" }) {
     const variant = useHeroVariant();
     if (variant === "leads") return null;

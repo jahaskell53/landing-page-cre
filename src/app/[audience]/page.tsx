@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { AUDIENCE_SLUGS, getAudiencePage } from "@/lib/audience-pages";
 import { audiencePageJsonLd, buildPageMetadata } from "@/lib/seo";
 import { AudienceLanding } from "../welcome/audience-landing";
+import { LandingHome } from "../welcome/landing-home";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -27,11 +28,12 @@ export default async function AudienceLandingPage({ params }: { params: Promise<
     const page = getAudiencePage(audience);
     if (!page) notFound();
 
-    const jsonLd = audiencePageJsonLd(page);
+    const isBrokersVariant = page.slug === "brokers";
+    const jsonLd = audiencePageJsonLd(page, { includeFaq: !isBrokersVariant });
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            <AudienceLanding page={page} />
+            {isBrokersVariant ? <LandingHome initialVariant="bov" hasUrlOverride /> : <AudienceLanding page={page} />}
         </>
     );
 }
