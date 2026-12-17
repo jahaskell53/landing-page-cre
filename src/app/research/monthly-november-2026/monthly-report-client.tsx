@@ -28,6 +28,7 @@ import { RESEARCH_HUB_PATH } from "@/lib/research/bay-area-report";
 import {
   BALLOT_ITEMS,
   BRIEF_SHIFTS,
+  CONCESSIONS_SERIES,
   COUNTIES,
   ECONOMY_SIGNALS,
   EMPLOYMENT_MONTHS,
@@ -55,7 +56,7 @@ import {
 const subscribeNoop = () => () => {};
 
 type RentScale = "abs" | "rel";
-type SupplyMode = "inv" | "cuts";
+type SupplyMode = "inv" | "cuts" | "conc";
 type EmploymentScale = "pct" | "abs";
 type PolicyTab = "ballot" | "zoning";
 
@@ -1112,7 +1113,9 @@ export function MonthlyReportClient() {
     values:
       supplyMode === "inv"
         ? INVENTORY_SERIES[bed][c.key]
-        : RENT_CUTS_SERIES[c.key],
+        : supplyMode === "cuts"
+          ? RENT_CUTS_SERIES[c.key]
+          : CONCESSIONS_SERIES[bed][c.key],
   }));
 
   const isJobCountView = empScale === "abs";
@@ -1297,7 +1300,7 @@ export function MonthlyReportClient() {
             <ExpandableTakeaways items={RENT_TREND_TAKEAWAYS} />
           </div>
 
-          {/* Visual 2: Supply / Cuts */}
+          {/* Visual 2: Supply / Cuts / Concessions */}
           <div
             id="supply"
             className="scroll-mt-20 space-y-6 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900/50"
@@ -1306,7 +1309,9 @@ export function MonthlyReportClient() {
               <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                 {supplyMode === "inv"
                   ? "County Weekly Inventory"
-                  : "County Price Cuts"}
+                  : supplyMode === "cuts"
+                    ? "County Price Cuts"
+                    : "Listings Offering Concessions"}
               </h3>
               <div className="flex flex-wrap gap-2">
                 <SegmentedSwitch
@@ -1316,6 +1321,7 @@ export function MonthlyReportClient() {
                   options={[
                     { value: "inv", label: "Available Units" },
                     { value: "cuts", label: "Price Cuts" },
+                    { value: "conc", label: "Concessions" },
                   ]}
                 />
               </div>
@@ -1324,8 +1330,16 @@ export function MonthlyReportClient() {
               series={supplySeries}
               height={225}
               yMinOverride={0}
-              yMaxOverride={supplyMode === "cuts" ? 50 : undefined}
-              step={supplyMode === "inv" ? 500 : 10}
+              yMaxOverride={
+                supplyMode === "cuts"
+                  ? 50
+                  : supplyMode === "conc"
+                    ? 10
+                    : undefined
+              }
+              step={
+                supplyMode === "inv" ? 500 : supplyMode === "cuts" ? 10 : 2
+              }
               showDelta={supplyMode === "inv"}
               formatY={(v) =>
                 supplyMode === "inv"
@@ -1342,13 +1356,15 @@ export function MonthlyReportClient() {
                   ? `${Math.round(v).toLocaleString()}/wk`
                   : `${v.toFixed(1)}%`
               }
-              animationKey={`${supplyMode}-${supplyMode === "inv" ? bed : "all"}`}
+              animationKey={`${supplyMode}-${supplyMode === "cuts" ? "all" : bed}`}
               ariaLabel="County rental supply and pricing stress"
             />
             <p className="text-xs text-gray-500 dark:text-gray-400">
               {supplyMode === "inv"
                 ? "All apartment listings (REIT & non-REIT) · Mar–Nov ’26 (complete weekly snapshots)."
-                : "Share of all apartment listings (REIT & non-REIT) active 7+ days that cut asking rent by ≥2% during the month (excludes <2% algorithmic tweaks; Aug & Oct reflect non-REIT listings active 7+ days)."}
+                : supplyMode === "conc"
+                  ? "Share of apartment listings with descriptions offering an active move-in concession (free rent, rent credit, fee waiver, or reduced deposit), by bedroom count · Feb–Nov ’26."
+                  : "Share of all apartment listings (REIT & non-REIT) active 7+ days that cut asking rent by ≥2% during the month (excludes <2% algorithmic tweaks; Aug & Oct reflect non-REIT listings active 7+ days)."}
             </p>
             <ExpandableTakeaways items={SUPPLY_TAKEAWAYS} />
           </div>
