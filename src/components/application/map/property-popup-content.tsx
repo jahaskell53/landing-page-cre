@@ -15,25 +15,31 @@ interface PropertyPopupContentProps {
     isReit?: boolean;
     unitMix?: UnitMixRow[];
     href?: string;
+    /** When set, clicking the popup opens the detail modal; cmd/ctrl-click still follows href when present. */
+    onOpen?: () => void;
 }
 
-export function PropertyPopupContent({ name, address, price, units, capRate, squareFootage, thumbnailUrl, isReit, unitMix, href }: PropertyPopupContentProps) {
-    const Wrapper = href
-        ? ({ children }: { children: React.ReactNode }) => (
-              <a
-                  href={href}
-                  className="block w-[240px] cursor-pointer overflow-hidden rounded-lg border border-gray-200 bg-white p-0 shadow-lg transition-colors hover:border-blue-400 dark:border-gray-800 dark:bg-gray-900"
-              >
-                  {children}
-              </a>
-          )
-        : ({ children }: { children: React.ReactNode }) => (
-              <div className="w-[240px] overflow-hidden rounded-lg border border-gray-200 bg-white p-0 shadow-lg dark:border-gray-800 dark:bg-gray-900">
-                  {children}
-              </div>
-          );
-    return (
-        <Wrapper>
+const VIEW_DETAILS_FOOTER = (
+    <div className="border-t border-gray-100 px-3 py-2 text-xs font-medium text-blue-600 group-hover:underline dark:border-gray-800 dark:text-blue-400">
+        View details →
+    </div>
+);
+
+export function PropertyPopupContent({
+    name,
+    address,
+    price,
+    units,
+    capRate,
+    squareFootage,
+    thumbnailUrl,
+    isReit,
+    unitMix,
+    href,
+    onOpen,
+}: PropertyPopupContentProps) {
+    const cardBody = (
+        <>
             {thumbnailUrl && (
                 <div className="h-24 w-full overflow-hidden border-b border-gray-100 bg-gray-100 dark:border-gray-800 dark:bg-gray-800">
                     <img src={thumbnailUrl} alt={name} width={240} height={96} loading="lazy" className="h-full w-full object-cover" />
@@ -96,6 +102,43 @@ export function PropertyPopupContent({ name, address, price, units, capRate, squ
                     </div>
                 )}
             </div>
-        </Wrapper>
+        </>
+    );
+
+    if (href) {
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (!onOpen) return;
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onOpen();
+                }}
+                className="group block w-[240px] cursor-pointer overflow-hidden rounded-lg border border-gray-200 bg-white p-0 shadow-lg transition-colors hover:border-blue-400 dark:border-gray-800 dark:bg-gray-900"
+            >
+                {cardBody}
+                {VIEW_DETAILS_FOOTER}
+            </a>
+        );
+    }
+
+    if (onOpen) {
+        return (
+            <button
+                type="button"
+                onClick={onOpen}
+                className="group block w-[240px] cursor-pointer overflow-hidden rounded-lg border border-gray-200 bg-white p-0 text-left shadow-lg transition-colors hover:border-blue-400 dark:border-gray-800 dark:bg-gray-900"
+            >
+                {cardBody}
+                {VIEW_DETAILS_FOOTER}
+            </button>
+        );
+    }
+
+    return (
+        <div className="w-[240px] overflow-hidden rounded-lg border border-gray-200 bg-white p-0 shadow-lg dark:border-gray-800 dark:bg-gray-900">
+            {cardBody}
+        </div>
     );
 }
