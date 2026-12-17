@@ -61,18 +61,18 @@ const LEADS_BENEFITS: readonly Benefit[] = [
         Mockup: RentCompsMockup,
     },
     {
-        feature: "Rent charts",
-        title: "Stay top of mind with market updates",
-        body: "Send rent trends by area and comps in PDF or Excel, or pull them up on a live client call.",
-        url: "app.openmidmarket.com/analytics/rent-trends",
-        Mockup: MarketUpdateMockup,
-    },
-    {
         feature: "Sales listings",
         title: "Size up any active listing in one view",
         body: "Open any Bay Area multifamily listing to see asking price, price per door, cap rate, NOI, broker contacts, and the Offering Memorandum, then check rent upside in one click.",
         url: "app.openmidmarket.com/analytics/listings?listing=441-s-5th-st",
         Mockup: SalesListingModalMockup,
+    },
+    {
+        feature: "Rent charts",
+        title: "Stay top of mind with market updates",
+        body: "Send rent trends by area and comps in PDF or Excel, or pull them up on a live client call.",
+        url: "app.openmidmarket.com/analytics/rent-trends",
+        Mockup: MarketUpdateMockup,
     },
 ];
 
