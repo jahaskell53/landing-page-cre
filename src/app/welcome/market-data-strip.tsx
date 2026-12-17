@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { APP_ORIGIN } from "@/lib/app-origin";
+import { MONTHLY_NOV_2026_PATH } from "@/lib/research/monthly-november-2026";
 
 const MARKET_DATA_LINKS = [
     {
@@ -55,7 +56,17 @@ export function MarketDataStrip({ className = "bg-white dark:bg-gray-950" }: { c
                     </p>
                 </div>
 
-                <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-10">
+                    <Link
+                        href={MONTHLY_NOV_2026_PATH}
+                        className="group inline-flex items-center gap-2 rounded-lg bg-blue-900 px-6 py-4 text-lg leading-7 font-medium text-white transition-colors hover:bg-blue-950 sm:text-2xl dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500"
+                    >
+                        See our November Intelligence Report
+                        <ArrowRight className="size-5 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                    </Link>
+                </div>
+
+                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {MARKET_DATA_LINKS.map((item) => {
                         const cardClass =
                             "group flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-5 transition-colors hover:border-blue-900/40 hover:bg-gray-50/70 dark:border-gray-800 dark:bg-gray-900/50 dark:hover:border-blue-400/40 dark:hover:bg-gray-900";
