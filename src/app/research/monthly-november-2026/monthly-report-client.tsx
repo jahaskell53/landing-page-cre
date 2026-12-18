@@ -1026,7 +1026,7 @@ export function MonthlyReportClient() {
           {/* Clean Section Jump Links */}
           <nav
             aria-label="Report sections"
-            className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-gray-500 dark:text-gray-400"
+            className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-base font-medium text-gray-600 sm:text-lg dark:text-gray-300"
           >
             <a
               href="#brief"
