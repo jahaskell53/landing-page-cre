@@ -13,9 +13,7 @@ import {
   AnimatePresence,
   motion,
   useInView,
-  useMotionValueEvent,
   useReducedMotion,
-  useScroll,
 } from "motion/react";
 import { useTheme } from "next-themes";
 import { MarketBreadcrumbs } from "@/app/markets/market-page-shell";
@@ -874,186 +872,44 @@ type BriefItem = (typeof BRIEF_SHIFTS)[number];
  * clickable progress bars. Falls back to one-by-one scroll-reveal cards on
  * narrow screens or when reduced motion is preferred.
  */
-function BriefScrollSpotlight({
+function BriefSection({
   items,
   onJump,
 }: {
   items: readonly BriefItem[];
   onJump: (href: string) => void;
 }) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [activeIdx, setActiveIdx] = useState(0);
-  const prefersReducedMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: trackRef,
-    offset: ["start start", "end end"],
-  });
-
-  useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    const idx = Math.min(
-      items.length - 1,
-      Math.max(0, Math.floor(progress * items.length)),
-    );
-    setActiveIdx((prev) => (prev === idx ? prev : idx));
-  });
-
-  const scrollToStep = (index: number) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const sectionTop = window.scrollY + rect.top;
-    const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
-    const targetProgress = (index + 0.15) / items.length;
-    window.scrollTo({
-      top: sectionTop + scrollable * targetProgress,
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
-  };
-
-  const active = items[activeIdx] ?? items[0];
-
   return (
     <section
       id="brief"
-      className="scroll-mt-20 border-b border-gray-200/80 dark:border-gray-800"
+      className="scroll-mt-20 border-b border-gray-200/80 py-20 sm:py-28 dark:border-gray-800"
     >
-      {/* Desktop: sticky one-at-a-time scroll stage */}
-      {!prefersReducedMotion ? (
-        <div ref={trackRef} className="relative hidden md:block md:h-[260vh]">
-          <div className="sticky top-0 flex h-screen flex-col justify-center py-16">
-            <div className="flex items-center justify-between gap-6">
-              <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-                Brief
-              </h2>
-              <div className="flex items-center gap-4">
-                <span className="text-xs font-medium tabular-nums text-gray-500 dark:text-gray-400">
-                  {String(activeIdx + 1).padStart(2, "0")} /{" "}
-                  {String(items.length).padStart(2, "0")}
-                </span>
-                <div
-                  className="flex items-center gap-1.5"
-                  role="tablist"
-                  aria-label="Brief highlights"
-                >
-                  {items.map((item, i) => {
-                    const isCurrent = i === activeIdx;
-                    return (
-                      <button
-                        key={item.title}
-                        type="button"
-                        role="tab"
-                        aria-selected={isCurrent}
-                        aria-label={`Jump to brief ${i + 1}: ${item.title}`}
-                        onClick={() => scrollToStep(i)}
-                        className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
-                          isCurrent
-                            ? "w-8 bg-blue-900 dark:bg-blue-400"
-                            : "w-2.5 bg-gray-300 hover:bg-gray-400 dark:bg-gray-700 dark:hover:bg-gray-600"
-                        }`}
-                      />
-                    );
-                  })}
-                </div>
-              </div>
+      <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
+        Brief
+      </h2>
+      <div className="mt-10 divide-y divide-gray-200/80 dark:divide-gray-800">
+        {items.map((item) => (
+          <div
+            key={item.title}
+            className="grid grid-cols-1 gap-1.5 py-7 first:pt-0 last:pb-0 sm:grid-cols-12 sm:items-baseline sm:gap-8"
+          >
+            <div className="sm:col-span-5">
+              <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">
+                {item.title}
+              </h3>
+              <a
+                href={item.href}
+                onClick={() => onJump(item.href)}
+                className="mt-1 inline-block text-xs font-medium text-blue-900 transition-colors hover:underline dark:text-blue-400"
+              >
+                {item.linkLabel}
+              </a>
             </div>
-
-            <div className="mt-10 min-h-[210px] border-t border-gray-200/80 pt-10 dark:border-gray-800">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={active.title}
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -14 }}
-                  transition={{
-                    duration: 0.28,
-                    ease: CHART_ANIMATION_BEZIER,
-                  }}
-                  className="grid grid-cols-12 items-start gap-8"
-                >
-                  <div className="col-span-5">
-                    <h3 className="text-2xl leading-snug font-semibold tracking-tight text-gray-900 dark:text-gray-100">
-                      {active.title}
-                    </h3>
-                    <a
-                      href={active.href}
-                      onClick={() => onJump(active.href)}
-                      className="mt-3 inline-block text-xs font-medium text-blue-900 transition-colors hover:underline dark:text-blue-400"
-                    >
-                      {active.linkLabel}
-                    </a>
-                  </div>
-                  <p className="col-span-7 whitespace-pre-line text-base leading-relaxed text-gray-600 dark:text-gray-300">
-                    {renderFormattedText(active.body)}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            <div className="mt-8 flex items-center justify-between text-xs text-gray-400 dark:text-gray-500">
-              <span>
-                {activeIdx < items.length - 1
-                  ? "Scroll to continue ↓"
-                  : "Continue to full report ↓"}
-              </span>
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  disabled={activeIdx === 0}
-                  onClick={() => scrollToStep(activeIdx - 1)}
-                  className="cursor-pointer transition-colors hover:text-gray-700 disabled:cursor-default disabled:opacity-30 dark:hover:text-gray-300"
-                >
-                  ← Prev
-                </button>
-                <button
-                  type="button"
-                  disabled={activeIdx === items.length - 1}
-                  onClick={() => scrollToStep(activeIdx + 1)}
-                  className="cursor-pointer transition-colors hover:text-gray-700 disabled:cursor-default disabled:opacity-30 dark:hover:text-gray-300"
-                >
-                  Next →
-                </button>
-              </div>
-            </div>
+            <p className="whitespace-pre-line text-[15px] leading-relaxed text-gray-600 sm:col-span-7 dark:text-gray-400">
+              {renderFormattedText(item.body)}
+            </p>
           </div>
-        </div>
-      ) : null}
-
-      {/* Mobile & reduced-motion: one-by-one reveal as each item enters view */}
-      <div
-        className={`py-20 sm:py-28 ${!prefersReducedMotion ? "md:hidden" : ""}`}
-      >
-        <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-gray-100">
-          Brief
-        </h2>
-        <div className="mt-10 divide-y divide-gray-200/80 dark:divide-gray-800">
-          {items.map((item) => (
-            <motion.div
-              key={item.title}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.35, ease: CHART_ANIMATION_BEZIER }}
-              className="grid grid-cols-1 gap-1.5 py-7 first:pt-0 last:pb-0 sm:grid-cols-12 sm:items-baseline sm:gap-8"
-            >
-              <div className="sm:col-span-5">
-                <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">
-                  {item.title}
-                </h3>
-                <a
-                  href={item.href}
-                  onClick={() => onJump(item.href)}
-                  className="mt-1 inline-block text-xs font-medium text-blue-900 transition-colors hover:underline dark:text-blue-400"
-                >
-                  {item.linkLabel}
-                </a>
-              </div>
-              <p className="whitespace-pre-line text-[15px] leading-relaxed text-gray-600 sm:col-span-7 dark:text-gray-400">
-                {renderFormattedText(item.body)}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+        ))}
       </div>
     </section>
   );
@@ -1203,7 +1059,7 @@ export function MonthlyReportClient() {
       {/* Main Editorial Flow */}
       <main className="mx-auto max-w-4xl px-6 sm:px-10">
         {/* 01 · EXECUTIVE SUMMARY */}
-        <BriefScrollSpotlight
+        <BriefSection
           items={BRIEF_SHIFTS}
           onJump={(href) => {
             if (href === "#supply") setSupplyMode("inv");
